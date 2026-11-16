@@ -19,7 +19,10 @@ export type ScreenKey = 'travels' | 'expenses' | 'analytics' | 'settlement'
 export type CountryKey =
   | 'AR' | 'AT' | 'BO' | 'BR' | 'CN' | 'CO' | 'HR' | 'CZ' | 'EC'
   | 'EG' | 'HU' | 'IN' | 'IT' | 'KE' | 'KR' | 'MX' | 'PT' | 'RO'
-  | 'RU' | 'SA' | 'RS' | 'SK' | 'SI' | 'ES' | 'TW' | 'TH' | 'UA'
+  | 'RU' | 'SA' | 'RS' | 'SK' | 'SI' | 'ES' | 'TW' | 'TH' | 'UA' | 'BA' | 'ME'
+
+/** Countries whose fiscal QR codes the app reads. */
+export type QrCountryKey = 'HR' | 'ME' | 'RS' | 'BA' | 'SI'
 
 /** All text of the landing page in one language. */
 export type Dictionary = {
@@ -60,6 +63,8 @@ export type Dictionary = {
     title: string
     subtitle: string
     footnote: string
+    /** What the app reads for each QR country. */
+    details: Record<QrCountryKey, string>
     names: Record<CountryKey, string>
   }
   howItWorks: {

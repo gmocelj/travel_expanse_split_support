@@ -87,8 +87,15 @@ export const es: Dictionary = {
     eyebrow: 'Escaneo de tickets QR',
     title: "Formatos de recibos fiscales QR",
     subtitle:
-      "Los formatos compatibles incluyen recibos fiscales de Serbia y Croacia. Los datos disponibles dependen del formato del recibo.",
-    footnote: "Puedes usar OCR para recibos impresos de cualquier país. Los resultados dependen de la calidad de imagen, el idioma y el diseño del recibo. Algunos QR necesitan internet.",
+      "El importe, la fecha y la moneda se leen del QR fiscal en Croacia, Montenegro, Serbia y la República Srpska (Bosnia y Herzegovina). En Eslovenia el QR aporta la fecha sin conexión y el nombre de la empresa online. Lo que se rellena depende del país.",
+    footnote: "Los recibos de la Federación de Bosnia y Herzegovina y de otros países se pueden escanear con OCR. Los resultados dependen de la calidad de imagen, el idioma y el diseño del recibo. En Eslovenia introduces el importe a mano. El nombre del comercio o de la empresa necesita internet.",
+    details: {
+      HR: "Importe, fecha y moneda leídos del QR. Funciona sin conexión.",
+      ME: "Importe, fecha y moneda leídos del QR. Funciona sin conexión.",
+      RS: "Importe, fecha y moneda leídos sin conexión. El nombre del comercio se añade cuando estás online.",
+      BA: "República Srpska: importe, fecha y moneda sin conexión, nombre del comercio online. Federación de BiH: OCR del recibo impreso.",
+      SI: "Fecha leída del QR sin conexión; el nombre de la empresa se añade cuando estás online. El QR esloveno no incluye el importe, así que lo introduces tú.",
+    },
     names: {
       AR: 'Argentina',
       AT: 'Austria',
@@ -97,6 +104,8 @@ export const es: Dictionary = {
       CN: 'China',
       CO: 'Colombia',
       HR: 'Croacia',
+      BA: 'Bosnia y Herzegovina',
+      ME: 'Montenegro',
       CZ: 'Chequia',
       EC: 'Ecuador',
       EG: 'Egipto',
@@ -207,7 +216,7 @@ export const es: Dictionary = {
       {
         question: '¿De qué países puedo escanear tickets?',
         answer:
-          "Los formatos compatibles incluyen recibos fiscales de Serbia y Croacia. Los datos disponibles dependen del formato del recibo. Puedes usar OCR para recibos impresos de cualquier país. Los resultados dependen de la calidad de imagen, el idioma y el diseño del recibo. Algunos QR necesitan internet.",
+          "Los QR fiscales se leen en Croacia y Montenegro (importe, fecha y moneda, sin conexión), en Serbia y en la República Srpska de Bosnia y Herzegovina (importe, fecha y moneda sin conexión; el nombre del comercio se añade online) y en Eslovenia (fecha sin conexión, nombre de la empresa online; el importe no está en el QR esloveno, así que lo introduces a mano). Los recibos de la Federación de Bosnia y Herzegovina y de otros países se pueden escanear con OCR. Los resultados del OCR dependen de la calidad de imagen, el idioma y el diseño del recibo.",
       },
       {
         question: '¿Trevvy admite varias monedas?',

@@ -88,8 +88,15 @@ export const bs: Dictionary = {
     eyebrow: 'Skeniranje QR računa',
     title: "Formati fiskalnih QR računa",
     subtitle:
-      "Podržani formati uključuju fiskalne račune iz Srbije i Hrvatske. Dostupni podaci zavise od formata računa.",
-    footnote: "OCR možeš koristiti za štampane račune iz bilo koje zemlje. Rezultat zavisi od kvaliteta slike, jezika i rasporeda teksta. Za neke QR račune treba internet.",
+      "Iznos, datum i valuta čitaju se iz fiskalnog QR koda u Hrvatskoj, Crnoj Gori, Srbiji i Republici Srpskoj (BiH). U Sloveniji se datum čita iz QR koda bez interneta, a naziv firme uz internet. Šta se popunjava, zavisi od zemlje.",
+    footnote: "Račune iz Federacije BiH i drugih zemalja možeš skenirati pomoću OCR-a. Rezultat zavisi od kvaliteta slike, jezika i rasporeda teksta. U Sloveniji iznos upisuješ ručno. Za naziv prodavnice ili firme treba internet.",
+    details: {
+      HR: "Iznos, datum i valuta čitaju se iz QR koda. Radi bez interneta.",
+      ME: "Iznos, datum i valuta čitaju se iz QR koda. Radi bez interneta.",
+      RS: "Iznos, datum i valuta čitaju se bez interneta. Naziv prodavnice se dodaje kad si na mreži.",
+      BA: "Republika Srpska: iznos, datum i valuta bez interneta, naziv prodavnice uz internet. Federacija BiH: OCR štampanog računa.",
+      SI: "Datum se čita iz QR koda bez interneta, a naziv firme se dodaje kad si na mreži. Slovenski QR kod nema iznos, pa ga upisuješ ti.",
+    },
     names: {
       AR: 'Argentina',
       AT: 'Austrija',
@@ -98,6 +105,8 @@ export const bs: Dictionary = {
       CN: 'Kina',
       CO: 'Kolumbija',
       HR: 'Hrvatska',
+      BA: 'Bosna i Hercegovina',
+      ME: 'Crna Gora',
       CZ: 'Češka',
       EC: 'Ekvador',
       EG: 'Egipat',
@@ -213,7 +222,7 @@ export const bs: Dictionary = {
       {
         question: 'Iz kojih zemalja mogu skenirati fiskalne račune?',
         answer:
-          "Podržani formati uključuju fiskalne račune iz Srbije i Hrvatske. Dostupni podaci zavise od formata računa. OCR možeš koristiti za štampane račune iz bilo koje zemlje. Rezultat zavisi od kvaliteta slike, jezika i rasporeda teksta. Za neke QR račune treba internet.",
+          "Fiskalni QR kod čita se u Hrvatskoj i Crnoj Gori (iznos, datum i valuta, bez interneta), u Srbiji i Republici Srpskoj u BiH (iznos, datum i valuta bez interneta; naziv prodavnice se dodaje kad si na mreži) i u Sloveniji (datum bez interneta, naziv firme uz internet; iznos nije u slovenskom QR kodu, pa ga upisuješ ručno). Račune iz Federacije BiH i drugih zemalja možeš skenirati pomoću OCR-a. Rezultat OCR-a zavisi od kvaliteta slike, jezika i rasporeda teksta.",
       },
       {
         question: 'Da li Trevvy podržava više valuta?',

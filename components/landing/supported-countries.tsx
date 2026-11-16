@@ -1,9 +1,12 @@
-import type { CountryKey, Dictionary } from "@/lib/i18n/types"
+import type { Dictionary, QrCountryKey } from "@/lib/i18n/types"
 
-// Standard names stay in their original form; country names come from the dictionary.
-const countries: { flag: string; code: CountryKey; standard: string }[] = [
-  { flag: "🇭🇷", code: "HR", standard: "Fiskalizacija fiscal receipt" },
-  { flag: "🇷🇸", code: "RS", standard: "PURS fiscal receipt" },
+// Country and detail text come from the dictionary.
+const countries: { flag: string; code: QrCountryKey }[] = [
+  { flag: "🇭🇷", code: "HR" },
+  { flag: "🇲🇪", code: "ME" },
+  { flag: "🇷🇸", code: "RS" },
+  { flag: "🇧🇦", code: "BA" },
+  { flag: "🇸🇮", code: "SI" },
 ]
 
 export function SupportedCountries({ t }: { t: Dictionary["countries"] }) {
@@ -26,15 +29,15 @@ export function SupportedCountries({ t }: { t: Dictionary["countries"] }) {
           {countries.map((country) => (
             <div
               key={country.code}
-              className="flex items-center gap-3 rounded-2xl bg-background border border-border px-5 py-3"
+              className="flex items-start gap-3 rounded-2xl bg-background border border-border px-5 py-3"
             >
-              <span className="text-2xl">{country.flag}</span>
+              <span className="text-2xl" aria-hidden="true">{country.flag}</span>
               <div className="min-w-0">
-                <p className="font-medium text-foreground text-sm truncate">
+                <p className="font-medium text-foreground text-sm">
                   {t.names[country.code]}
                 </p>
-                <p className="text-xs text-muted-foreground truncate">
-                  {country.standard}
+                <p className="text-xs text-muted-foreground">
+                  {t.details[country.code]}
                 </p>
               </div>
             </div>

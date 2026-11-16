@@ -87,8 +87,15 @@ export const de: Dictionary = {
     eyebrow: 'QR-Beleg-Scan',
     title: "Formate für Fiskalbeleg-QR-Codes",
     subtitle:
-      "Unterstützte Formate umfassen Fiskalbelege aus Serbien und Kroatien. Die verfügbaren Daten hängen vom Belegformat ab.",
-    footnote: "OCR lässt sich für gedruckte Belege aus jedem Land nutzen. Ergebnisse hängen von Bildqualität, Sprache und Layout ab. Manche QR-Belege benötigen Internet.",
+      "Betrag, Datum und Währung werden in Kroatien, Montenegro, Serbien und der Republika Srpska (Bosnien und Herzegowina) aus dem Fiskal-QR-Code gelesen. In Slowenien liefert der QR-Code das Datum offline und den Firmennamen online. Was ausgefüllt wird, hängt vom Land ab.",
+    footnote: "Belege aus der Föderation Bosnien und Herzegowina und aus anderen Ländern kannst du per OCR scannen. Ergebnisse hängen von Bildqualität, Sprache und Layout ab. In Slowenien gibst du den Betrag von Hand ein. Für Geschäfts- oder Firmennamen braucht es Internet.",
+    details: {
+      HR: "Betrag, Datum und Währung aus dem QR-Code. Funktioniert offline.",
+      ME: "Betrag, Datum und Währung aus dem QR-Code. Funktioniert offline.",
+      RS: "Betrag, Datum und Währung offline gelesen. Geschäftsname kommt dazu, wenn du online bist.",
+      BA: "Republika Srpska: Betrag, Datum und Währung offline, Geschäftsname online. Föderation BiH: OCR des gedruckten Belegs.",
+      SI: "Datum offline aus dem QR-Code gelesen; Firmenname kommt dazu, wenn du online bist. Der slowenische QR-Code enthält keinen Betrag, den gibst du selbst ein.",
+    },
     names: {
       AR: 'Argentinien',
       AT: 'Österreich',
@@ -97,6 +104,8 @@ export const de: Dictionary = {
       CN: 'China',
       CO: 'Kolumbien',
       HR: 'Kroatien',
+      BA: 'Bosnien und Herzegowina',
+      ME: 'Montenegro',
       CZ: 'Tschechien',
       EC: 'Ecuador',
       EG: 'Ägypten',
@@ -207,7 +216,7 @@ export const de: Dictionary = {
       {
         question: 'Belege aus welchen Ländern kann ich scannen?',
         answer:
-          "Unterstützte Formate umfassen Fiskalbelege aus Serbien und Kroatien. Die verfügbaren Daten hängen vom Belegformat ab. OCR lässt sich für gedruckte Belege aus jedem Land nutzen. Ergebnisse hängen von Bildqualität, Sprache und Layout ab. Manche QR-Belege benötigen Internet.",
+          "Fiskal-QR-Codes werden in Kroatien und Montenegro gelesen (Betrag, Datum und Währung, offline), in Serbien und der Republika Srpska in Bosnien und Herzegowina (Betrag, Datum und Währung offline; Geschäftsname kommt online dazu) und in Slowenien (Datum offline, Firmenname online; der Betrag steht nicht im slowenischen QR-Code, du gibst ihn von Hand ein). Belege aus der Föderation Bosnien und Herzegowina und aus anderen Ländern kannst du per OCR scannen. OCR-Ergebnisse hängen von Bildqualität, Sprache und Layout ab.",
       },
       {
         question: 'Unterstützt Trevvy mehrere Währungen?',

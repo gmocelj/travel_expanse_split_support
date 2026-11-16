@@ -87,8 +87,15 @@ export const en: Dictionary = {
     eyebrow: 'QR Receipt Scanning',
     title: "Fiscal receipt QR formats",
     subtitle:
-      "Supported formats include fiscal receipts from Serbia and Croatia. Available data depends on the receipt format.",
-    footnote: "OCR can be used for printed receipts from any country. Results depend on image quality, language and layout. Some QR receipts need internet.",
+      "Amount, date and currency are read from the fiscal QR code in Croatia, Montenegro, Serbia and Republika Srpska (Bosnia and Herzegovina). In Slovenia the QR code gives the date offline and the company name online. What is filled in depends on the country.",
+    footnote: "Receipts from the Federation of Bosnia and Herzegovina and from other countries can be scanned with OCR instead. Results depend on image quality, language and layout. In Slovenia you enter the amount by hand. Shop or company names need an internet connection.",
+    details: {
+      HR: "Amount, date and currency read from the QR code. Works offline.",
+      ME: "Amount, date and currency read from the QR code. Works offline.",
+      RS: "Amount, date and currency read offline. Shop name added when you are online.",
+      BA: "Republika Srpska: amount, date and currency read offline, shop name when online. Federation of BiH: OCR of the printed receipt.",
+      SI: "Date read from the QR code offline; company name added when you are online. The Slovenian QR code has no amount, so you enter it.",
+    },
     names: {
       AR: 'Argentina',
       AT: 'Austria',
@@ -97,6 +104,8 @@ export const en: Dictionary = {
       CN: 'China',
       CO: 'Colombia',
       HR: 'Croatia',
+      BA: 'Bosnia and Herzegovina',
+      ME: 'Montenegro',
       CZ: 'Czech Republic',
       EC: 'Ecuador',
       EG: 'Egypt',
@@ -207,7 +216,7 @@ export const en: Dictionary = {
       {
         question: 'Which countries are supported for QR scanning?',
         answer:
-          "Supported formats include fiscal receipts from Serbia and Croatia. Available data depends on the receipt format. OCR can be used for printed receipts from any country. Results depend on image quality, language and layout. Some QR receipts need internet.",
+          "Fiscal QR codes are read in Croatia and Montenegro (amount, date and currency, offline), in Serbia and Republika Srpska in Bosnia and Herzegovina (amount, date and currency offline; shop name added when online) and in Slovenia (date offline, company name when online; the amount is not in the Slovenian QR code, so you enter it by hand). Receipts from the Federation of Bosnia and Herzegovina and from other countries can be scanned with OCR. OCR results depend on image quality, language and layout.",
       },
       {
         question: 'Does Trevvy support multiple currencies?',

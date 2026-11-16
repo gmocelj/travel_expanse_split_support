@@ -69,9 +69,8 @@ for (const [code, l] of Object.entries(LOCALES)) {
   test(`${code}: country examples and receipt claims match the app listing`, () => {
     const html = readPage(l.dir)
     const section = html.match(/<section id="supported-countries"[\s\S]*?<\/section>/)?.[0] ?? ''
-    assert.ok(section.includes('PURS fiscal receipt'))
-    assert.ok(section.includes('Fiskalizacija fiscal receipt'))
-    assert.equal((section.match(/class="text-2xl"/g) ?? []).length, 2, 'Only verified country examples should be advertised')
+    for (const flag of ['🇭🇷', '🇲🇪', '🇷🇸', '🇧🇦', '🇸🇮']) assert.ok(section.includes(flag), `Missing QR country ${flag}`)
+    assert.equal((section.match(/class="text-2xl"/g) ?? []).length, 5, 'Only verified country examples should be advertised')
     const blocks = jsonLd(html)
     assert.ok(!/\b27\b/.test(JSON.stringify(blocks)), 'Old coverage promise in search structured data')
     assert.ok(section.includes('OCR'), 'The country-independent OCR alternative must stay visible')
