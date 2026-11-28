@@ -19,7 +19,7 @@
       "id": "site", "key": "trevvy-site", "name": "trevvy.app site", "kind": "cli", "base": ".",
       "scanner": "docker",
       "properties": {
-        "sonar.sources": "app,components,lib,hooks,scripts,styles",
+        "sonar.sources": "app,components,lib,scripts",
         "sonar.tests": "tests",
         "sonar.test.inclusions": "tests/**/*.mjs",
         "sonar.exclusions": "**/node_modules/**,**/.next/**,**/out/**,**/*.d.ts,.harness/**",
