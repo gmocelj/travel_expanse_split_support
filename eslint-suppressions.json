@@ -8,25 +8,5 @@
     "react-hooks/set-state-in-effect": {
       "count": 1
     }
-  },
-  "components/ui/carousel.tsx": {
-    "react-hooks/set-state-in-effect": {
-      "count": 1
-    }
-  },
-  "components/ui/sidebar.tsx": {
-    "react-hooks/purity": {
-      "count": 1
-    }
-  },
-  "components/ui/use-mobile.tsx": {
-    "react-hooks/set-state-in-effect": {
-      "count": 1
-    }
-  },
-  "hooks/use-mobile.ts": {
-    "react-hooks/set-state-in-effect": {
-      "count": 1
-    }
   }
 }
