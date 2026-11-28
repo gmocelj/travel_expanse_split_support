@@ -1,3 +1,4 @@
+import { MAX_FREE_SHARED_TRIPS } from '../../pricing.ts'
 import type { Dictionary } from '../types'
 
 // Spanish (neutral, for Spain and Latin America). Informal "tú", as in the app.
@@ -43,7 +44,7 @@ export const es: Dictionary = {
     eyebrow: 'Funciones',
     title: 'Todo lo que necesitas para dividir gastos de viaje',
     subtitle:
-      'Disfruta del viaje y deja que Trevvy haga las cuentas. Compartir viajes, escaneo QR/OCR, tipos de cambio en vivo y estadísticas son parte de Premium.',
+      'Disfruta del viaje y deja que Trevvy haga las cuentas. Escaneo QR/OCR, tipos de cambio en vivo y estadísticas son parte de Premium.',
     items: {
       split: {
         title: 'Divide gastos fácilmente',
@@ -51,12 +52,12 @@ export const es: Dictionary = {
       },
       groups: {
         title: 'Hecho para viajes en grupo',
-        description: 'Alojamiento, comida, transporte, gasolina y excursiones: todos los gastos del viaje en un solo lugar.',
+        description: 'Viajes, pisos compartidos, parejas, eventos o clubes: alojamiento, comida, transporte, gasolina y excursiones en un solo lugar.',
       },
       share: {
         title: 'Comparte viajes con amigos',
         description:
-          'Invita a tus amigos con un enlace. Todos añaden gastos al mismo viaje y ven los cambios al momento. Tus amigos se unen gratis.',
+          `Invita a tus amigos con un enlace. Todos añaden gastos al mismo viaje y ven los cambios al momento. Compartir es gratis para hasta ${MAX_FREE_SHARED_TRIPS} viajes a la vez, y tus amigos se unen gratis.`,
       },
       backup: {
         title: 'Copia de seguridad en tu cuenta',
@@ -80,6 +81,11 @@ export const es: Dictionary = {
         title: 'Estadísticas de gastos',
         description:
           'Gasto por categoría y presupuesto frente a gasto real en cada viaje, además de tus gastos de todos los viajes del año.',
+      },
+      qrPay: {
+        title: 'Salda deudas con un QR bancario',
+        description:
+          'Muestra un código QR de pago para una deuda y tu amigo lo paga desde la app de su banco: QR EPC en la zona euro (EUR), QR IPS en Serbia (RSD).',
       },
     },
   },
@@ -196,7 +202,7 @@ export const es: Dictionary = {
       {
         question: '¿Trevvy es gratis?',
         answer:
-          'Sí. Crear viajes, añadir participantes, registrar gastos y ver saldos es totalmente gratis hasta 7 viajes activos. Premium desbloquea compartir viajes, escaneo de tickets QR/OCR, tipos de cambio en vivo, estadísticas y viajes ilimitados.',
+          `Sí. Crear viajes, añadir participantes, registrar gastos, ver saldos y compartir hasta ${MAX_FREE_SHARED_TRIPS} viajes a la vez es totalmente gratis hasta 7 viajes activos. Premium desbloquea escaneo de tickets QR/OCR, tipos de cambio en vivo, estadísticas, archivar viajes, más viajes compartidos y viajes ilimitados.`,
       },
       {
         question: '¿En qué idiomas está disponible Trevvy?',
@@ -206,7 +212,7 @@ export const es: Dictionary = {
       {
         question: '¿Puedo compartir un viaje con amigos?',
         answer:
-          'Sí. Comparte un viaje y envía el enlace de invitación; los amigos que se unan pueden añadir y editar gastos contigo y todos ven los cambios al momento. Solo el dueño del viaje necesita Premium: los amigos invitados se unen gratis.',
+          `Sí. Comparte un viaje y envía el enlace de invitación; los amigos que se unan pueden añadir y editar gastos contigo y todos ven los cambios al momento. Compartir es gratis para hasta ${MAX_FREE_SHARED_TRIPS} viajes a la vez; para más, el dueño necesita Premium o un Trip Pass para ese viaje. Los amigos invitados siempre se unen gratis.`,
       },
       {
         question: '¿Cómo funciona el escaneo QR de tickets?',
@@ -241,7 +247,7 @@ export const es: Dictionary = {
       {
         question: '¿Qué es un Trip Pass?',
         answer:
-          'Un Trip Pass es una compra única que desbloquea Premium para un solo viaje durante 17 días: escaneo de tickets, tipos de cambio en vivo y estadísticas. Ideal si solo necesitas Premium para un viaje sin suscribirte. Para compartir viajes se necesita una suscripción.',
+          'Un Trip Pass es una compra única que desbloquea Premium para un solo viaje durante 17 días: escaneo de tickets, tipos de cambio en vivo y estadísticas. Ideal si solo necesitas Premium para un viaje sin suscribirte. También permite compartir ese viaje. Para archivar viajes se necesita una suscripción.',
       },
       {
         question: '¿Cómo optimiza Trevvy las liquidaciones?',
@@ -290,7 +296,8 @@ export const es: Dictionary = {
       'App para dividir gastos de viaje con amigos: registra quién pagó qué, divide los gastos y muestra quién debe cuánto a quién.',
     featureList: [
       'División de gastos con liquidación en el menor número de pagos',
-      'Viajes compartidos con cambios en vivo',
+      `Viajes compartidos con cambios en vivo, gratis para hasta ${MAX_FREE_SHARED_TRIPS} viajes`,
+      'Saldar deudas con QR bancario: EPC en la zona euro, IPS en Serbia',
       "Formatos fiscales QR compatibles y OCR para recibos impresos de cualquier país",
       'Varias monedas y tipos de cambio en vivo',
       'Estadísticas y gráficos de gastos',

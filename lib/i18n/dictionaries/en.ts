@@ -1,3 +1,4 @@
+import { MAX_FREE_SHARED_TRIPS } from '../../pricing.ts'
 import type { Dictionary } from '../types'
 
 export const en: Dictionary = {
@@ -42,7 +43,7 @@ export const en: Dictionary = {
     eyebrow: 'Features',
     title: 'Everything you need to split expenses',
     subtitle:
-      'Focus on enjoying your trip while Trevvy handles the money math. Trip sharing, QR/OCR scanning, live exchange rates, and analytics require Premium.',
+      'Focus on enjoying your trip while Trevvy handles the money math. QR/OCR scanning, live exchange rates, and analytics require Premium.',
     items: {
       split: {
         title: 'Split expenses easily',
@@ -50,12 +51,12 @@ export const en: Dictionary = {
       },
       groups: {
         title: 'Perfect for group trips',
-        description: 'Track accommodation, food, transport, and activities all in one place.',
+        description: 'Trips, shared flats, couples, events or clubs — track accommodation, food, transport, and activities all in one place.',
       },
       share: {
         title: 'Share trips with friends',
         description:
-          'Invite friends with a link. Everyone adds expenses to the same trip and sees changes live. Friends join for free.',
+          `Invite friends with a link. Everyone adds expenses to the same trip and sees changes live. Sharing is free for up to ${MAX_FREE_SHARED_TRIPS} trips at once, and friends join for free.`,
       },
       backup: {
         title: 'Backup across phones',
@@ -80,6 +81,11 @@ export const en: Dictionary = {
         title: 'Analytics dashboard',
         description:
           'See spending by category and budget vs. actual for each trip, and your spending across all trips in a year.',
+      },
+      qrPay: {
+        title: 'Settle up with a bank QR',
+        description:
+          'Show a payment QR code for a debt and your friend pays it from their bank app: IPS QR in Serbia (RSD), EPC QR in the euro area (EUR).',
       },
     },
   },
@@ -196,7 +202,7 @@ export const en: Dictionary = {
       {
         question: 'Is Trevvy free?',
         answer:
-          'Yes. Creating trips, adding participants, logging expenses, and viewing balances is completely free with up to 7 active trips. Premium unlocks trip sharing, QR/OCR receipt scanning, live exchange rates, the analytics dashboard, and unlimited trips.',
+          `Yes. Creating trips, adding participants, logging expenses, viewing balances, and sharing up to ${MAX_FREE_SHARED_TRIPS} trips at once is completely free with up to 7 active trips. Premium unlocks QR/OCR receipt scanning, live exchange rates, the analytics dashboard, archiving, more shared trips, and unlimited trips.`,
       },
       {
         question: 'Which languages is Trevvy available in?',
@@ -206,7 +212,7 @@ export const en: Dictionary = {
       {
         question: 'Can I share a trip with friends?',
         answer:
-          'Yes. Share a trip and send the invite link; friends who join can add and edit expenses with you, and everyone sees changes as they happen. Only the trip owner needs Premium — invited friends join for free.',
+          `Yes. Share a trip and send the invite link; friends who join can add and edit expenses with you, and everyone sees changes as they happen. Sharing is free for up to ${MAX_FREE_SHARED_TRIPS} trips at once; for more, the owner needs Premium or a Trip Pass for that trip. Invited friends always join for free.`,
       },
       {
         question: 'How does QR receipt scanning work?',
@@ -241,7 +247,7 @@ export const en: Dictionary = {
       {
         question: 'What is a Trip Pass?',
         answer:
-          "A Trip Pass is a one-time purchase that unlocks Premium features for a single trip for 17 days — receipt scanning, live exchange rates and analytics. It's ideal if you only need Premium for one trip without committing to a subscription. Sharing trips needs a subscription.",
+          "A Trip Pass is a one-time purchase that unlocks Premium features for a single trip for 17 days — receipt scanning, live exchange rates and analytics. It's ideal if you only need Premium for one trip without committing to a subscription. It also lets you share that trip. Archiving trips needs a subscription.",
       },
       {
         question: 'How are settlements optimized?',
@@ -290,7 +296,8 @@ export const en: Dictionary = {
       'Track shared costs, settle balances, and enjoy your trip with friends. The simple, fast, and stress-free way to split travel expenses — share a trip so everyone adds expenses together.',
     featureList: [
       'Expense splitting with optimized settlement',
-      'Trip sharing with live updates',
+      `Trip sharing with live updates, free for up to ${MAX_FREE_SHARED_TRIPS} trips`,
+      'Bank QR settle-up: IPS in Serbia, EPC in the euro area',
       "Supported fiscal QR formats and OCR for printed receipts from any country",
       'Multi-currency support with live exchange rates',
       'Spending analytics and charts',

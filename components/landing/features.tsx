@@ -1,4 +1,4 @@
-import { Calculator, Users, ArrowRightLeft, ScanLine, BarChart2, Globe, Share2, CloudUpload, type LucideIcon } from "lucide-react"
+import { Calculator, Users, ArrowRightLeft, ScanLine, BarChart2, Globe, Share2, CloudUpload, QrCode, type LucideIcon } from "lucide-react"
 import type { Dictionary, FeatureKey } from "@/lib/i18n/types"
 
 const features: { key: FeatureKey; icon: LucideIcon }[] = [
@@ -10,6 +10,7 @@ const features: { key: FeatureKey; icon: LucideIcon }[] = [
   { key: "scan", icon: ScanLine },
   { key: "currency", icon: Globe },
   { key: "analytics", icon: BarChart2 },
+  { key: "qrPay", icon: QrCode },
 ]
 
 export function Features({ t }: { t: Dictionary["features"] }) {

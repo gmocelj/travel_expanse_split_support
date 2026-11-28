@@ -1,3 +1,4 @@
+import { MAX_FREE_SHARED_TRIPS } from '../../pricing.ts'
 import type { Dictionary } from '../types'
 
 // German. Informal "du", as in the app.
@@ -43,7 +44,7 @@ export const de: Dictionary = {
     eyebrow: 'Funktionen',
     title: 'Alles, was du zum Kostenteilen auf Reisen brauchst',
     subtitle:
-      'Genieß die Reise, Trevvy übernimmt das Rechnen. Reisen teilen, QR/OCR-Scan, Live-Wechselkurse und Statistiken sind Teil von Premium.',
+      'Genieß die Reise, Trevvy übernimmt das Rechnen. QR/OCR-Scan, Live-Wechselkurse und Statistiken sind Teil von Premium.',
     items: {
       split: {
         title: 'Kosten einfach teilen',
@@ -51,12 +52,12 @@ export const de: Dictionary = {
       },
       groups: {
         title: 'Gemacht für Gruppenreisen',
-        description: 'Unterkunft, Essen, Transport, Tanken und Ausflüge — alle Reisekosten an einem Ort.',
+        description: 'Reisen, WG, Paare, Events oder Vereine — Unterkunft, Essen, Transport, Tanken und Ausflüge an einem Ort.',
       },
       share: {
         title: 'Reisen mit Freunden teilen',
         description:
-          'Lade Freunde per Link ein. Alle tragen Ausgaben in dieselbe Reise ein und sehen Änderungen sofort. Freunde machen kostenlos mit.',
+          `Lade Freunde per Link ein. Alle tragen Ausgaben in dieselbe Reise ein und sehen Änderungen sofort. Teilen ist für bis zu ${MAX_FREE_SHARED_TRIPS} Reisen gleichzeitig kostenlos, und Freunde machen kostenlos mit.`,
       },
       backup: {
         title: 'Backup in deinem Konto',
@@ -80,6 +81,11 @@ export const de: Dictionary = {
         title: 'Ausgaben-Statistiken',
         description:
           'Ausgaben nach Kategorie und Budget im Vergleich zu den tatsächlichen Kosten für jede Reise, plus alle Reisen eines Jahres.',
+      },
+      qrPay: {
+        title: 'Mit Bank-QR begleichen',
+        description:
+          'Zeig einen Zahlungs-QR-Code für eine Schuld, und deine Freunde zahlen ihn in ihrer Banking-App: EPC-QR (GiroCode) im Euroraum (EUR), IPS-QR in Serbien (RSD).',
       },
     },
   },
@@ -196,7 +202,7 @@ export const de: Dictionary = {
       {
         question: 'Ist Trevvy kostenlos?',
         answer:
-          'Ja. Reisen anlegen, Teilnehmer hinzufügen, Ausgaben erfassen und Salden ansehen ist für bis zu 7 aktive Reisen komplett kostenlos. Premium schaltet Reisen teilen, QR/OCR-Belegscan, Live-Wechselkurse, Statistiken und unbegrenzt viele Reisen frei.',
+          `Ja. Reisen anlegen, Teilnehmer hinzufügen, Ausgaben erfassen, Salden ansehen und bis zu ${MAX_FREE_SHARED_TRIPS} Reisen gleichzeitig teilen ist für bis zu 7 aktive Reisen komplett kostenlos. Premium schaltet QR/OCR-Belegscan, Live-Wechselkurse, Statistiken, das Archivieren, mehr geteilte Reisen und unbegrenzt viele Reisen frei.`,
       },
       {
         question: 'In welchen Sprachen gibt es Trevvy?',
@@ -206,7 +212,7 @@ export const de: Dictionary = {
       {
         question: 'Kann ich eine Reise mit Freunden teilen?',
         answer:
-          'Ja. Teile eine Reise und schick den Einladungslink; Freunde, die beitreten, können Ausgaben mit dir hinzufügen und bearbeiten, und alle sehen Änderungen sofort. Nur der Besitzer der Reise braucht Premium — eingeladene Freunde machen kostenlos mit.',
+          `Ja. Teile eine Reise und schick den Einladungslink; Freunde, die beitreten, können Ausgaben mit dir hinzufügen und bearbeiten, und alle sehen Änderungen sofort. Teilen ist für bis zu ${MAX_FREE_SHARED_TRIPS} Reisen gleichzeitig kostenlos; für mehr braucht der Besitzer Premium oder einen Trip Pass für diese Reise. Eingeladene Freunde machen immer kostenlos mit.`,
       },
       {
         question: 'Wie funktioniert der QR-Scan von Belegen?',
@@ -241,7 +247,7 @@ export const de: Dictionary = {
       {
         question: 'Was ist ein Trip Pass?',
         answer:
-          'Ein Trip Pass ist ein Einmalkauf, der Premium für eine Reise 17 Tage lang freischaltet — Belegscan, Live-Wechselkurse und Statistiken. Ideal, wenn du Premium nur für eine Reise brauchst, ohne Abo. Für das Teilen von Reisen ist ein Abo nötig.',
+          'Ein Trip Pass ist ein Einmalkauf, der Premium für eine Reise 17 Tage lang freischaltet — Belegscan, Live-Wechselkurse und Statistiken. Ideal, wenn du Premium nur für eine Reise brauchst, ohne Abo. Er umfasst auch das Teilen dieser Reise. Für das Archivieren von Reisen ist ein Abo nötig.',
       },
       {
         question: 'Wie optimiert Trevvy die Abrechnung?',
@@ -290,7 +296,8 @@ export const de: Dictionary = {
       'App zum Teilen von Reisekosten mit Freunden: hält fest, wer was bezahlt hat, teilt die Kosten und zeigt, wer wem wie viel schuldet.',
     featureList: [
       'Kosten teilen mit Abrechnung über möglichst wenige Zahlungen',
-      'Reisen teilen mit Live-Updates',
+      `Reisen teilen mit Live-Updates, kostenlos für bis zu ${MAX_FREE_SHARED_TRIPS} Reisen`,
+      'Mit Bank-QR begleichen: EPC im Euroraum, IPS in Serbien',
       "Unterstützte Fiskalbeleg-QR-Formate und OCR für gedruckte Belege aus jedem Land",
       'Mehrere Währungen und Live-Wechselkurse',
       'Ausgaben-Statistiken und Diagramme',

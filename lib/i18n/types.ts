@@ -11,6 +11,7 @@ export type FeatureKey =
   | 'scan'
   | 'currency'
   | 'analytics'
+  | 'qrPay'
 
 export type StepKey = 'create' | 'participants' | 'record' | 'calculate'
 

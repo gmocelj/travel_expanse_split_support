@@ -1,3 +1,4 @@
+import { MAX_FREE_SHARED_TRIPS } from '../../pricing.ts'
 import type { Dictionary } from '../types'
 
 // Bosnian, ijekavian, Latin script. Informal "ti", as in the app.
@@ -44,7 +45,7 @@ export const bs: Dictionary = {
     eyebrow: 'Mogućnosti',
     title: 'Sve što ti treba za podjelu troškova na putovanju',
     subtitle:
-      'Ti uživaj u putovanju, a Trevvy računa novac. Dijeljenje putovanja, QR/OCR skeniranje, kursna lista uživo i analitika su dio Premium paketa.',
+      'Ti uživaj u putovanju, a Trevvy računa novac. QR/OCR skeniranje, kursna lista uživo i analitika su dio Premium paketa.',
     items: {
       split: {
         title: 'Laka podjela troškova',
@@ -52,12 +53,12 @@ export const bs: Dictionary = {
       },
       groups: {
         title: 'Napravljeno za grupna putovanja',
-        description: 'Smještaj, hrana, prevoz, gorivo i izleti — svi troškovi puta na jednom mjestu.',
+        description: 'Putovanja, zajednički stan, parovi, događaji ili klubovi — smještaj, hrana, prevoz, gorivo i izleti na jednom mjestu.',
       },
       share: {
         title: 'Podijeli putovanje s društvom',
         description:
-          'Pozovi prijatelje linkom. Svi upisuju troškove u isto putovanje i odmah vide promjene. Prijatelji se pridružuju besplatno.',
+          `Pozovi prijatelje linkom. Svi upisuju troškove u isto putovanje i odmah vide promjene. Dijeljenje je besplatno za do ${MAX_FREE_SHARED_TRIPS} putovanja istovremeno, a prijatelji se pridružuju besplatno.`,
       },
       backup: {
         title: 'Sigurnosna kopija na računu',
@@ -81,6 +82,11 @@ export const bs: Dictionary = {
         title: 'Analitika potrošnje',
         description:
           'Potrošnja po kategorijama i budžet naspram stvarnih troškova za svako putovanje, plus pregled svih putovanja u godini.',
+      },
+      qrPay: {
+        title: 'Poravnanje QR kodom banke',
+        description:
+          'Pokaži QR kod za plaćanje duga i prijatelj ga plati iz aplikacije svoje banke: IPS QR u Srbiji (RSD), EPC QR u eurozoni (EUR).',
       },
     },
   },
@@ -197,7 +203,7 @@ export const bs: Dictionary = {
       {
         question: 'Da li je Trevvy besplatan?',
         answer:
-          'Da. Pravljenje putovanja, dodavanje učesnika, upisivanje troškova i pregled stanja potpuno su besplatni za do 7 aktivnih putovanja. Premium otključava dijeljenje putovanja, QR/OCR skeniranje računa, kursnu listu uživo, analitiku i neograničen broj putovanja.',
+          `Da. Pravljenje putovanja, dodavanje učesnika, upisivanje troškova, pregled stanja i dijeljenje do ${MAX_FREE_SHARED_TRIPS} putovanja istovremeno potpuno su besplatni za do 7 aktivnih putovanja. Premium otključava QR/OCR skeniranje računa, kursnu listu uživo, analitiku, arhiviranje, više dijeljenih putovanja i neograničen broj putovanja.`,
       },
       {
         question: 'Na kojim jezicima je Trevvy dostupan?',
@@ -212,7 +218,7 @@ export const bs: Dictionary = {
       {
         question: 'Mogu li podijeliti putovanje s prijateljima?',
         answer:
-          'Da. Podijeli putovanje i pošalji link za poziv; prijatelji koji se pridruže mogu dodavati i mijenjati troškove s tobom, a svi odmah vide promjene. Premium treba samo vlasniku putovanja — pozvani prijatelji se pridružuju besplatno.',
+          `Da. Podijeli putovanje i pošalji link za poziv; prijatelji koji se pridruže mogu dodavati i mijenjati troškove s tobom, a svi odmah vide promjene. Dijeljenje je besplatno za do ${MAX_FREE_SHARED_TRIPS} putovanja istovremeno; za više vlasniku treba Premium ili Trip Pass za to putovanje. Pozvani prijatelji se uvijek pridružuju besplatno.`,
       },
       {
         question: 'Kako radi skeniranje QR koda s računa?',
@@ -247,7 +253,7 @@ export const bs: Dictionary = {
       {
         question: 'Šta je Trip Pass?',
         answer:
-          'Trip Pass je jednokratna kupovina koja otključava Premium za jedno putovanje na 17 dana — skeniranje računa, kursnu listu uživo i analitiku. Idealan je ako ti Premium treba samo za jedno putovanje, bez pretplate. Za dijeljenje putovanja potrebna je pretplata.',
+          'Trip Pass je jednokratna kupovina koja otključava Premium za jedno putovanje na 17 dana — skeniranje računa, kursnu listu uživo i analitiku. Idealan je ako ti Premium treba samo za jedno putovanje, bez pretplate. Uključuje i dijeljenje tog putovanja. Za arhiviranje putovanja potrebna je pretplata.',
       },
       {
         question: 'Kako Trevvy smanjuje broj uplata?',
@@ -296,7 +302,8 @@ export const bs: Dictionary = {
       'Aplikacija za podjelu troškova putovanja s društvom: bilježi ko je šta platio, dijeli troškove i pokazuje ko kome koliko duguje.',
     featureList: [
       'Podjela troškova s izmirenjem uz najmanje uplata',
-      'Dijeljenje putovanja s promjenama uživo',
+      `Dijeljenje putovanja s promjenama uživo, besplatno za do ${MAX_FREE_SHARED_TRIPS} putovanja`,
+      'Poravnanje QR kodom banke: IPS u Srbiji, EPC u eurozoni',
       "Podržani fiskalni QR formati i OCR za štampane račune iz bilo koje zemlje",
       'Više valuta i kursna lista uživo',
       'Analitika i grafikoni potrošnje',
