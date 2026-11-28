@@ -13,6 +13,7 @@ export const STORE_PLACEMENTS = [
   'join',
   'open-scan',
   'open-new-trip',
+  'guest',
 ] as const
 
 export type StorePlacement = (typeof STORE_PLACEMENTS)[number]

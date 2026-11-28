@@ -1,0 +1,95 @@
+{
+  "name": "percentage_split",
+  "input": {
+    "trip": {
+      "name": "Test trip",
+      "currency_code": "EUR",
+      "currency_symbol": "€",
+      "start_date": "2026-07-01",
+      "end_date": "2026-07-10"
+    },
+    "participants": [
+      {
+        "id": "p-alice",
+        "name": "Alice"
+      },
+      {
+        "id": "p-bob",
+        "name": "Bob"
+      },
+      {
+        "id": "p-carol",
+        "name": "Carol"
+      }
+    ],
+    "expenses": [
+      {
+        "id": "e1",
+        "name": "Expense e1",
+        "amount": 200,
+        "currency_code": "EUR",
+        "exchange_rate": null,
+        "payer_id": "p-carol",
+        "participant_ids": [
+          "p-alice",
+          "p-bob",
+          "p-carol"
+        ],
+        "split_type": "percentage",
+        "split_details": "{\"p-alice\":50,\"p-bob\":30,\"p-carol\":20}",
+        "category": "food",
+        "created_at": "2026-07-02T10:00:00Z",
+        "via_guest": false
+      },
+      {
+        "id": "e2",
+        "name": "Expense e2",
+        "amount": 59.99,
+        "currency_code": "EUR",
+        "exchange_rate": null,
+        "payer_id": "p-alice",
+        "participant_ids": [
+          "p-alice",
+          "p-bob"
+        ],
+        "split_type": "percentage",
+        "split_details": "{\"p-alice\":33.3,\"p-bob\":66.7}",
+        "category": "food",
+        "created_at": "2026-07-02T10:00:00Z",
+        "via_guest": false
+      }
+    ],
+    "settlements": []
+  },
+  "expected": {
+    "balances": {
+      "p-alice": -59.98667,
+      "p-bob": -100.01333,
+      "p-carol": 160.0
+    },
+    "debts_before_settlements": [
+      {
+        "from": "p-alice",
+        "to": "p-carol",
+        "amount": 59.98667
+      },
+      {
+        "from": "p-bob",
+        "to": "p-carol",
+        "amount": 100.01333
+      }
+    ],
+    "debts": [
+      {
+        "from": "p-alice",
+        "to": "p-carol",
+        "amount": 59.99
+      },
+      {
+        "from": "p-bob",
+        "to": "p-carol",
+        "amount": 100.01
+      }
+    ]
+  }
+}

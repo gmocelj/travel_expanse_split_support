@@ -1,0 +1,62 @@
+{
+  "name": "trip_in_usd_with_eur_expense",
+  "input": {
+    "trip": {
+      "name": "Test trip",
+      "currency_code": "USD",
+      "currency_symbol": "$",
+      "start_date": "2026-07-01",
+      "end_date": "2026-07-10"
+    },
+    "participants": [
+      {
+        "id": "p-alice",
+        "name": "Alice"
+      },
+      {
+        "id": "p-bob",
+        "name": "Bob"
+      }
+    ],
+    "expenses": [
+      {
+        "id": "e1",
+        "name": "Expense e1",
+        "amount": 50,
+        "currency_code": "EUR",
+        "exchange_rate": 1.08,
+        "payer_id": "p-bob",
+        "participant_ids": [
+          "p-alice",
+          "p-bob"
+        ],
+        "split_type": "equal",
+        "split_details": null,
+        "category": "food",
+        "created_at": "2026-07-02T10:00:00Z",
+        "via_guest": false
+      }
+    ],
+    "settlements": []
+  },
+  "expected": {
+    "balances": {
+      "p-alice": -27.0,
+      "p-bob": 27.0
+    },
+    "debts_before_settlements": [
+      {
+        "from": "p-alice",
+        "to": "p-bob",
+        "amount": 27.0
+      }
+    ],
+    "debts": [
+      {
+        "from": "p-alice",
+        "to": "p-bob",
+        "amount": 27.0
+      }
+    ]
+  }
+}

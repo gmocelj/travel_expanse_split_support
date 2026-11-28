@@ -1,0 +1,41 @@
+import { formatMoney } from '@/lib/guest/format'
+import { fillTemplate, type GuestTexts } from '@/lib/i18n/guest'
+import type { BalanceView } from '@/lib/guest/view-model'
+import { cardClass } from './styles'
+
+interface BalancesSectionProps {
+  balances: BalanceView[]
+  symbol: string
+  htmlLang: string
+  texts: GuestTexts['balances']
+}
+
+const SETTLED_LIMIT = 0.01
+
+export function BalancesSection({ balances, symbol, htmlLang, texts }: BalancesSectionProps) {
+  return (
+    <section aria-labelledby="guest-balances" className={cardClass}>
+      <h2 id="guest-balances" className="mb-3 text-lg font-semibold">
+        {texts.title}
+      </h2>
+      {balances.length === 0 ? (
+        <p className="text-muted-foreground">{texts.empty}</p>
+      ) : (
+        <ul className="divide-y divide-border">
+          {balances.map((balance) => (
+            <li key={balance.id} className="flex flex-wrap items-baseline justify-between gap-x-4 py-2">
+              <span className="break-words font-medium">{balance.name}</span>
+              <span className="text-muted-foreground">{describe(balance.amount, symbol, htmlLang, texts)}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  )
+}
+
+function describe(amount: number, symbol: string, htmlLang: string, texts: GuestTexts['balances']): string {
+  if (Math.abs(amount) <= SETTLED_LIMIT) return texts.settled
+  const template = amount > 0 ? texts.owed : texts.owes
+  return fillTemplate(template, { amount: formatMoney(Math.abs(amount), symbol, htmlLang) })
+}

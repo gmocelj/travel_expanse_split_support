@@ -10,7 +10,7 @@
     "@typescript-eslint/no-unused-vars": "Delete the unused code. For a required but unused parameter, prefix it with `_`.",
     "no-empty": "An empty block hides the failure. Handle it, rethrow it, or console.error it with context.",
     "layer-lib-pure": "lib/ holds data, i18n and helpers used by both pages and tests (tests import lib/*.ts directly under node --test). Importing React components or app/ code there breaks the tests and couples data to UI. Move the shared piece into lib/, or pass it in as a parameter from the component.",
-    "layer-ui-generic": "components/ui/ is the generic shadcn/ui kit. It must not know about landing/legal pages or routes. Move page-specific logic into components/landing (or legal) and pass data to the ui component via props.",
+    "layer-ui-generic": "components/ui/ is the generic shadcn/ui kit. It must not know about landing/legal/guest pages or routes. Move page-specific logic into components/landing (or legal, guest) and pass data to the ui component via props.",
     "layer-components-no-app": "Components must not import from app/ (routes). Move the shared code into components/ or lib/ and import it from both.",
     "typescript:S3776": "This function is hard to follow (cognitive complexity). Use early returns, extract a named helper per step, or a lookup table instead of if/else chains. Do not split into helpers nobody else calls just to beat the number.",
     "typescript:S1541": "Too many paths through this function to test. Extract branches into named functions or replace a switch/if-chain with a map. If the branching is essential (e.g. a locale switch), say so in your answer.",
@@ -160,10 +160,12 @@
             "components/landing/**",
             "components/legal",
             "components/legal/**",
+            "components/guest",
+            "components/guest/**",
             "app",
             "app/**"
           ],
-          "message": "components/ui/ is the generic shadcn kit; keep page-specific code in components/landing|legal and pass data via props."
+          "message": "components/ui/ is the generic shadcn kit; keep page-specific code in components/landing|legal|guest and pass data via props."
         },
         {
           "name": "layer-components-no-app",

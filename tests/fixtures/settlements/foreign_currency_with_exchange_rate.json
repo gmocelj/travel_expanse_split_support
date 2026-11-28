@@ -1,0 +1,113 @@
+{
+  "name": "foreign_currency_with_exchange_rate",
+  "input": {
+    "trip": {
+      "name": "Test trip",
+      "currency_code": "EUR",
+      "currency_symbol": "€",
+      "start_date": "2026-07-01",
+      "end_date": "2026-07-10"
+    },
+    "participants": [
+      {
+        "id": "p-alice",
+        "name": "Alice"
+      },
+      {
+        "id": "p-bob",
+        "name": "Bob"
+      },
+      {
+        "id": "p-carol",
+        "name": "Carol"
+      }
+    ],
+    "expenses": [
+      {
+        "id": "e1",
+        "name": "Expense e1",
+        "amount": 100,
+        "currency_code": "USD",
+        "exchange_rate": 0.9234,
+        "payer_id": "p-alice",
+        "participant_ids": [
+          "p-alice",
+          "p-bob",
+          "p-carol"
+        ],
+        "split_type": "equal",
+        "split_details": null,
+        "category": "food",
+        "created_at": "2026-07-02T10:00:00Z",
+        "via_guest": false
+      },
+      {
+        "id": "e2",
+        "name": "Expense e2",
+        "amount": 5000,
+        "currency_code": "JPY",
+        "exchange_rate": 0.00612,
+        "payer_id": "p-bob",
+        "participant_ids": [
+          "p-alice",
+          "p-bob",
+          "p-carol"
+        ],
+        "split_type": "equal",
+        "split_details": null,
+        "category": "food",
+        "created_at": "2026-07-02T10:00:00Z",
+        "via_guest": false
+      },
+      {
+        "id": "e3",
+        "name": "Expense e3",
+        "amount": 42,
+        "currency_code": "EUR",
+        "exchange_rate": null,
+        "payer_id": "p-carol",
+        "participant_ids": [
+          "p-alice",
+          "p-carol"
+        ],
+        "split_type": "equal",
+        "split_details": null,
+        "category": "food",
+        "created_at": "2026-07-02T10:00:00Z",
+        "via_guest": false
+      }
+    ],
+    "settlements": []
+  },
+  "expected": {
+    "balances": {
+      "p-alice": 30.36,
+      "p-bob": -10.380000000000003,
+      "p-carol": -19.980000000000004
+    },
+    "debts_before_settlements": [
+      {
+        "from": "p-bob",
+        "to": "p-alice",
+        "amount": 10.380000000000003
+      },
+      {
+        "from": "p-carol",
+        "to": "p-alice",
+        "amount": 19.980000000000004
+      }
+    ],
+    "debts": [
+      {
+        "from": "p-bob",
+        "to": "p-alice",
+        "amount": 10.38
+      },
+      {
+        "from": "p-carol",
+        "to": "p-alice",
+        "amount": 19.98
+      }
+    ]
+  }
+}

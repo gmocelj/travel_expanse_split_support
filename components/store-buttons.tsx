@@ -5,8 +5,8 @@ import { appStoreUrl, googlePlayUrl, type StorePlacement } from '@/lib/store-lin
 interface StoreButtonsProps {
   /** Where the buttons sit; becomes the campaign name on both store links. */
   placement: StorePlacement
-  /** Custom-scheme link behind the "Open in Trevvy" button. */
-  deepLink: string
+  /** Custom-scheme link behind the "Open in Trevvy" button; without it the button is left out. */
+  deepLink?: string
   texts: JoinTexts['join']
 }
 
@@ -45,13 +45,15 @@ export function StoreButtons({ placement, deepLink, texts }: StoreButtonsProps) 
       </a>
 
       {/* Secondary: deep link */}
-      <a
-        href={deepLink}
-        className="inline-flex items-center justify-center w-full rounded-xl border border-border bg-secondary text-secondary-foreground font-medium text-base h-12 px-6 transition-all duration-150 hover:bg-secondary/80 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-        aria-label={texts.openInAppLabel}
-      >
-        {texts.openInApp}
-      </a>
+      {deepLink !== undefined && (
+        <a
+          href={deepLink}
+          className="inline-flex items-center justify-center w-full rounded-xl border border-border bg-secondary text-secondary-foreground font-medium text-base h-12 px-6 transition-all duration-150 hover:bg-secondary/80 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          aria-label={texts.openInAppLabel}
+        >
+          {texts.openInApp}
+        </a>
+      )}
     </div>
   )
 }
