@@ -39,8 +39,9 @@ export default function TermsOfUse() {
       <LegalSection title="Free plan and Premium">
         <LegalText>
           The free plan has limits. For example, you can have up to 7 active trips. Receipt scanning, the trip
-          dashboard and live exchange rates need Premium or a Trip Pass for that trip. Sharing trips and inviting
-          members need Premium. The current limits and features are shown in the app.
+          dashboard and live exchange rates need Premium or a Trip Pass for that trip. You can share up to 2 trips at
+          once for free; sharing more needs Premium or a Trip Pass for that trip, and archiving trips needs Premium.
+          The current limits and features are shown in the app.
         </LegalText>
       </LegalSection>
 

@@ -84,7 +84,7 @@ export const bs: Dictionary = {
           'Potrošnja po kategorijama i budžet naspram stvarnih troškova za svako putovanje, plus pregled svih putovanja u godini.',
       },
       qrPay: {
-        title: 'Poravnanje QR kodom banke',
+        title: 'Izmirenje duga QR kodom banke',
         description:
           'Pokaži QR kod za plaćanje duga i prijatelj ga plati iz aplikacije svoje banke: IPS QR u Srbiji (RSD), EPC QR u eurozoni (EUR).',
       },
@@ -303,7 +303,7 @@ export const bs: Dictionary = {
     featureList: [
       'Podjela troškova s izmirenjem uz najmanje uplata',
       `Dijeljenje putovanja s promjenama uživo, besplatno za do ${MAX_FREE_SHARED_TRIPS} putovanja`,
-      'Poravnanje QR kodom banke: IPS u Srbiji, EPC u eurozoni',
+      'Izmirenje duga QR kodom banke: IPS u Srbiji, EPC u eurozoni',
       "Podržani fiskalni QR formati i OCR za štampane račune iz bilo koje zemlje",
       'Više valuta i kursna lista uživo',
       'Analitika i grafikoni potrošnje',

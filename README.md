@@ -17,7 +17,7 @@ Thank you for using Trevvy! If you need help or have any questions, we're here f
 <details markdown="1">
   <summary markdown="1">What's included in Premium?</summary>
 
-  Premium unlocks unlimited trips (the free version allows 7 active trips), trip sharing, QR and OCR receipt scanning, the analytics dashboard, and live exchange rates for multi-currency trips. A Trip Pass unlocks the same features for a single trip for 17 days, except sharing, which needs a subscription.
+  Premium unlocks unlimited trips (the free version allows 7 active trips), sharing more than 2 trips at once, archiving, QR and OCR receipt scanning, the analytics dashboard, and live exchange rates for multi-currency trips. A Trip Pass unlocks these features for a single trip for 17 days, including sharing that trip; archiving needs a subscription.
 </details>
 
 <details markdown="1">
@@ -38,7 +38,7 @@ Thank you for using Trevvy! If you need help or have any questions, we're here f
 <details markdown="1">
   <summary markdown="1">How do I share a trip with friends?</summary>
 
-  Open the trip and tap Share, then send the invite link. Friends who join can add and edit expenses with you and see changes live. Sharing needs a Premium subscription for the trip owner; invited friends join for free and need the latest version of Trevvy.
+  Open the trip and tap Share, then send the invite link. Friends who join can add and edit expenses with you and see changes live. Sharing is free for up to 2 trips at once; for more, the owner needs Premium or a Trip Pass for that trip. Invited friends join for free and need the latest version of Trevvy.
 </details>
 
 <details markdown="1">
