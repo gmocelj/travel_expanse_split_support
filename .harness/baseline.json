@@ -1,0 +1,55 @@
+{
+  "sonar-items:site": {
+    "analysis": "2026-11-28T09:30:48+0000",
+    "commit": "30a2113",
+    "items": {
+      "components/ui/chart.tsx|S1067": {
+        "{formatter && item?.value !== undefined && item.name ? (": [
+          5.0
+        ]
+      },
+      "components/ui/chart.tsx|S1541": {
+        "const tooltipLabel = React.useMemo(() => {": [
+          11.0
+        ],
+        "getPayloadConfigFromPayload": [
+          12.0
+        ],
+        "{payload.map((item, index) => {": [
+          17.0
+        ]
+      },
+      "components/ui/sidebar.tsx|S104": {
+        "": [
+          661.0
+        ]
+      },
+      "components/ui/slider.tsx|S3358": {
+        ": Array.isArray(defaultValue)": [
+          0.0
+        ]
+      },
+      "components/ui/use-mobile.tsx|duplication": {
+        "": [
+          17.0
+        ]
+      },
+      "components/ui/use-toast.ts|duplication": {
+        "": [
+          191.0
+        ]
+      },
+      "hooks/use-mobile.ts|duplication": {
+        "": [
+          17.0
+        ]
+      },
+      "hooks/use-toast.ts|duplication": {
+        "": [
+          191.0
+        ]
+      }
+    },
+    "recorded": "2026-11-28T10:33:18"
+  }
+}

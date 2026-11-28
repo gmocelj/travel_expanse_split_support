@@ -1,0 +1,31 @@
+{
+  "fail_on_severities": ["BLOCKER", "CRITICAL", "MAJOR"],
+  "fail_on_quality_gate": false,
+  "max_issues_shown": 25,
+  "metrics_profile": {
+    "name": "Harness way",
+    "parent": "Sonar agentic AI",
+    "limits": {
+      "cognitive_complexity": 15, "cyclomatic_complexity": 10, "class_complexity": 200,
+      "function_lines": 80, "file_lines": 600, "parameters": 7, "nesting": 4,
+      "expression_operators": 4, "nested_functions": 4, "class_coupling": 30,
+      "inheritance_depth": 5, "nested_ternaries": true
+    },
+    "rules": {}
+  },
+  "changed_lines_coverage": { "enabled": false },
+  "targets": [
+    {
+      "id": "site", "key": "trevvy-site", "name": "trevvy.app site", "kind": "cli", "base": ".",
+      "scanner": "docker",
+      "properties": {
+        "sonar.sources": "app,components,lib,hooks,scripts,styles",
+        "sonar.tests": "tests",
+        "sonar.test.inclusions": "tests/**/*.mjs",
+        "sonar.exclusions": "**/node_modules/**,**/.next/**,**/out/**,**/*.d.ts,.harness/**",
+        "sonar.cpd.exclusions": "lib/i18n/dictionaries/**",
+        "sonar.typescript.tsconfigPath": "tsconfig.json"
+      }
+    }
+  ]
+}

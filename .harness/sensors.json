@@ -1,0 +1,259 @@
+{
+  "version": 1,
+  "guidance": "Fix the cause. Never weaken a sensor (eslint-disable without a reason, eslint-suppressions.json edits, skipped tests, config or baseline edits) unless the user asked; if a finding is wrong, say so in your answer.",
+  "guard_mode": "ask",
+  "stop_max_blocks": 3,
+  "rule_guidance": {
+    "react-hooks/set-state-in-effect": "setState inside an effect causes an extra render pass and flicker on this static site. Derive the value during render, use a lazy useState initialiser, or useSyncExternalStore for browser APIs. Existing cases live in eslint-suppressions.json; do not add new entries there — that file is the accepted-debt baseline and a human decides what goes in.",
+    "@typescript-eslint/no-explicit-any": "Type it where the shape is knowable — that is most cases here (dictionaries have types in lib/i18n/types.ts). Where the value genuinely has no stable shape, use `unknown` and narrow, or add `// eslint-disable-next-line @typescript-eslint/no-explicit-any -- <reason>`. Never widen a type to make an error go away.",
+    "@typescript-eslint/no-floating-promises": "A promise is created and not awaited. Add await, return it, or — if fire-and-forget is deliberate — add .catch() with real handling and a comment saying why nothing waits for it.",
+    "@typescript-eslint/no-unused-vars": "Delete the unused code. For a required but unused parameter, prefix it with `_`.",
+    "no-empty": "An empty block hides the failure. Handle it, rethrow it, or console.error it with context.",
+    "layer-lib-pure": "lib/ holds data, i18n and helpers used by both pages and tests (tests import lib/*.ts directly under node --test). Importing React components or app/ code there breaks the tests and couples data to UI. Move the shared piece into lib/, or pass it in as a parameter from the component.",
+    "layer-ui-generic": "components/ui/ is the generic shadcn/ui kit. It must not know about landing/legal pages or routes. Move page-specific logic into components/landing (or legal) and pass data to the ui component via props.",
+    "layer-components-no-app": "Components must not import from app/ (routes). Move the shared code into components/ or lib/ and import it from both.",
+    "typescript:S3776": "This function is hard to follow (cognitive complexity). Use early returns, extract a named helper per step, or a lookup table instead of if/else chains. Do not split into helpers nobody else calls just to beat the number.",
+    "typescript:S1541": "Too many paths through this function to test. Extract branches into named functions or replace a switch/if-chain with a map. If the branching is essential (e.g. a locale switch), say so in your answer.",
+    "typescript:S6759": "Mark component props as read-only: `Readonly<Props>` or `readonly` fields. Mechanical fix; do it in files you touch."
+  },
+  "protected": [
+    "eslint.config.mjs",
+    "eslint-suppressions.json",
+    "tsconfig.json",
+    "next.config.mjs",
+    ".claude/settings.json",
+    ".harness/**"
+  ],
+  "sensors": [
+    {
+      "id": "web-lint",
+      "title": "ESLint (next/core-web-vitals + typescript)",
+      "kind": "maintainability",
+      "tier": "turn",
+      "paths": [
+        "app/**/*.{ts,tsx,js,jsx,mjs}",
+        "components/**/*.{ts,tsx}",
+        "lib/**/*.{ts,tsx}",
+        "hooks/**/*.{ts,tsx}",
+        "scripts/**/*.{js,mjs}",
+        "tests/**/*.mjs",
+        "*.{mjs,ts}"
+      ],
+      "on_edit": "HARNESS_ESLINT_FAST=1 pnpm exec eslint --max-warnings 0 --no-warn-ignored --format .harness/formatters/eslint-agent.cjs {file}",
+      "edit_timeout": 40,
+      "changed_command": "pnpm exec eslint --cache --cache-location .harness/state/eslintcache --max-warnings 0 --no-warn-ignored --format .harness/formatters/eslint-agent.cjs {changed}",
+      "command": "pnpm exec eslint --cache --cache-location .harness/state/eslintcache --max-warnings 3 --format .harness/formatters/eslint-agent.cjs .",
+      "line_filter": "changed",
+      "rule_pattern": ":\\d+:\\d+: (?:error|warning) (\\S+) —",
+      "count_regex": ":\\d+:\\d+: (?:error|warning) ",
+      "show_regex": ":\\d+:\\d+: (error|warning) |→|eslint-summary|Error|Oops",
+      "max_lines": 30,
+      "timeout": 180,
+      "guidance": "Fix every finding on the lines you changed. A disable comment needs `-- <reason>` on the narrowest line; never add entries to eslint-suppressions.json or raise --max-warnings. The full-repo run allows the 3 pre-existing warnings only."
+    },
+    {
+      "id": "web-types",
+      "title": "TypeScript (tsc --noEmit)",
+      "kind": "maintainability",
+      "tier": "turn",
+      "paths": [
+        "**/*.{ts,tsx}",
+        "tsconfig.json",
+        "package.json",
+        "pnpm-lock.yaml"
+      ],
+      "command": "pnpm exec tsc --noEmit -p tsconfig.json",
+      "show_regex": "error TS\\d+",
+      "count_regex": "error TS\\d+",
+      "max_lines": 25,
+      "timeout": 180,
+      "guidance": "Fix types at the source. No `any`, `as unknown as`, `@ts-ignore`/`@ts-expect-error` or non-null `!` to silence errors. The whole project is checked because a change can break callers elsewhere."
+    },
+    {
+      "id": "web-build-test",
+      "title": "Static export build + node tests",
+      "kind": "behaviour",
+      "tier": "turn",
+      "paths": [
+        "app/**",
+        "components/**",
+        "lib/**",
+        "hooks/**",
+        "styles/**",
+        "public/**",
+        "scripts/**",
+        "tests/**",
+        "package.json",
+        "pnpm-lock.yaml",
+        "next.config.mjs",
+        "postcss.config.mjs",
+        "tsconfig.json"
+      ],
+      "command": "pnpm build > .harness/state/build.log 2>&1 || { tail -40 .harness/state/build.log; echo 'BUILD FAILED (full log: .harness/state/build.log)'; exit 1; }; pnpm test",
+      "show_regex": "✖|not ok|AssertionError|Error|BUILD FAILED|expected|actual|missing|# fail|ℹ fail",
+      "max_lines": 40,
+      "timeout": 180,
+      "guidance": "Fix the code, or the test if the requirement changed — never delete assertions, add .skip/.todo, or loosen a regex to get green. tests/site-build.test.mjs reads out/, so this sensor always rebuilds first. When you add a locale or a page, update lib/i18n/config.ts, every dictionary in lib/i18n/dictionaries/, scripts/set-html-lang.mjs and the LOCALES map in tests/site-build.test.mjs together."
+    },
+    {
+      "id": "bundle-budget",
+      "title": "JS bundle budget (gzip)",
+      "kind": "performance",
+      "tier": "turn",
+      "requires": [
+        "web-build-test"
+      ],
+      "paths": [
+        "app/**",
+        "components/**",
+        "lib/**",
+        "hooks/**",
+        "package.json",
+        "pnpm-lock.yaml",
+        "next.config.mjs"
+      ],
+      "command": "{python} {harness}/tools/bundle_budget.py 'out/_next/static/chunks/**/*.js' --budget-kb 260 --top 5",
+      "error_exit_codes": [
+        3
+      ],
+      "metric_regex": "total_gz_kb=([\\d.]+)",
+      "metric_name": "total_gz_kb",
+      "max_lines": 10,
+      "guidance": "The site's client JS grew past 260 kB gzip (238 kB on 2026-11-28). Find the import that pulled it in (a heavy library, a whole icon set, a component that should stay a server component) and remove or narrow it. Do not raise the budget; if the growth is intended, say so in your answer and let the user decide."
+    },
+    {
+      "id": "layers",
+      "title": "Architecture: import layers",
+      "kind": "architecture",
+      "tier": "turn",
+      "builtin": "imports",
+      "language": "ts",
+      "root": ".",
+      "aliases": {
+        "@/": ""
+      },
+      "paths": [
+        "app/**",
+        "components/**",
+        "lib/**",
+        "hooks/**"
+      ],
+      "rules": [
+        {
+          "name": "layer-lib-pure",
+          "from": "lib/**",
+          "forbid": [
+            "app",
+            "app/**",
+            "components",
+            "components/**",
+            "hooks",
+            "hooks/**"
+          ],
+          "message": "lib/ must not import app/, components/ or hooks/. Move the shared piece into lib/ or pass it in from the caller."
+        },
+        {
+          "name": "layer-ui-generic",
+          "from": "components/ui/**",
+          "forbid": [
+            "components/landing",
+            "components/landing/**",
+            "components/legal",
+            "components/legal/**",
+            "app",
+            "app/**"
+          ],
+          "message": "components/ui/ is the generic shadcn kit; keep page-specific code in components/landing|legal and pass data via props."
+        },
+        {
+          "name": "layer-components-no-app",
+          "from": "components/**",
+          "forbid": [
+            "app",
+            "app/**"
+          ],
+          "message": "Components must not import routes from app/. Move shared code to components/ or lib/."
+        }
+      ],
+      "guidance": "Move the code to the layer that may import it. Do not change these rules without asking the user."
+    },
+    {
+      "id": "suppressions",
+      "title": "New suppressions / skipped tests",
+      "kind": "maintainability",
+      "tier": "turn",
+      "builtin": "suppressions"
+    },
+    {
+      "id": "protected-config",
+      "title": "Quality config changes",
+      "kind": "maintainability",
+      "tier": "turn",
+      "builtin": "protected",
+      "severity": "warn"
+    },
+    {
+      "id": "secrets",
+      "title": "Secrets in staged changes (gitleaks)",
+      "kind": "security",
+      "tier": "commit",
+      "command": "gitleaks git --pre-commit --staged --redact --verbose --no-banner --log-level warn .",
+      "show_regex": "Finding|Secret|RuleID|File|Line|leaks found|WRN|ERR",
+      "max_lines": 30,
+      "timeout": 60,
+      "guidance": "Remove the secret from the change (unstage it, move it to an env variable that is not committed) and tell the user — a secret that was ever committed must be rotated. Never add a gitleaks allow rule or .gitleaksignore entry yourself."
+    },
+    {
+      "id": "deps-audit",
+      "title": "Vulnerable dependencies (high+, prod)",
+      "kind": "security",
+      "tier": "commit",
+      "paths": [
+        "package.json",
+        "pnpm-lock.yaml"
+      ],
+      "command": "{python} {harness}/tools/deps_audit.py --npm .",
+      "error_exit_codes": [
+        3
+      ],
+      "count_regex": " (HIGH|CRITICAL) ",
+      "show_regex": "HIGH|CRITICAL|→|deps-audit|COULD NOT",
+      "max_lines": 25,
+      "timeout": 120,
+      "guidance": "Upgrade to a fixed version (pnpm add <pkg>@<fixed>; for a transitive package add a narrow entry to pnpm.overrides in package.json, e.g. \"pkg@<fixed\": \"^fixed\") and re-run the build and tests. Do not write advisories into .harness/baseline.json yourself; known vulnerabilities are the user's decision. If no fix exists, say so in your answer."
+    },
+    {
+      "id": "deps-audit-all",
+      "title": "Vulnerable dependencies (report)",
+      "kind": "security",
+      "tier": "slow",
+      "severity": "warn",
+      "command": "{python} {harness}/tools/deps_audit.py --npm .",
+      "error_exit_codes": [
+        3
+      ],
+      "count_regex": " (HIGH|CRITICAL) ",
+      "show_regex": "HIGH|CRITICAL|deps-audit|COULD NOT",
+      "max_lines": 15,
+      "timeout": 120
+    },
+    {
+      "id": "sonar",
+      "title": "SonarQube (local, trevvy-site)",
+      "kind": "maintainability",
+      "tier": "slow",
+      "command": "{python} .harness/sonar.py scan --changed",
+      "timeout": 1200,
+      "error_exit_codes": [
+        3
+      ],
+      "warn_exit_codes": [
+        2
+      ],
+      "metric_regex": "total_open=(\\d+)",
+      "show_regex": "^\\s+\\S+:\\S+ \\[|SonarQube|pre-existing|→|COULD NOT|duplicat|metrics of|cognitive \\d|note:|coverage|not executed",
+      "max_lines": 40,
+      "guidance": "Fix new issues on the lines you changed and any function you made more complex than the limits (cyclomatic 10, cognitive 15, 80 lines/function, 600 lines/file, 7 parameters, nesting 4). Split along a real seam; do not mark issues as won't-fix in the Sonar UI and never re-run `sonar.py baseline` yourself."
+    }
+  ]
+}
