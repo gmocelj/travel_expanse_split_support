@@ -1,7 +1,7 @@
 import sharp from 'sharp'
-import path from 'path'
-import { fileURLToPath } from 'url'
-import { readdirSync, existsSync } from 'fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { readdirSync } from 'node:fs'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const screenshotsDir = path.join(__dirname, '..', 'public', 'screenshots')
@@ -32,7 +32,9 @@ async function run() {
   console.log('Done.')
 }
 
-run().catch((err) => {
+try {
+  await run()
+} catch (err) {
   console.error('❌ Failed:', err.message)
   process.exit(1)
-})
+}

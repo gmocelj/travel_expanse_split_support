@@ -1,4 +1,4 @@
-import type { ReactNode } from "react"
+import { Children, type ReactNode } from "react"
 import { Header } from "@/components/landing/header"
 import { Footer } from "@/components/landing/footer"
 import { getDictionary } from "@/lib/i18n"
@@ -62,8 +62,9 @@ export function LegalText({ children }: { children: ReactNode }) {
 export function LegalList({ items }: { items: ReactNode[] }) {
   return (
     <ul className="space-y-2 text-muted-foreground">
-      {items.map((item, index) => (
-        <li key={index} className="flex items-start gap-2">
+      {/* Static lists: Children.map assigns the keys. */}
+      {Children.map(items, (item) => (
+        <li className="flex items-start gap-2">
           <span className="text-primary mt-1">•</span>
           <span>{item}</span>
         </li>

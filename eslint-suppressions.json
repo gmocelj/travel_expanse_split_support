@@ -1,12 +1,2 @@
 {
-  "app/not-found.tsx": {
-    "react-hooks/set-state-in-effect": {
-      "count": 1
-    }
-  },
-  "app/open/open-page.tsx": {
-    "react-hooks/set-state-in-effect": {
-      "count": 1
-    }
-  }
 }

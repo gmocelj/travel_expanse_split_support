@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useSyncExternalStore } from 'react'
 import Image from 'next/image'
 import { StoreButtons } from '@/components/store-buttons'
 import { localeInfo, type Locale } from '@/lib/i18n/config'
@@ -22,23 +22,30 @@ const PLACEMENTS: Record<OpenAction, StorePlacement> = {
  * link over (not installed, or the universal link is not refreshed yet). There
  * is deliberately no automatic redirect to a store: the visitor chooses.
  */
+function browserLocale(): Locale {
+  const languages = navigator.languages?.length ? navigator.languages : [navigator.language]
+  return pickJoinLocale(languages)
+}
+
+// The language does not change while the page is open, so there is nothing to subscribe to.
+const subscribe = () => () => {}
+const onServer = () => null
+
 export function OpenPage({ action }: { action: OpenAction }) {
-  const [locale, setLocale] = useState<Locale | null>(null)
+  // The language is only known in the browser. The server snapshot (null) keeps
+  // the static HTML empty and the first client render matches it (same approach
+  // as app/not-found.tsx).
+  const locale = useSyncExternalStore(subscribe, browserLocale, onServer)
 
-  // The language is only known in the browser, so the static HTML stays empty
-  // and the first client render matches it (same approach as app/not-found.tsx).
   useEffect(() => {
-    const languages = navigator.languages?.length ? navigator.languages : [navigator.language]
-    const picked = pickJoinLocale(languages)
-    setLocale(picked)
-
+    if (locale === null) return
     const html = document.documentElement
     const previousLang = html.lang
-    html.lang = localeInfo[picked].htmlLang
+    html.lang = localeInfo[locale].htmlLang
     return () => {
       html.lang = previousLang
     }
-  }, [])
+  }, [locale])
 
   if (locale === null) {
     return null

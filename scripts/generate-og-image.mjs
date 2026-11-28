@@ -1,6 +1,6 @@
 import sharp from 'sharp'
-import path from 'path'
-import { fileURLToPath } from 'url'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const publicDir = path.join(__dirname, '..', 'public')
@@ -157,7 +157,9 @@ async function run() {
   console.log(`   Screenshot at: left=${screenshotLeft}, top=${screenshotTop}, size=${screenshotW}×${screenshotH}`)
 }
 
-run().catch((err) => {
+try {
+  await run()
+} catch (err) {
   console.error('❌ Failed:', err.message)
   process.exit(1)
-})
+}

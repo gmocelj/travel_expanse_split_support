@@ -1,6 +1,6 @@
-import path from 'path'
-import { fileURLToPath } from 'url'
-import { existsSync, readFileSync, writeFileSync } from 'fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 
 // The static export renders every page with the root layout's <html lang="en">.
 // Rewrite it in each localized landing page (out/<code>/index.html).

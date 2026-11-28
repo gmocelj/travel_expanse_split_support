@@ -26,7 +26,7 @@ export function FAQ({ t }: { t: Dictionary["faq"] }) {
 
         <Accordion type="single" collapsible className="w-full">
           {t.items.map((faq, index) => (
-            <AccordionItem key={index} value={`item-${index}`}>
+            <AccordionItem key={faq.question} value={`item-${index}`}>
               <AccordionTrigger className="text-left text-base">
                 {faq.question}
               </AccordionTrigger>

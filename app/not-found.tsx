@@ -1,58 +1,50 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useSyncExternalStore } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { StoreButtons } from '@/components/store-buttons'
 import { homePath, localeInfo, type Locale } from '@/lib/i18n/config'
 import { joinTexts, pickJoinLocale, type JoinTexts } from '@/lib/i18n/join'
 
-type PageState =
-  | { kind: 'loading' }
-  | { kind: 'join'; token: string; locale: Locale }
-  | { kind: 'not-found'; locale: Locale }
-
 function browserLocale(): Locale {
   const languages = navigator.languages?.length ? navigator.languages : [navigator.language]
   return pickJoinLocale(languages)
 }
 
+// Path and language do not change while the page is open, so there is nothing to subscribe to.
+const subscribe = () => () => {}
+const browserPathname = () => window.location.pathname
+const onServer = () => null
+
 export default function NotFound() {
-  const [pageState, setPageState] = useState<PageState>({ kind: 'loading' })
+  // Path and language are only known in the browser. The server snapshot (null)
+  // keeps the static HTML empty and the first client render matches it — no
+  // hydration mismatch and no English flash before switching languages.
+  const locale = useSyncExternalStore(subscribe, browserLocale, onServer)
+  const pathname = useSyncExternalStore(subscribe, browserPathname, onServer)
 
-  // Path and language are only known in the browser, so the static HTML stays
-  // empty ('loading') and the first client render matches it — no hydration
-  // mismatch and no English flash before switching languages.
   useEffect(() => {
-    const locale = browserLocale()
-    const pathname = window.location.pathname
-    if (pathname.startsWith('/join/')) {
-      const token = pathname.split('/join/')[1]?.replace(/\/$/, '') ?? ''
-      setPageState({ kind: 'join', token, locale })
-    } else {
-      setPageState({ kind: 'not-found', locale })
-    }
-
+    if (locale === null) return
     const html = document.documentElement
     const previousLang = html.lang
     html.lang = localeInfo[locale].htmlLang
     return () => {
       html.lang = previousLang
     }
-  }, [])
+  }, [locale])
 
-  if (pageState.kind === 'loading') {
+  if (locale === null || pathname === null) {
     return null
   }
 
-  if (pageState.kind === 'join') {
+  if (pathname.startsWith('/join/')) {
+    const token = pathname.split('/join/')[1]?.replace(/\/$/, '') ?? ''
     // The invite token comes from the URL; it is not a secret.
-    return <JoinPage token={pageState.token} texts={joinTexts[pageState.locale].join} /> // secret-scan: allow
+    return <JoinPage token={token} texts={joinTexts[locale].join} /> // secret-scan: allow
   }
 
-  return (
-    <NotFoundPage texts={joinTexts[pageState.locale].notFound} homeHref={homePath(pageState.locale)} />
-  )
+  return <NotFoundPage texts={joinTexts[locale].notFound} homeHref={homePath(locale)} />
 }
 
 interface JoinPageProps {

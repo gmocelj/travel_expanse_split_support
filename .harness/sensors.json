@@ -42,14 +42,14 @@
       "on_edit": "HARNESS_ESLINT_FAST=1 pnpm exec eslint --max-warnings 0 --no-warn-ignored --format .harness/formatters/eslint-agent.cjs {file}",
       "edit_timeout": 40,
       "changed_command": "pnpm exec eslint --cache --cache-location .harness/state/eslintcache --max-warnings 0 --no-warn-ignored --format .harness/formatters/eslint-agent.cjs {changed}",
-      "command": "pnpm exec eslint --cache --cache-location .harness/state/eslintcache --max-warnings 3 --format .harness/formatters/eslint-agent.cjs .",
+      "command": "pnpm exec eslint --cache --cache-location .harness/state/eslintcache --max-warnings 0 --format .harness/formatters/eslint-agent.cjs .",
       "line_filter": "changed",
       "rule_pattern": ":\\d+:\\d+: (?:error|warning) (\\S+) —",
       "count_regex": ":\\d+:\\d+: (?:error|warning) ",
-      "show_regex": ":\\d+:\\d+: (error|warning) |→|eslint-summary|Error|Oops",
+      "show_regex": ":\\d+:\\d+: (error|warning) |→|eslint-summary|Error|Oops|suppressions left",
       "max_lines": 30,
       "timeout": 180,
-      "guidance": "Fix every finding on the lines you changed. A disable comment needs `-- <reason>` on the narrowest line; never add entries to eslint-suppressions.json or raise --max-warnings. The full-repo run allows the 3 pre-existing warnings only."
+      "guidance": "Fix every finding on the lines you changed. A disable comment needs `-- <reason>` on the narrowest line; never add entries to eslint-suppressions.json or raise --max-warnings. \"There are suppressions left that do not occur anymore\" means you fixed a recorded violation: run `pnpm exec eslint --prune-suppressions .` (it only removes entries) and mention it in your answer."
     },
     {
       "id": "web-types",
