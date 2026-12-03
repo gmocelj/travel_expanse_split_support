@@ -1,10 +1,13 @@
 import type { Metadata } from "next"
 import Image from "next/image"
+import { englishPageMetadata } from "@/lib/i18n/metadata"
 
-export const metadata: Metadata = {
-  title: "Finish signing in",
+export const metadata: Metadata = englishPageMetadata("/auth/callback/", {
+  title: "Finish signing in on your phone | Trevvy",
+  description:
+    "Open the Trevvy sign-in email on the phone where you use the app and tap the link there. It opens Trevvy and signs you in to your account.",
   robots: { index: false, follow: false },
-}
+})
 
 // Sign-in emails link here. With Trevvy installed the link opens the app;
 // this page is shown only when it is opened elsewhere (e.g. on a computer).

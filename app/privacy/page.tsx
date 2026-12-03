@@ -1,20 +1,21 @@
 import type { Metadata } from "next"
 import Link from "next/link"
+import { englishPageMetadata } from "@/lib/i18n/metadata"
+import { ogImagePath } from "@/lib/og-images"
 import { LegalList, LegalPage, LegalSection, LegalText, SupportContact } from "@/components/legal/legal-page"
 
-export const metadata: Metadata = {
-  title: "Privacy Policy",
-  description: "Learn how Trevvy collects, uses, and protects your personal information.",
-  alternates: {
-    canonical: "https://trevvy.app/privacy/",
-  },
-}
+export const metadata: Metadata = englishPageMetadata("/privacy/", {
+  title: "Privacy Policy | Trevvy",
+  description:
+    "What Trevvy stores on your phone and on our servers, why, who can see it, and how to delete it. No ads, no tracking, and we do not sell your data.",
+  image: ogImagePath("privacy"),
+})
 
 const strong = "text-foreground"
 
 export default function PrivacyPolicy() {
   return (
-    <LegalPage eyebrow="Legal" title="Privacy Policy" updated="October 11, 2026">
+    <LegalPage eyebrow="Legal" title="Privacy Policy" updated="December 3, 2026">
       <LegalSection title="Overview">
         <LegalText>
           Trevvy helps you track and split travel expenses. This policy explains what Trevvy stores, where, why, and
@@ -45,7 +46,8 @@ export default function PrivacyPolicy() {
         <LegalText>
           We use this data to back up your trips, to restore them when you sign in on another phone, and to share
           trips with the people you invite. <strong className={strong}>Receipt photos are never uploaded</strong>; they
-          stay on your device.
+          stay on your device. Payment account numbers you enter for <strong className={strong}>Pay with QR</strong> are
+          stored only on your device and are never sent to our servers.
         </LegalText>
       </LegalSection>
 

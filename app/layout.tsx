@@ -12,52 +12,16 @@ const dmSans = DM_Sans({
   variable: "--font-dm-sans"
 });
 
+// Site-wide defaults only. Every page sets its own title, description,
+// canonical, Open Graph and Twitter card through lib/i18n/metadata.ts, so
+// nothing here (canonical, og:url, robots) can leak onto a page that forgets one.
 export const metadata: Metadata = {
   metadataBase: new URL('https://trevvy.app'),
   title: {
-    default: 'Trevvy – Split Travel Expenses Effortlessly',
+    default: 'Trevvy',
     template: '%s | Trevvy',
   },
-  description: 'Track shared costs, settle balances, and enjoy your trip with friends. The simple, fast, and stress-free way to split travel expenses — no account required.',
-  keywords: ['travel expense splitting', 'group trip app', 'split costs with friends', 'travel budget app', 'expense tracker', 'settle debts', 'trip expenses', 'iOS Android travel app'],
-  authors: [{ name: 'Trevvy' }],
-  creator: 'Trevvy',
-  publisher: 'Trevvy',
-  alternates: {
-    canonical: 'https://trevvy.app/',
-  },
-  openGraph: {
-    type: 'website',
-    locale: 'en_US',
-    url: 'https://trevvy.app',
-    siteName: 'Trevvy',
-    title: 'Trevvy – Split Travel Expenses Effortlessly',
-    description: 'Track shared costs, settle balances, and enjoy your trip with friends. No account required.',
-    images: [
-      {
-        url: '/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: 'Trevvy – Split Travel Expenses Effortlessly',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Trevvy – Split Travel Expenses Effortlessly',
-    description: 'Track shared costs, settle balances, and enjoy your trip with friends. No account required.',
-    images: ['/og-image.png'],
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
-  },
+  applicationName: 'Trevvy',
   // Favicon + apple-touch-icon come from app/icon.png and app/apple-icon.png
   // (Next.js file-based metadata) — the Trevvy app mark, not the old v0 default.
 }

@@ -33,10 +33,8 @@ export type Dictionary = {
   meta: {
     /** Full <title> of the landing page (no "| Trevvy" template is added). */
     title: string
+    /** Meta description, also og:description (120–155 characters). */
     description: string
-    keywords: string[]
-    ogTitle: string
-    ogDescription: string
   }
   nav: {
     features: string

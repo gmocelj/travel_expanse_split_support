@@ -4,22 +4,9 @@ import type { Dictionary } from '../types'
 // German. Informal "du", as in the app.
 export const de: Dictionary = {
   meta: {
-    title: 'Reisekosten mit Freunden teilen – die App für Gruppenreisen | Trevvy',
+    title: 'Gruppenkosten teilen, Freunde brauchen keine App | Trevvy',
     description:
-      'Gemeinsam verreisen? Trevvy hält fest, wer was bezahlt hat, teilt die Kosten auf und zeigt, wer wem wie viel schuldet. Kostenlos für iOS und Android, funktioniert auch offline.',
-    keywords: [
-      'Reisekosten teilen App',
-      'Kosten teilen Gruppenreise',
-      'Urlaubskosten aufteilen',
-      'Gruppenkasse App',
-      'wer schuldet wem',
-      'Rechnung teilen',
-      'Reisebudget App',
-      'beste App zum Kosten teilen',
-    ],
-    ogTitle: 'Trevvy – Reisekosten mit Freunden teilen',
-    ogDescription:
-      'Gemeinsame Ausgaben erfassen, mit Freunden teilen und sehen, wer wem wie viel schuldet. Ohne Konto, funktioniert offline.',
+      'Ein Link genügt: Freunde sehen den Stand und tragen Ausgaben im Browser ein, ohne App und ohne Konto. Trevvy rechnet aus, wer wem was schuldet.',
   },
   nav: {
     features: 'Funktionen',

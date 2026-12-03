@@ -9,11 +9,12 @@
   "packageManager": "pnpm@10.30.3",
   "scripts": {
     "dev": "next dev",
-    "build": "node scripts/optimize-images.mjs && next build && node scripts/set-html-lang.mjs",
+    "build": "node scripts/optimize-images.mjs && next build && node scripts/set-html-lang.mjs && node scripts/remove-soft-404.mjs",
     "start": "next start",
     "lint": "eslint .",
     "test": "node --test tests/*.test.mjs",
-    "optimize-images": "node scripts/optimize-images.mjs"
+    "optimize-images": "node scripts/optimize-images.mjs",
+    "og-images": "node scripts/generate-og-images.mjs"
   },
   "dependencies": {
     "@radix-ui/react-accordion": "1.2.12",

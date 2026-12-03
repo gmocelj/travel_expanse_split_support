@@ -4,22 +4,9 @@ import type { Dictionary } from '../types'
 // Spanish (neutral, for Spain and Latin America). Informal "tú", as in the app.
 export const es: Dictionary = {
   meta: {
-    title: 'App para dividir gastos de viaje con amigos | Trevvy',
+    title: 'Divide gastos en grupo: tus amigos, sin la app | Trevvy',
     description:
-      '¿Te vas de viaje en grupo? Trevvy registra quién pagó qué, divide los gastos y muestra quién debe cuánto a quién. Gratis para iOS y Android, funciona sin conexión.',
-    keywords: [
-      'app para dividir gastos de viaje',
-      'dividir gastos con amigos',
-      'gastos compartidos viaje',
-      'repartir gastos en grupo',
-      'quién debe a quién',
-      'dividir la cuenta',
-      'presupuesto de viaje',
-      'mejor app para dividir gastos',
-    ],
-    ogTitle: 'Trevvy – divide los gastos de viaje con amigos',
-    ogDescription:
-      'Registra gastos compartidos, divídelos con amigos y mira quién debe cuánto a quién. Sin cuenta, funciona sin conexión.',
+      'Envía un enlace: tus amigos ven el saldo y añaden gastos desde el navegador, sin app ni cuenta. Trevvy calcula quién debe a quién. Para iOS y Android.',
   },
   nav: {
     features: 'Funciones',

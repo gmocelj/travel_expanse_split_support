@@ -214,7 +214,7 @@ export const friendsTexts: Record<Locale, FriendsPageTexts> = {
   },
   bs: {
     meta: {
-      title: 'Podjela troškova: prijateljima ne treba aplikacija | Trevvy',
+      title: 'Podjela troškova uz link, bez aplikacije | Trevvy',
       description:
         'Pošalji link za goste: društvo u pregledniku vidi stanje, upisuje troškove i označava uplate, bez aplikacije i bez naloga.',
     },

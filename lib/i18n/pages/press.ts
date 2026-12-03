@@ -46,9 +46,9 @@ export const pressTexts: Record<Locale, PressTexts> = {
   },
   sr: {
     meta: {
-      title: 'Za medije | Trevvy',
+      title: 'Za medije: opis, činjenice i snimci ekrana | Trevvy',
       description:
-        'Opisi, ključne činjenice, ikonica i snimci ekrana aplikacije Trevvy za podelu troškova u grupi, plus kontakt za medije.',
+        'Kratak i duži opis, ključne činjenice, ikonica i snimci ekrana aplikacije Trevvy za podelu troškova u grupi, plus kontakt za medije.',
     },
     nav: 'Za medije',
     title: 'Materijal za medije',
@@ -84,9 +84,9 @@ export const pressTexts: Record<Locale, PressTexts> = {
   },
   hr: {
     meta: {
-      title: 'Za medije | Trevvy',
+      title: 'Za medije: opis, činjenice i snimke zaslona | Trevvy',
       description:
-        'Opisi, ključne činjenice, ikona i snimke zaslona aplikacije Trevvy za podjelu troškova u grupi te kontakt za medije.',
+        'Kratki i duži opis, ključne činjenice, ikona i snimke zaslona aplikacije Trevvy za podjelu troškova u grupi te kontakt za medije.',
     },
     nav: 'Za medije',
     title: 'Materijali za medije',
@@ -122,9 +122,9 @@ export const pressTexts: Record<Locale, PressTexts> = {
   },
   bs: {
     meta: {
-      title: 'Za medije | Trevvy',
+      title: 'Za medije: opisi, ikonica i snimci ekrana | Trevvy',
       description:
-        'Opisi, ključne činjenice, ikonica i snimci ekrana aplikacije Trevvy za podjelu troškova u grupi, te kontakt za medije.',
+        'Kratki i duži opis, ključne činjenice, ikonica i snimci ekrana aplikacije Trevvy za podjelu troškova u grupi, te kontakt za medije.',
     },
     nav: 'Za medije',
     title: 'Materijal za medije',
@@ -238,7 +238,7 @@ export const pressTexts: Record<Locale, PressTexts> = {
     meta: {
       title: 'Prensa | Trevvy',
       description:
-        'Descripciones, datos clave, icono y capturas de Trevvy, la app para dividir gastos en grupo, y el contacto de prensa.',
+        'Descripción breve y larga, datos clave, icono y capturas de Trevvy, la app para dividir gastos en grupo, y el contacto de prensa.',
     },
     nav: 'Prensa',
     title: 'Kit de prensa',

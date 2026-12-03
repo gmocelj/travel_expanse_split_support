@@ -13,13 +13,13 @@ const outDir = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'ou
 
 // Keep in sync with localeInfo in lib/i18n/config.ts.
 const LOCALES = {
-  en: { dir: '', htmlLang: 'en', ogLocale: 'en_US', titleIncludes: 'Split Travel Expenses' },
-  sr: { dir: 'sr', htmlLang: 'sr-Latn', ogLocale: 'sr_RS', titleIncludes: 'podelu troškova' },
-  hr: { dir: 'hr', htmlLang: 'hr', ogLocale: 'hr_HR', titleIncludes: 'podjelu troškova' },
-  bs: { dir: 'bs', htmlLang: 'bs', ogLocale: 'bs_BA', titleIncludes: 'podjelu troškova' },
-  ru: { dir: 'ru', htmlLang: 'ru', ogLocale: 'ru_RU', titleIncludes: 'разделения расходов' },
-  de: { dir: 'de', htmlLang: 'de', ogLocale: 'de_DE', titleIncludes: 'Reisekosten' },
-  es: { dir: 'es', htmlLang: 'es', ogLocale: 'es_ES', titleIncludes: 'dividir gastos' },
+  en: { dir: '', htmlLang: 'en', ogLocale: 'en_US', titleIncludes: 'Split group expenses' },
+  sr: { dir: 'sr', htmlLang: 'sr-Latn', ogLocale: 'sr_RS', titleIncludes: 'Podela troškova u grupi' },
+  hr: { dir: 'hr', htmlLang: 'hr', ogLocale: 'hr_HR', titleIncludes: 'Podjela troškova u grupi' },
+  bs: { dir: 'bs', htmlLang: 'bs', ogLocale: 'bs_BA', titleIncludes: 'Podjela troškova u grupi' },
+  ru: { dir: 'ru', htmlLang: 'ru', ogLocale: 'ru_RU', titleIncludes: 'Делите расходы' },
+  de: { dir: 'de', htmlLang: 'de', ogLocale: 'de_DE', titleIncludes: 'Gruppenkosten teilen' },
+  es: { dir: 'es', htmlLang: 'es', ogLocale: 'es_ES', titleIncludes: 'Divide gastos en grupo' },
 }
 
 const urlOf = (dir) => (dir ? `${SITE}/${dir}/` : `${SITE}/`)
@@ -154,7 +154,7 @@ test('sitemap does not list /open/', () => {
 })
 
 test('join fallback still renders store buttons', () => {
-  const src = readFileSync(path.join(outDir, '..', 'app', 'not-found.tsx'), 'utf8')
+  const src = readFileSync(path.join(outDir, '..', 'app', 'not-found-client.tsx'), 'utf8')
   assert.ok(src.includes('<StoreButtons'), 'JoinPage should use StoreButtons')
   const buttons = readFileSync(path.join(outDir, '..', 'components', 'store-buttons.tsx'), 'utf8')
   assert.ok(buttons.includes('appStoreUrl(placement)'))

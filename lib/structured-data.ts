@@ -48,3 +48,29 @@ export function softwareAppJsonLd(app: { description: string; inLanguage: string
     ...(app.featureList && { featureList: app.featureList }),
   }
 }
+
+const SUPPORT_EMAIL = 'support@trevvy.app'
+
+/** The publisher of the site and the app (landing page only). */
+export function organizationJsonLd(siteUrl: string) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'Trevvy',
+    url: `${siteUrl}/`,
+    logo: `${siteUrl}/trevvy-app-icon.png`,
+    email: SUPPORT_EMAIL,
+  }
+}
+
+/** The site in one language; `url` is that language's landing page. */
+export function websiteJsonLd(site: { url: string; inLanguage: string; description: string }) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'Trevvy',
+    url: site.url,
+    inLanguage: site.inLanguage,
+    description: site.description,
+  }
+}

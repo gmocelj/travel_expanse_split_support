@@ -1,14 +1,15 @@
 import type { Metadata } from "next"
 import Link from "next/link"
+import { englishPageMetadata } from "@/lib/i18n/metadata"
+import { ogImagePath } from "@/lib/og-images"
 import { LegalList, LegalPage, LegalSection, LegalText, SupportContact } from "@/components/legal/legal-page"
 
-export const metadata: Metadata = {
-  title: "Delete Your Account",
-  description: "How to delete your Trevvy account and the data stored with it.",
-  alternates: {
-    canonical: "https://trevvy.app/delete-account/",
-  },
-}
+export const metadata: Metadata = englishPageMetadata("/delete-account/", {
+  title: "Delete Your Account | Trevvy",
+  description:
+    "How to delete your Trevvy account in the app, what is deleted right away, what stays in trips shared with others, and when backup copies expire.",
+  image: ogImagePath("delete-account"),
+})
 
 export default function DeleteAccount() {
   return (

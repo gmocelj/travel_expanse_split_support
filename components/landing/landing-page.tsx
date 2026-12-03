@@ -8,9 +8,9 @@ import { FAQ } from "@/components/landing/faq"
 import { DownloadCTA } from "@/components/landing/download-cta"
 import { Support } from "@/components/landing/support"
 import { Footer } from "@/components/landing/footer"
-import { getDictionary, homeUrl, localeInfo, type Locale } from "@/lib/i18n"
+import { SITE_URL, getDictionary, homeUrl, localeInfo, type Locale } from "@/lib/i18n"
 import { APP_STORE_ID } from "@/lib/store-links"
-import { faqPageJsonLd, softwareAppJsonLd } from "@/lib/structured-data"
+import { faqPageJsonLd, organizationJsonLd, softwareAppJsonLd, websiteJsonLd } from "@/lib/structured-data"
 import { JsonLd } from "@/components/landing/json-ld"
 import { Pillars } from "@/components/landing/pillars"
 
@@ -67,6 +67,8 @@ export async function LandingPage({ locale }: { locale: Locale }) {
 
   return (
     <main className="min-h-screen">
+      <JsonLd data={organizationJsonLd(SITE_URL)} />
+      <JsonLd data={websiteJsonLd({ url: homeUrl(locale), inLanguage, description: t.meta.description })} />
       <JsonLd data={appJsonLd} />
       <JsonLd data={faqJsonLd} />
       <Header locale={locale} t={t.nav} />

@@ -94,3 +94,16 @@ test('no competitor logo files in the site', () => {
   const files = walk(path.join(root, 'public'))
   assert.deepEqual(files.filter((f) => /splitwise|tricount|settle-?up|splid|kittysplit/i.test(f)), [])
 })
+
+test('the Tricount comparison has no "Users" row (owner decision 2026-12-03)', () => {
+  const tricount = COMPARISONS.find((c) => c.slug === 'trevvy-vs-tricount')
+  assert.ok(!tricount.rows.some((row) => row.topic === 'Users'))
+  assert.ok(!decode(readOut('compare/trevvy-vs-tricount')).includes('20 million'))
+})
+
+test('comparison descriptions stay competitor-free and fit a search snippet', () => {
+  for (const c of COMPARISONS) {
+    assert.ok(!c.description.includes(c.competitor))
+    assert.ok(c.description.length >= 120 && c.description.length <= 155, `${c.slug}: ${c.description.length} chars`)
+  }
+})

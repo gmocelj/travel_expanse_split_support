@@ -13,7 +13,7 @@ test('app/robots.ts disallows /g/', () => {
   const source = read('app', 'robots.ts')
   const disallow = source.match(/disallow:\s*\[([^\]]*)\]/)?.[1] ?? ''
   assert.match(disallow, /'\/g\/'/)
-  assert.match(disallow, /'\/_next\/'/, 'existing rules are kept')
+  assert.doesNotMatch(disallow, /'\/_next\/'/, 'CSS and JS under /_next/ must stay crawlable (SEO pass 2026-12-03)')
 })
 
 test('the sitemap does not list /g/', () => {

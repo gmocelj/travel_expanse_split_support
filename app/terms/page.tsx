@@ -1,14 +1,15 @@
 import type { Metadata } from "next"
 import Link from "next/link"
+import { englishPageMetadata } from "@/lib/i18n/metadata"
+import { ogImagePath } from "@/lib/og-images"
 import { LegalList, LegalPage, LegalSection, LegalText, SupportContact } from "@/components/legal/legal-page"
 
-export const metadata: Metadata = {
-  title: "Terms of Use",
-  description: "The terms for using Trevvy, including Premium subscriptions and Trip Passes.",
-  alternates: {
-    canonical: "https://trevvy.app/terms/",
-  },
-}
+export const metadata: Metadata = englishPageMetadata("/terms/", {
+  title: "Terms of Use | Trevvy",
+  description:
+    "The terms for using Trevvy: the free plan and its limits, Premium subscriptions and Trip Passes, refunds, your content, and deleting your account.",
+  image: ogImagePath("terms"),
+})
 
 const strong = "text-foreground"
 const linkClass = "text-primary hover:underline"

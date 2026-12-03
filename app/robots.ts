@@ -7,7 +7,8 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: '*',
       allow: '/',
-      disallow: ['/_next/', '/api/', '/g/'],
+      // /_next/ (CSS, JS, fonts) stays crawlable so pages can be rendered.
+      disallow: ['/g/'],
     },
     sitemap: 'https://trevvy.app/sitemap.xml',
   }

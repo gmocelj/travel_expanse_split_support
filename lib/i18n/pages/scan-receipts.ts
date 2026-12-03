@@ -199,7 +199,7 @@ export const receiptsTexts: Record<Locale, ReceiptsPageTexts> = {
   },
   bs: {
     meta: {
-      title: 'Skeniranje fiskalnih računa za podjelu troškova | Trevvy',
+      title: 'Skeniranje fiskalnih računa i podjela troškova | Trevvy',
       description:
         'Skeniraj fiskalni QR kod s računa iz Republike Srpske, Srbije, Hrvatske, Crne Gore i Slovenije ili koristi OCR. Premium ili Trip Pass.',
     },

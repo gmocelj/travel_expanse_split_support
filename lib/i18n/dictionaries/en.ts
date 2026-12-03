@@ -3,22 +3,9 @@ import type { Dictionary } from '../types'
 
 export const en: Dictionary = {
   meta: {
-    title: 'Trevvy – Split Travel Expenses Effortlessly',
+    title: 'Split group expenses, friends join by link | Trevvy',
     description:
-      'Track shared costs, settle balances, and enjoy your trip with friends. The simple, fast, and stress-free way to split travel expenses — no account required.',
-    keywords: [
-      'travel expense splitting',
-      'split travel expenses app',
-      'group trip app',
-      'split costs with friends',
-      'travel budget app',
-      'expense tracker',
-      'settle debts',
-      'trip expenses',
-      'iOS Android travel app',
-    ],
-    ogTitle: 'Trevvy – Split Travel Expenses Effortlessly',
-    ogDescription: 'Track shared costs, settle balances, and enjoy your trip with friends. No account required.',
+      'Send one link: friends see balances and add expenses in their browser, with no app or account. Trevvy works out who owes whom. Free on iOS and Android.',
   },
   nav: {
     features: 'Features',

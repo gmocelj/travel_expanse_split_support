@@ -385,7 +385,7 @@ export const qrTexts: Record<Locale, QrPageTexts> = {
     meta: {
       title: 'Schulden per Bank-QR-Code zurückzahlen | Trevvy',
       description:
-        'Trevvy zeigt einen Zahlungs-QR-Code für eine Schuld. Deine Freunde scannen ihn in der Banking-App, die Überweisung ist ausgefüllt. Getestet mit dem serbischen IPS-QR.',
+        'Trevvy zeigt einen Zahlungs-QR-Code für eine Schuld. Freunde scannen ihn in der Banking-App, die Überweisung ist ausgefüllt. Getestet mit IPS-QR (Serbien).',
     },
     nav: 'Mit QR bezahlen',
     eyebrow: 'Mit QR bezahlen',
@@ -460,7 +460,7 @@ export const qrTexts: Record<Locale, QrPageTexts> = {
     meta: {
       title: 'Paga una deuda con un código QR bancario | Trevvy',
       description:
-        'Trevvy muestra un código QR de pago para una deuda. Tu amigo lo escanea en la app de su banco y la transferencia se rellena. Probado con el QR IPS de Serbia.',
+        'Trevvy muestra un código QR de pago para una deuda. Tu amigo lo escanea en la app de su banco y la transferencia se rellena. Probado con el QR IPS serbio.',
     },
     nav: 'Pagar con QR',
     eyebrow: 'Pagar con QR',

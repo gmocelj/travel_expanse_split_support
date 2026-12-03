@@ -36,7 +36,10 @@ the landing page). Store buttons carry the campaigns `web-friends`, `web-qr`,
   the server setting `guest_link_free_days`); Premium "up to 90 days" and Trip
   Pass "as long as the pass" are the app's own rules (05a design, T16, T23).
 - Privacy: only "no ads" and "user data is not sold" (privacy policy). The
-  payment account "stays on your phone" (T07/T21 D4). No EU-hosting claim.
+  payment account "stays on your phone" (T07/T21 D4; verified in the app:
+  `PaymentAccountStore` keeps it in on-device preferences only, never synced
+  or uploaded), and the privacy policy says so since 2026-12-03. No EU-hosting
+  claim.
 
 ## T30 texts
 
@@ -428,7 +431,7 @@ the landing page). Store buttons carry the campaigns `web-friends`, `web-qr`,
 
 | Key | Text |
 |---|---|
-| `meta.title` | Podjela troškova: prijateljima ne treba aplikacija \| Trevvy |
+| `meta.title` | Podjela troškova uz link, bez aplikacije \| Trevvy |
 | `meta.description` | Pošalji link za goste: društvo u pregledniku vidi stanje, upisuje troškove i označava uplate, bez aplikacije i bez naloga. |
 | `nav` | Prijatelji bez aplikacije |
 | `eyebrow` | Link za goste |
@@ -832,7 +835,7 @@ the landing page). Store buttons carry the campaigns `web-friends`, `web-qr`,
 | Key | Text |
 |---|---|
 | `meta.title` | Schulden per Bank-QR-Code zurückzahlen \| Trevvy |
-| `meta.description` | Trevvy zeigt einen Zahlungs-QR-Code für eine Schuld. Deine Freunde scannen ihn in der Banking-App, die Überweisung ist ausgefüllt. Getestet mit dem serbischen IPS-QR. |
+| `meta.description` | Trevvy zeigt einen Zahlungs-QR-Code für eine Schuld. Freunde scannen ihn in der Banking-App, die Überweisung ist ausgefüllt. Getestet mit IPS-QR (Serbien). |
 | `nav` | Mit QR bezahlen |
 | `eyebrow` | Mit QR bezahlen |
 | `title` | Zurückzahlen mit einem Scan |
@@ -881,7 +884,7 @@ the landing page). Store buttons carry the campaigns `web-friends`, `web-qr`,
 | Key | Text |
 |---|---|
 | `meta.title` | Paga una deuda con un código QR bancario \| Trevvy |
-| `meta.description` | Trevvy muestra un código QR de pago para una deuda. Tu amigo lo escanea en la app de su banco y la transferencia se rellena. Probado con el QR IPS de Serbia. |
+| `meta.description` | Trevvy muestra un código QR de pago para una deuda. Tu amigo lo escanea en la app de su banco y la transferencia se rellena. Probado con el QR IPS serbio. |
 | `nav` | Pagar con QR |
 | `eyebrow` | Pagar con QR |
 | `title` | Devuelve el dinero con un escaneo |
@@ -1062,7 +1065,7 @@ the landing page). Store buttons carry the campaigns `web-friends`, `web-qr`,
 
 | Key | Text |
 |---|---|
-| `meta.title` | Skeniranje fiskalnih računa za podjelu troškova \| Trevvy |
+| `meta.title` | Skeniranje fiskalnih računa i podjela troškova \| Trevvy |
 | `meta.description` | Skeniraj fiskalni QR kod s računa iz Republike Srpske, Srbije, Hrvatske, Crne Gore i Slovenije ili koristi OCR. Premium ili Trip Pass. |
 | `nav` | Skeniranje računa |
 | `eyebrow` | Skeniranje računa |
@@ -1269,8 +1272,8 @@ the landing page). Store buttons carry the campaigns `web-friends`, `web-qr`,
 
 | Key | Text |
 |---|---|
-| `meta.title` | Za medije \| Trevvy |
-| `meta.description` | Opisi, ključne činjenice, ikonica i snimci ekrana aplikacije Trevvy za podelu troškova u grupi, plus kontakt za medije. |
+| `meta.title` | Za medije: opis, činjenice i snimci ekrana \| Trevvy |
+| `meta.description` | Kratak i duži opis, ključne činjenice, ikonica i snimci ekrana aplikacije Trevvy za podelu troškova u grupi, plus kontakt za medije. |
 | `nav` | Za medije |
 | `title` | Materijal za medije |
 | `intro` | Pišeš o aplikaciji Trevvy? Ovde su opisi, ključne činjenice i slike koje možeš da koristiš. Za sve ostalo nam piši. |
@@ -1305,8 +1308,8 @@ the landing page). Store buttons carry the campaigns `web-friends`, `web-qr`,
 
 | Key | Text |
 |---|---|
-| `meta.title` | Za medije \| Trevvy |
-| `meta.description` | Opisi, ključne činjenice, ikona i snimke zaslona aplikacije Trevvy za podjelu troškova u grupi te kontakt za medije. |
+| `meta.title` | Za medije: opis, činjenice i snimke zaslona \| Trevvy |
+| `meta.description` | Kratki i duži opis, ključne činjenice, ikona i snimke zaslona aplikacije Trevvy za podjelu troškova u grupi te kontakt za medije. |
 | `nav` | Za medije |
 | `title` | Materijali za medije |
 | `intro` | Pišeš o aplikaciji Trevvy? Ovdje su opisi, ključne činjenice i slike koje možeš koristiti. Za sve ostalo nam piši. |
@@ -1341,8 +1344,8 @@ the landing page). Store buttons carry the campaigns `web-friends`, `web-qr`,
 
 | Key | Text |
 |---|---|
-| `meta.title` | Za medije \| Trevvy |
-| `meta.description` | Opisi, ključne činjenice, ikonica i snimci ekrana aplikacije Trevvy za podjelu troškova u grupi, te kontakt za medije. |
+| `meta.title` | Za medije: opisi, ikonica i snimci ekrana \| Trevvy |
+| `meta.description` | Kratki i duži opis, ključne činjenice, ikonica i snimci ekrana aplikacije Trevvy za podjelu troškova u grupi, te kontakt za medije. |
 | `nav` | Za medije |
 | `title` | Materijal za medije |
 | `intro` | Pišeš o aplikaciji Trevvy? Ovdje su opisi, ključne činjenice i slike koje možeš koristiti. Za sve ostalo nam piši. |
@@ -1450,7 +1453,7 @@ the landing page). Store buttons carry the campaigns `web-friends`, `web-qr`,
 | Key | Text |
 |---|---|
 | `meta.title` | Prensa \| Trevvy |
-| `meta.description` | Descripciones, datos clave, icono y capturas de Trevvy, la app para dividir gastos en grupo, y el contacto de prensa. |
+| `meta.description` | Descripción breve y larga, datos clave, icono y capturas de Trevvy, la app para dividir gastos en grupo, y el contacto de prensa. |
 | `nav` | Prensa |
 | `title` | Kit de prensa |
 | `intro` | ¿Escribes sobre Trevvy? Aquí tienes descripciones, datos clave e imágenes que puedes usar. Para cualquier otra cosa, escríbenos. |
@@ -1608,7 +1611,7 @@ Kittysplit (no pages for them).
 ### /compare/trevvy-vs-splitwise/ (English)
 
 - Title: Trevvy vs Splitwise: a fact-checked comparison | Trevvy
-- Description: How Trevvy compares on price, platforms, paying back, receipts and friends without an account. Sourced and dated facts.
+- Description: How Trevvy compares on price, platforms, paying back, receipts and friends without an account. Every fact is sourced and dated on the page.
 - H1: Trevvy and Splitwise, compared
 - Intro: Both apps split shared costs and show who owes whom. Below are the differences we could check on each company’s own pages, with links, including the points where Splitwise is ahead.
 
@@ -1627,14 +1630,13 @@ Kittysplit (no pages for them).
 ### /compare/trevvy-vs-tricount/ (English)
 
 - Title: Trevvy vs Tricount: a fact-checked comparison | Trevvy
-- Description: How Trevvy compares on price, paying back, bank connection and friends without the app. Sourced and dated facts.
+- Description: How Trevvy compares on price, platforms, bank connection, paying back and friends without the app. Every fact is sourced and dated on the page.
 - H1: Trevvy and Tricount, compared
 - Intro: Both apps split shared costs and show who owes whom. Below are the differences we could check on each company’s own pages, with links, including the points where Tricount is ahead.
 
 | Topic | Trevvy | Tricount | Favours | Source (checked 3 December 2026) |
 |---|---|---|---|---|
 | Price | Free for up to 7 active trips, with sharing of up to 2 trips at a time. Premium (subscription) or a one-time Trip Pass adds receipt scanning, live exchange rates and analytics. No ads. | Tricount says: “Free. No ads. No limits.” | competitor | [tricount.com](https://www.tricount.com/) |
-| Users | A new app with a small user base so far. | Tricount says: “Join more than 20 million people using tricount.” | competitor | [tricount.com](https://www.tricount.com/) |
 | Platforms | iOS and Android apps. Friends can also open a guest link in any browser. | Tricount says it is “Available on iOS and Android”. | equal | [tricount.com](https://www.tricount.com/) |
 | Bank connection | Not connected to any bank. Trevvy does not move money. | A bunq card can be connected to add shared expenses automatically as you spend. | competitor | [tricount.com](https://www.tricount.com/) |
 | Paying a friend back | Shows a bank payment QR code for a debt that your friend scans in their bank app. Tested with the Serbian IPS QR; euro, Czech, Polish and Swiss formats are being tested. | You share a payment request “with the amount to pay back” from the app. | equal | [tricount.com, payment requests](https://tricount.com/expense-tracker-features/payment-requests) |
@@ -1644,7 +1646,60 @@ Kittysplit (no pages for them).
 - Fit (Trevvy): Trevvy may suit you if your friends will not install another app, if you settle up in Serbia with IPS QR, or if you scan fiscal receipts from the region.
 
 
-## Owner decisions (please answer)
+## SEO metadata pass (2026-12-03)
+
+Every page now gets its title, description, canonical, Open Graph and Twitter
+card from `lib/i18n/metadata.ts` (`pageMetadata`); `<meta name="keywords">` is
+gone. Social images: `public/og/<lang>/<page>.png` (1200×630, the page's own
+heading), made by `pnpm og-images` and committed.
+
+### Landing page `<title>` and meta description (changed, owner decision 1)
+
+Source: `lib/i18n/dictionaries/<lang>.ts` (`meta`). Also used as og:/twitter:
+title and description.
+
+| Lang | Title | Description |
+|---|---|---|
+| en | Split group expenses, friends join by link \| Trevvy | Send one link: friends see balances and add expenses in their browser, with no app or account. Trevvy works out who owes whom. Free on iOS and Android. |
+| sr | Podela troškova u grupi, prijatelji bez aplikacije \| Trevvy | Pošalji link: društvo u pregledaču vidi stanje i upisuje troškove, bez aplikacije i naloga. Trevvy izračuna ko kome duguje, a dug izmirujete IPS QR kodom. |
+| hr | Podjela troškova u grupi uz poveznicu \| Trevvy | Pošalji poveznicu: prijatelji u pregledniku vide stanje i upisuju troškove, bez instalacije i korisničkog računa. Trevvy izračuna tko kome koliko duguje. |
+| bs | Podjela troškova u grupi uz link, bez aplikacije \| Trevvy | Pošalji link: prijatelji u pregledniku vide stanje i upisuju troškove, bez instalacije i naloga. Trevvy izračuna ko kome koliko duguje. Za iOS i Android. |
+| de | Gruppenkosten teilen, Freunde brauchen keine App \| Trevvy | Ein Link genügt: Freunde sehen den Stand und tragen Ausgaben im Browser ein, ohne App und ohne Konto. Trevvy rechnet aus, wer wem was schuldet. |
+| es | Divide gastos en grupo: tus amigos, sin la app \| Trevvy | Envía un enlace: tus amigos ven el saldo y añaden gastos desde el navegador, sin app ni cuenta. Trevvy calcula quién debe a quién. Para iOS y Android. |
+| ru | Делите расходы в компании по ссылке \| Trevvy | Отправьте ссылку: друзья видят баланс и добавляют расходы в браузере, без приложения и аккаунта. Trevvy посчитает, кто кому должен. Для iOS и Android. |
+
+### Other metadata changed for length (120–155) or uniqueness
+
+The rows above in this file are updated: `/press/` sr, hr, bs titles and sr,
+hr, bs, es descriptions; `/friends-without-app/` and `/scan-receipts/` bs
+titles (were identical to hr); `/pay-with-qr/` de and es descriptions; both
+comparison descriptions. English-only pages:
+
+| Page | Title | Description |
+|---|---|---|
+| /privacy/ | Privacy Policy \| Trevvy | What Trevvy stores on your phone and on our servers, why, who can see it, and how to delete it. No ads, no tracking, and we do not sell your data. |
+| /terms/ | Terms of Use \| Trevvy | The terms for using Trevvy: the free plan and its limits, Premium subscriptions and Trip Passes, refunds, your content, and deleting your account. |
+| /delete-account/ | Delete Your Account \| Trevvy | How to delete your Trevvy account in the app, what is deleted right away, what stays in trips shared with others, and when backup copies expire. |
+| /g/ (noindex) | Trip guest link \| Trevvy | Open a shared Trevvy trip in your browser: see who owes whom, add an expense or mark a payment, without installing the app or creating an account. |
+| /open/scan/ (noindex) | Scan a receipt with Trevvy | Open this link on a phone with Trevvy installed to scan a receipt QR code, or get the app for iOS or Android and split the expense with your group. |
+| /open/new-trip/ (noindex) | Plan your group trip in Trevvy | Open this link on a phone with Trevvy installed to start a new trip, or get the app for iOS or Android, invite your friends and split every expense. |
+| /auth/callback/ (noindex) | Finish signing in on your phone \| Trevvy | Open the Trevvy sign-in email on the phone where you use the app and tap the link there. It opens Trevvy and signs you in to your account. |
+| 404 (noindex) | Page not found \| Trevvy | The page you opened does not exist or has moved. Trevvy splits group expenses, and friends can join from a link without installing the app. |
+
+### Privacy policy (new sentence, English only, owner decision 5)
+
+In "Using Trevvy with an account", after the receipt photos sentence: "Payment
+account numbers you enter for Pay with QR are stored only on your device and
+are never sent to our servers." Last updated: December 3, 2026.
+
+## Owner decisions
+
+Answered 2026-12-03: 1 — yes, landing title and description now follow the
+hero (table above); 5 — yes, the privacy policy has the line; 10 — the
+"Users" row is dropped from the Tricount page; 11 — the comparison pages stay
+noindex, unlinked and out of the sitemap. Every other question: keep the
+current choice.
+
 
 1. Hero, sr: GTM §2.3 headline used as is ("Podela troškova bez računanja. Prijatelji ne moraju ništa da instaliraju."). The landing `<title>` and meta description stay travel-focused (unchanged) — change them too?
 2. Hero, en: the subtitle ends with "in Serbia a debt is paid back with one IPS QR scan". hr, bs, de, es, ru subtitles leave the QR out (their likely currencies are EUR/BAM, not tested). OK?

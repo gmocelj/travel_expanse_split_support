@@ -4,23 +4,9 @@ import type { Dictionary } from '../types'
 // Serbian, ekavian, Latin script. Informal "ti", as in the app.
 export const sr: Dictionary = {
   meta: {
-    title: 'Aplikacija za podelu troškova putovanja sa društvom | Trevvy',
+    title: 'Podela troškova u grupi, prijatelji bez aplikacije | Trevvy',
     description:
-      'Ideš na put sa društvom? Trevvy beleži ko je šta platio, deli troškove i pokazuje ko kome koliko duguje. Besplatna aplikacija za iOS i Android, radi i bez interneta.',
-    keywords: [
-      'aplikacija za podelu troškova',
-      'podela troškova putovanja',
-      'podela troškova na putovanju',
-      'putovanje sa društvom',
-      'ko kome duguje',
-      'deljenje računa',
-      'grupno putovanje',
-      'troškovi puta',
-      'najbolja aplikacija za podelu troškova',
-    ],
-    ogTitle: 'Trevvy – podela troškova putovanja sa društvom',
-    ogDescription:
-      'Beleži zajedničke troškove, podeli ih sa društvom i vidi ko kome koliko duguje. Bez naloga, radi i bez interneta.',
+      'Pošalji link: društvo u pregledaču vidi stanje i upisuje troškove, bez aplikacije i naloga. Trevvy izračuna ko kome duguje, a dug izmirujete IPS QR kodom.',
   },
   nav: {
     features: 'Mogućnosti',

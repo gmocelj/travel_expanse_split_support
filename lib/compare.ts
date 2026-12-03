@@ -69,7 +69,7 @@ export const COMPARISONS: readonly Comparison[] = [
     competitor: 'Splitwise',
     title: 'Trevvy vs Splitwise: a fact-checked comparison | Trevvy',
     description:
-      'How Trevvy compares on price, platforms, paying back, receipts and friends without an account. Sourced and dated facts.',
+      'How Trevvy compares on price, platforms, paying back, receipts and friends without an account. Every fact is sourced and dated on the page.',
     h1: 'Trevvy and Splitwise, compared',
     intro:
       'Both apps split shared costs and show who owes whom. Below are the differences we could check on each company’s own pages, with links, including the points where Splitwise is ahead.',
@@ -134,7 +134,7 @@ export const COMPARISONS: readonly Comparison[] = [
     competitor: 'Tricount',
     title: 'Trevvy vs Tricount: a fact-checked comparison | Trevvy',
     description:
-      'How Trevvy compares on price, paying back, bank connection and friends without the app. Sourced and dated facts.',
+      'How Trevvy compares on price, platforms, bank connection, paying back and friends without the app. Every fact is sourced and dated on the page.',
     h1: 'Trevvy and Tricount, compared',
     intro:
       'Both apps split shared costs and show who owes whom. Below are the differences we could check on each company’s own pages, with links, including the points where Tricount is ahead.',
@@ -143,13 +143,6 @@ export const COMPARISONS: readonly Comparison[] = [
         topic: 'Price',
         trevvy: TREVVY_PRICING,
         competitor: 'Tricount says: “Free. No ads. No limits.”',
-        better: 'competitor',
-        sources: [TRICOUNT],
-      },
-      {
-        topic: 'Users',
-        trevvy: 'A new app with a small user base so far.',
-        competitor: 'Tricount says: “Join more than 20 million people using tricount.”',
         better: 'competitor',
         sources: [TRICOUNT],
       },
