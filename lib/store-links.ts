@@ -18,6 +18,7 @@ export const STORE_PLACEMENTS = [
   'qr',
   'receipts',
   'press',
+  'compare',
 ] as const
 
 export type StorePlacement = (typeof STORE_PLACEMENTS)[number]

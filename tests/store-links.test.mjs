@@ -19,10 +19,10 @@ test('every placement campaign name is at most 30 characters (Apple ct limit)', 
   }
 })
 
-test('placements cover the landing page, join, both open pages, the guest page and the T30 pages', () => {
+test('placements cover the landing page, join, both open pages, the guest page, the T30 pages and the T31 comparison pages', () => {
   assert.deepEqual(
     [...STORE_PLACEMENTS].sort(),
-    ['cta', 'footer', 'friends', 'guest', 'header', 'hero', 'join', 'menu', 'open-new-trip', 'open-scan', 'press', 'qr', 'receipts'],
+    ['compare', 'cta', 'footer', 'friends', 'guest', 'header', 'hero', 'join', 'menu', 'open-new-trip', 'open-scan', 'press', 'qr', 'receipts'],
   )
 })
 

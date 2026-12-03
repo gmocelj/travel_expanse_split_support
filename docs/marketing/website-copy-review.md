@@ -1,7 +1,8 @@
 # Website copy review (T30, T31)
 
 Branch `growth/differentiators`. Nothing here is published until the owner
-approves the texts and 1.0.12 is released (T30).
+approves the texts and 1.0.12 is released (T30), and the comparison pages stay
+`noindex` until the owner sets `COMPARISON_PAGES_APPROVED` in `lib/compare.ts` (T31).
 
 How to review: open a language, read every row, and mark changes in the
 "Owner decisions" list at the end (or comment on the PR). Texts come straight
@@ -16,10 +17,11 @@ from the source files, so what is below is what the site shows:
 | `/press/` | `lib/i18n/pages/press.ts` |
 | Shared labels (breadcrumb, section titles) | `lib/i18n/pages/chrome.ts` |
 | Guest page follow-up card | `lib/i18n/guest.ts` (`followUp`) |
+| Comparison pages (English only) | `lib/compare.ts` (rows) and `components/landing/compare-page.tsx` (fixed labels) |
 
 URLs: English at `/<page>/`, other languages at `/<lang>/<page>/` (same rule as
 the landing page). Store buttons carry the campaigns `web-friends`, `web-qr`,
-`web-receipts`, `web-press`.
+`web-receipts`, `web-press`, `web-compare`.
 
 ## Claim rules applied (GTM §1, §3.2; checked by `tests/differentiator-copy.test.mjs`)
 
@@ -1588,6 +1590,60 @@ the landing page). Store buttons carry the campaigns `web-friends`, `web-qr`,
 </details>
 
 
+## T31 texts (comparison pages, English only)
+
+Facts were re-read on the competitors' own pages (and Tink's announcement for
+Splitwise Pay by Bank) on 3 December 2026. Fixed page labels: "Checked 3
+December 2026. Found an error or something out of date? Write to
+support@trevvy.app and we will correct it.", "Side by side", "Source: … ·
+checked 3 December 2026", "Which one fits your group", "<Competitor> is a
+trademark of its owner. This page is not affiliated with or endorsed by
+<Competitor>.", download box "Try Trevvy on your next trip / Free to download
+for iOS and Android."
+
+Left out on purpose (could not source on the competitor's own page): Splitwise
+user numbers and Pro price, Tricount receipt scanning, Settle Up / Splid /
+Kittysplit (no pages for them).
+
+### /compare/trevvy-vs-splitwise/ (English)
+
+- Title: Trevvy vs Splitwise: a fact-checked comparison | Trevvy
+- Description: How Trevvy compares on price, platforms, paying back, receipts and friends without an account. Sourced and dated facts.
+- H1: Trevvy and Splitwise, compared
+- Intro: Both apps split shared costs and show who owes whom. Below are the differences we could check on each company’s own pages, with links, including the points where Splitwise is ahead.
+
+| Topic | Trevvy | Splitwise | Favours | Source (checked 3 December 2026) |
+|---|---|---|---|---|
+| Platforms | iOS and Android apps. Friends can also open a guest link in any browser. | Splitwise says it is “Free for iPhone, Android, and web”, so it can also be used in a web browser by members. | competitor | [splitwise.com](https://www.splitwise.com/) |
+| Price and limits | Free for up to 7 active trips, with sharing of up to 2 trips at a time. Premium (subscription) or a one-time Trip Pass adds receipt scanning, live exchange rates and analytics. No ads. | A free version and Splitwise Pro. Pro lists “Unlimited expenses”, “Add as many expenses as you like each day” and an “Ad-free experience”. | equal | [splitwise.com/pro](https://www.splitwise.com/pro) |
+| Paying a friend back | Shows a bank payment QR code for a debt that your friend scans in their bank app. Tested with the Serbian IPS QR; euro, Czech, Polish and Swiss formats are being tested. Trevvy does not move money. | Pay by Bank, powered by Tink, sends money from inside the app in the UK, France, Germany and Austria. | competitor | [Tink, 20 October 2025](https://tink.com/blog/news/splitwise-pay-by-bank-germany-france/) |
+| Receipts | Premium or Trip Pass: reads the fiscal QR code on receipts from Croatia, Montenegro, Serbia, Republika Srpska and Slovenia; OCR for printed receipts elsewhere. No item-by-item split. | Splitwise Pro lists “Receipt scanning” and “Itemization”. | competitor | [splitwise.com/pro](https://www.splitwise.com/pro) |
+| Currencies | Any currency per expense with your own rate, free. Live exchange rates with Premium or a Trip Pass. | Splitwise Pro lists “Currency conversion”. | equal | [splitwise.com/pro](https://www.splitwise.com/pro) |
+| Friends without an account | With a guest link, friends see balances, add an expense and mark a payment in their browser, without an account. | We could not find a way on splitwise.com for friends without an account to add expenses. | unconfirmed | [splitwise.com](https://www.splitwise.com/) |
+
+- Fit (Splitwise): Splitwise may suit you if your group wants a web app, pays back inside the app in the UK, France, Germany or Austria, or needs receipts split by item.
+- Fit (Trevvy): Trevvy may suit you if your friends will not install another app, if you settle up in Serbia with IPS QR, or if you scan fiscal receipts from the region.
+
+### /compare/trevvy-vs-tricount/ (English)
+
+- Title: Trevvy vs Tricount: a fact-checked comparison | Trevvy
+- Description: How Trevvy compares on price, paying back, bank connection and friends without the app. Sourced and dated facts.
+- H1: Trevvy and Tricount, compared
+- Intro: Both apps split shared costs and show who owes whom. Below are the differences we could check on each company’s own pages, with links, including the points where Tricount is ahead.
+
+| Topic | Trevvy | Tricount | Favours | Source (checked 3 December 2026) |
+|---|---|---|---|---|
+| Price | Free for up to 7 active trips, with sharing of up to 2 trips at a time. Premium (subscription) or a one-time Trip Pass adds receipt scanning, live exchange rates and analytics. No ads. | Tricount says: “Free. No ads. No limits.” | competitor | [tricount.com](https://www.tricount.com/) |
+| Users | A new app with a small user base so far. | Tricount says: “Join more than 20 million people using tricount.” | competitor | [tricount.com](https://www.tricount.com/) |
+| Platforms | iOS and Android apps. Friends can also open a guest link in any browser. | Tricount says it is “Available on iOS and Android”. | equal | [tricount.com](https://www.tricount.com/) |
+| Bank connection | Not connected to any bank. Trevvy does not move money. | A bunq card can be connected to add shared expenses automatically as you spend. | competitor | [tricount.com](https://www.tricount.com/) |
+| Paying a friend back | Shows a bank payment QR code for a debt that your friend scans in their bank app. Tested with the Serbian IPS QR; euro, Czech, Polish and Swiss formats are being tested. | You share a payment request “with the amount to pay back” from the app. | equal | [tricount.com, payment requests](https://tricount.com/expense-tracker-features/payment-requests) |
+| Friends without the app | With a guest link, friends see balances, add an expense and mark a payment in their browser, without installing anything or creating an account. | We could not confirm on tricount.com whether friends can add expenses from a browser without the app. The site says you can “Try tricount without signing up”. | unconfirmed | [tricount.com](https://www.tricount.com/) |
+
+- Fit (Tricount): Tricount may suit you if you want everything free without limits, use a bunq card, or your group already uses it.
+- Fit (Trevvy): Trevvy may suit you if your friends will not install another app, if you settle up in Serbia with IPS QR, or if you scan fiscal receipts from the region.
+
+
 ## Owner decisions (please answer)
 
 1. Hero, sr: GTM §2.3 headline used as is ("Podela troškova bez računanja. Prijatelji ne moraju ništa da instaliraju."). The landing `<title>` and meta description stay travel-focused (unchanged) — change them too?
@@ -1598,3 +1654,6 @@ the landing page). Store buttons carry the campaigns `web-friends`, `web-qr`,
 6. `/press/`: founder name, bio and photo, a larger logo, localized (sr) screenshots and a demo clip are not on the page (the page offers them by email). Provide them, or keep it this way?
 7. Press contact uses support@trevvy.app. A separate press@ address?
 8. `/scan-receipts/` step 1 says "In the trip, open the receipt scanner." — please check it matches the app's real entry point.
+9. Comparison pages: URL `/compare/<slug>/` (English at the root, like every English page) instead of `/en/compare/<slug>/` from the task. OK?
+10. Comparison pages: Trevvy's "Users" row on the Tricount page says "A new app with a small user base so far." Keep, reword, or drop the row?
+11. Comparison pages: publish only after your approval (flip `COMPARISON_PAGES_APPROVED`, then add them to the sitemap and link them); a legal check is advised before any sr/de version (GTM §3.3).

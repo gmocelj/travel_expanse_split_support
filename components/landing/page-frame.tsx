@@ -8,7 +8,8 @@ import { pageLanguageLinks, type SitePageSlug } from "@/lib/site-pages"
 
 interface PageFrameProps {
   locale: Locale
-  slug: SitePageSlug
+  /** The page's slug; without it (English-only pages) the language links lead to the landing pages. */
+  slug?: SitePageSlug
   /** Short page name for the breadcrumb. */
   name: string
   children: React.ReactNode
@@ -20,7 +21,7 @@ interface PageFrameProps {
 export function PageFrame({ locale, slug, name, children, after }: PageFrameProps) {
   const d = getDictionary(locale)
   const chrome = pageChrome[locale]
-  const languageLinks = pageLanguageLinks(slug)
+  const languageLinks = slug ? pageLanguageLinks(slug) : undefined
   return (
     <main className="min-h-screen">
       <Header locale={locale} t={d.nav} languageLinks={languageLinks} />
