@@ -57,6 +57,8 @@ export interface GuestTexts {
   }
   categories: Record<Category, string>
   cta: { title: string; body: string }
+  /** Shown after the guest's first expense or payment, with a link to create an own trip. */
+  followUp: { title: string; body: string; createTrip: string }
   errors: Record<GuestErrorCode | ValidationErrorKey, string>
 }
 
@@ -158,6 +160,11 @@ export const guestTexts: Record<Locale, GuestTexts> = {
     cta: {
       title: 'Keep your trips in Trevvy',
       body: 'Install the app to track every expense and settle up with your group.',
+    },
+    followUp: {
+      title: 'Next trip, you organise it',
+      body: 'Create your own trip in Trevvy and send your friends a link like this one.',
+      createTrip: 'Create your own trip',
     },
     errors: {
       link_invalid: 'This link is not valid any more. Ask the trip owner for a new one.',
@@ -290,6 +297,11 @@ export const guestTexts: Record<Locale, GuestTexts> = {
       title: 'Čuvaj svoja putovanja u Trevvy-ju',
       body: 'Instaliraj aplikaciju da pratiš svaki trošak i izmiriš račune sa grupom.',
     },
+    followUp: {
+      title: 'Sledeće putovanje organizuj ti',
+      body: 'Napravi svoje putovanje u aplikaciji Trevvy i pošalji društvu ovakav link.',
+      createTrip: 'Napravi svoje putovanje',
+    },
     errors: {
       link_invalid: 'Ovaj link više ne važi. Zatraži novi od vlasnika putovanja.',
       rate_limited: 'Previše zahteva. Sačekaj minut pa pokušaj ponovo.',
@@ -420,6 +432,11 @@ export const guestTexts: Record<Locale, GuestTexts> = {
     cta: {
       title: 'Čuvaj svoja putovanja u Trevvyju',
       body: 'Instaliraj aplikaciju za praćenje svakog troška i podmirivanje računa s grupom.',
+    },
+    followUp: {
+      title: 'Sljedeće putovanje organiziraj ti',
+      body: 'Izradi svoje putovanje u aplikaciji Trevvy i pošalji društvu ovakvu poveznicu.',
+      createTrip: 'Izradi svoje putovanje',
     },
     errors: {
       link_invalid: 'Ova poveznica više ne vrijedi. Zatraži novu od vlasnika putovanja.',
@@ -552,6 +569,11 @@ export const guestTexts: Record<Locale, GuestTexts> = {
       title: 'Čuvaj svoja putovanja u Trevvyju',
       body: 'Instaliraj aplikaciju da pratiš svaki trošak i izmiriš račune sa grupom.',
     },
+    followUp: {
+      title: 'Sljedeće putovanje organizuj ti',
+      body: 'Napravi svoje putovanje u aplikaciji Trevvy i pošalji društvu ovakav link.',
+      createTrip: 'Napravi svoje putovanje',
+    },
     errors: {
       link_invalid: 'Ovaj link više ne vrijedi. Zatraži novi od vlasnika putovanja.',
       rate_limited: 'Previše zahtjeva. Sačekaj minutu pa pokušaj ponovo.',
@@ -682,6 +704,11 @@ export const guestTexts: Record<Locale, GuestTexts> = {
     cta: {
       title: 'Храните свои поездки в Trevvy',
       body: 'Установите приложение, чтобы вести все расходы и рассчитываться с группой.',
+    },
+    followUp: {
+      title: 'Следующую поездку организуйте вы',
+      body: 'Создайте свою поездку в Trevvy и отправьте друзьям такую же ссылку.',
+      createTrip: 'Создать свою поездку',
     },
     errors: {
       link_invalid: 'Эта ссылка больше не действует. Попросите новую у владельца поездки.',
@@ -814,6 +841,11 @@ export const guestTexts: Record<Locale, GuestTexts> = {
       title: 'Behalte deine Reisen in Trevvy',
       body: 'Installiere die App, um jede Ausgabe zu erfassen und mit deiner Gruppe abzurechnen.',
     },
+    followUp: {
+      title: 'Die nächste Reise organisierst du',
+      body: 'Leg deine eigene Reise in Trevvy an und schick deinen Freunden so einen Link.',
+      createTrip: 'Eigene Reise anlegen',
+    },
     errors: {
       link_invalid: 'Dieser Link ist nicht mehr gültig. Frag den Reiseorganisator nach einem neuen.',
       rate_limited: 'Zu viele Anfragen. Warte eine Minute und versuche es erneut.',
@@ -944,6 +976,11 @@ export const guestTexts: Record<Locale, GuestTexts> = {
     cta: {
       title: 'Guarda tus viajes en Trevvy',
       body: 'Instala la app para llevar cada gasto y ajustar cuentas con tu grupo.',
+    },
+    followUp: {
+      title: 'El próximo viaje lo organizas tú',
+      body: 'Crea tu propio viaje en Trevvy y envía a tus amigos un enlace como este.',
+      createTrip: 'Crea tu propio viaje',
     },
     errors: {
       link_invalid: 'Este enlace ya no es válido. Pide uno nuevo al organizador del viaje.',

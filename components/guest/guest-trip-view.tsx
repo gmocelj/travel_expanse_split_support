@@ -8,6 +8,7 @@ import { localeInfo, type Locale } from '@/lib/i18n/config'
 import { fillTemplate, type GuestTexts } from '@/lib/i18n/guest'
 import { BalancesSection } from './balances-section'
 import { ExpensesSection } from './expenses-section'
+import { GuestFollowUpCta } from './follow-up-cta'
 import { GetAppCta } from './get-app-cta'
 import { PaymentsSection } from './payments-section'
 import { secondaryButtonClass } from './styles'
@@ -28,10 +29,13 @@ export function GuestTripView({ state, locale, texts, refreshError, paused, refr
   const { view, token } = state
   const htmlLang = localeInfo[locale].htmlLang
   const [notice, setNotice] = useState('')
+  // Becomes true after the guest's first expense or payment in this visit.
+  const [acted, setActed] = useState(false)
 
   const written = useCallback(
     (message: string) => {
       setNotice(message)
+      setActed(true)
       void onRefresh()
     },
     [onRefresh],
@@ -70,6 +74,8 @@ export function GuestTripView({ state, locale, texts, refreshError, paused, refr
           </button>
         </div>
       )}
+
+      {acted && <GuestFollowUpCta texts={texts.followUp} />}
 
       <BalancesSection
         balances={view.balances}

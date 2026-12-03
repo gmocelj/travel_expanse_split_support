@@ -31,14 +31,31 @@ export const es: Dictionary = {
     toggleMenu: 'Abrir menú',
   },
   hero: {
-    titleStart: 'Divide los gastos de viaje',
-    titleHighlight: 'sin hacer cuentas',
+    titleStart: "Divide gastos en grupo.",
+    titleHighlight: "Tus amigos no necesitan la app.",
     subtitle:
-      '¿Viajas en grupo? Añade a los participantes, registra los gastos por categoría y mira al instante quién debe cuánto a quién — o comparte el viaje para que tus amigos añadan gastos contigo.',
+      "Envía un enlace: tus amigos ven el saldo y añaden gastos desde el navegador, sin app ni cuenta. Trevvy calcula quién debe a quién.",
     appStore: 'Descargar en App Store',
     googlePlay: 'Disponible en Google Play',
     howItWorks: 'Ver cómo funciona',
     screenshotAlt: 'App Trevvy – lista de gastos del viaje',
+  },
+  pillars: {
+    title: "Lo que Trevvy hace por tu grupo",
+    items: {
+      friends: {
+        title: "Tus amigos no necesitan la app",
+        description: "Abren un enlace en el navegador para ver el saldo, añadir un gasto o marcar un pago.",
+      },
+      qr: {
+        title: "Devuelve el dinero con un escaneo",
+        description: "Muestra un código QR de pago para una deuda y tu amigo lo escanea en la app de su banco. Probado con el QR IPS de Serbia; otros formatos están en pruebas.",
+      },
+      receipts: {
+        title: "Del ticket al gasto en segundos",
+        description: "Escanea el código QR fiscal del ticket y se rellenan el importe, la fecha y la moneda. Premium o Trip Pass.",
+      },
+    },
   },
   features: {
     eyebrow: 'Funciones',
@@ -85,7 +102,7 @@ export const es: Dictionary = {
       qrPay: {
         title: 'Salda deudas con un QR bancario',
         description:
-          'Muestra un código QR de pago para una deuda y tu amigo lo paga desde la app de su banco: QR EPC en la zona euro (EUR), QR IPS en Serbia (RSD).',
+          'Muestra un código QR de pago para una deuda y tu amigo lo paga desde la app de su banco: QR EPC en la zona euro (EUR, en pruebas), QR IPS en Serbia (RSD).',
       },
     },
   },
@@ -215,6 +232,12 @@ export const es: Dictionary = {
           `Sí. Comparte un viaje y envía el enlace de invitación; los amigos que se unan pueden añadir y editar gastos contigo y todos ven los cambios al momento. Compartir es gratis para hasta ${MAX_FREE_SHARED_TRIPS} viajes a la vez; para más, el dueño necesita Premium o un Trip Pass para ese viaje. Los amigos invitados siempre se unen gratis.`,
       },
       {
+        id: 'guestLink',
+        question: "¿Mis amigos necesitan la app?",
+        answer:
+          "No. Además de invitarlos a la app, puedes enviar un enlace para invitados. Desde el navegador, sin cuenta, ven el saldo y los gastos, añaden un gasto y marcan un pago como pagado. Un enlace gratuito para invitados dura un tiempo limitado; con Premium eliges una duración mayor, y los invitados nunca pagan.",
+      },
+      {
         question: '¿Cómo funciona el escaneo QR de tickets?',
         answer:
           "Escanea un QR compatible para rellenar el gasto con los datos disponibles. Algunos códigos contienen los datos directamente; otros necesitan internet para obtenerlos. Revisa el importe, la moneda y la fecha antes de guardar.",
@@ -297,7 +320,7 @@ export const es: Dictionary = {
     featureList: [
       'División de gastos con liquidación en el menor número de pagos',
       `Viajes compartidos con cambios en vivo, gratis para hasta ${MAX_FREE_SHARED_TRIPS} viajes`,
-      'Saldar deudas con QR bancario: EPC en la zona euro, IPS en Serbia',
+      'Saldar deudas con QR bancario: EPC en la zona euro (en pruebas), IPS en Serbia',
       "Formatos fiscales QR compatibles y OCR para recibos impresos de cualquier país",
       'Varias monedas y tipos de cambio en vivo',
       'Estadísticas y gráficos de gastos',

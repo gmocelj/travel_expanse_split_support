@@ -1,4 +1,5 @@
-export type Faq = { question: string; answer: string }
+/** `id` marks a question that tests or pages look up (the guest link question is 'guestLink'). */
+export type Faq = { id?: string; question: string; answer: string }
 
 type TitleText = { title: string; description: string }
 
@@ -12,6 +13,8 @@ export type FeatureKey =
   | 'currency'
   | 'analytics'
   | 'qrPay'
+
+export type PillarKey = 'friends' | 'qr' | 'receipts'
 
 export type StepKey = 'create' | 'participants' | 'record' | 'calculate'
 
@@ -52,6 +55,11 @@ export type Dictionary = {
     googlePlay: string
     howItWorks: string
     screenshotAlt: string
+  }
+  /** The three differentiators under the hero, each linking to its page. */
+  pillars: {
+    title: string
+    items: Record<PillarKey, TitleText>
   }
   features: {
     eyebrow: string

@@ -4,8 +4,33 @@ import { Apple } from "lucide-react"
 import { homePath, localeInfo, locales, type Locale } from "@/lib/i18n/config"
 import type { Dictionary } from "@/lib/i18n/types"
 import { appStoreUrl, googlePlayUrl } from "@/lib/store-links"
+import { pagePath, type SitePageSlug } from "@/lib/site-pages"
+import { friendsTexts } from "@/lib/i18n/pages/friends"
+import { qrTexts } from "@/lib/i18n/pages/pay-with-qr"
+import { receiptsTexts } from "@/lib/i18n/pages/scan-receipts"
+import { pressTexts } from "@/lib/i18n/pages/press"
 
-export function Footer({ locale, t, nav }: { locale: Locale; t: Dictionary["footer"]; nav: Dictionary["nav"] }) {
+const linkClass = "text-sm text-muted-foreground hover:text-foreground transition-colors"
+
+/** Footer links to the pages besides the landing page, in the page language. */
+function sitePageLinks(locale: Locale): { slug: SitePageSlug; label: string }[] {
+  return [
+    { slug: "friends-without-app", label: friendsTexts[locale].nav },
+    { slug: "pay-with-qr", label: qrTexts[locale].nav },
+    { slug: "scan-receipts", label: receiptsTexts[locale].nav },
+    { slug: "press", label: pressTexts[locale].nav },
+  ]
+}
+
+interface FooterProps {
+  locale: Locale
+  t: Dictionary["footer"]
+  nav: Dictionary["nav"]
+  /** Where the language links lead; the landing page of each language when left out. */
+  languageLinks?: Record<Locale, string>
+}
+
+export function Footer({ locale, t, nav, languageLinks }: FooterProps) {
   const home = homePath(locale)
 
   return (
@@ -38,6 +63,13 @@ export function Footer({ locale, t, nav }: { locale: Locale; t: Dictionary["foot
                     {nav.howItWorks}
                   </Link>
                 </li>
+                {sitePageLinks(locale).map((page) => (
+                  <li key={page.slug}>
+                    <Link href={pagePath(locale, page.slug)} className={linkClass}>
+                      {page.label}
+                    </Link>
+                  </li>
+                ))}
                 <li>
                   <Link href={appStoreUrl("footer")} target="_blank" rel="noopener noreferrer" className="text-sm text-muted-foreground hover:text-foreground transition-colors inline-flex items-center gap-1">
                     <Apple className="h-3.5 w-3.5" />
@@ -98,7 +130,7 @@ export function Footer({ locale, t, nav }: { locale: Locale; t: Dictionary["foot
                 {locales.map((l) => (
                   <li key={l}>
                     <Link
-                      href={homePath(l)}
+                      href={languageLinks?.[l] ?? homePath(l)}
                       hrefLang={localeInfo[l].htmlLang}
                       lang={localeInfo[l].htmlLang}
                       aria-current={l === locale ? "true" : undefined}

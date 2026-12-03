@@ -31,14 +31,31 @@ export const de: Dictionary = {
     toggleMenu: 'Menü öffnen',
   },
   hero: {
-    titleStart: 'Reisekosten teilen',
-    titleHighlight: 'ganz ohne Rechnen',
+    titleStart: "Gruppenkosten teilen.",
+    titleHighlight: "Freunde brauchen keine App.",
     subtitle:
-      'Gemeinsam unterwegs? Füge Mitreisende hinzu, erfasse Ausgaben nach Kategorie und sieh sofort, wer wem wie viel schuldet — oder teile die Reise, damit Freunde Ausgaben mit dir eintragen.',
+      "Ein Link genügt: Freunde sehen den Stand und tragen Ausgaben im Browser ein, ohne App und ohne Konto. Trevvy rechnet aus, wer wem was schuldet.",
     appStore: 'Laden im App Store',
     googlePlay: 'Jetzt bei Google Play',
     howItWorks: "So funktioniert's",
     screenshotAlt: 'Trevvy App – Ausgabenliste einer Reise',
+  },
+  pillars: {
+    title: "Was Trevvy für eure Gruppe tut",
+    items: {
+      friends: {
+        title: "Freunde brauchen keine App",
+        description: "Sie öffnen einen Link im Browser, sehen den Stand, tragen eine Ausgabe ein oder markieren eine Zahlung.",
+      },
+      qr: {
+        title: "Zurückzahlen mit einem Scan",
+        description: "Zeig einen Zahlungs-QR-Code für eine Schuld, dein Freund scannt ihn in der Banking-App. Mit dem serbischen IPS-QR getestet; weitere Formate werden getestet.",
+      },
+      receipts: {
+        title: "Vom Beleg zur Ausgabe in Sekunden",
+        description: "Scanne den Fiskal-QR-Code auf dem Beleg, Betrag, Datum und Währung werden eingetragen. Premium oder Trip Pass.",
+      },
+    },
   },
   features: {
     eyebrow: 'Funktionen',
@@ -85,7 +102,7 @@ export const de: Dictionary = {
       qrPay: {
         title: 'Mit Bank-QR begleichen',
         description:
-          'Zeig einen Zahlungs-QR-Code für eine Schuld, und deine Freunde zahlen ihn in ihrer Banking-App: EPC-QR (GiroCode) im Euroraum (EUR), IPS-QR in Serbien (RSD).',
+          'Zeig einen Zahlungs-QR-Code für eine Schuld, und deine Freunde zahlen ihn in ihrer Banking-App: EPC-QR (GiroCode) im Euroraum (EUR, wird getestet), IPS-QR in Serbien (RSD).',
       },
     },
   },
@@ -215,6 +232,12 @@ export const de: Dictionary = {
           `Ja. Teile eine Reise und schick den Einladungslink; Freunde, die beitreten, können Ausgaben mit dir hinzufügen und bearbeiten, und alle sehen Änderungen sofort. Teilen ist für bis zu ${MAX_FREE_SHARED_TRIPS} Reisen gleichzeitig kostenlos; für mehr braucht der Besitzer Premium oder einen Trip Pass für diese Reise. Eingeladene Freunde machen immer kostenlos mit.`,
       },
       {
+        id: 'guestLink',
+        question: "Brauchen meine Freunde die App?",
+        answer:
+          "Nein. Neben der Einladung in die App kannst du einen Gast-Link schicken. Im Browser sehen Freunde ohne Konto den Stand und die Ausgaben, tragen eine Ausgabe ein und markieren eine Zahlung als bezahlt. Ein kostenloser Gast-Link gilt für eine begrenzte Zeit; mit Premium wählst du eine längere Dauer, und Gäste zahlen nie.",
+      },
+      {
         question: 'Wie funktioniert der QR-Scan von Belegen?',
         answer:
           "Scanne einen unterstützten Beleg-QR-Code, um das Ausgabenformular mit den verfügbaren Angaben zu füllen. Manche Codes enthalten die Daten direkt, andere brauchen Internet zum Abrufen. Prüfe Betrag, Währung und Datum vor dem Speichern.",
@@ -297,7 +320,7 @@ export const de: Dictionary = {
     featureList: [
       'Kosten teilen mit Abrechnung über möglichst wenige Zahlungen',
       `Reisen teilen mit Live-Updates, kostenlos für bis zu ${MAX_FREE_SHARED_TRIPS} Reisen`,
-      'Mit Bank-QR begleichen: EPC im Euroraum, IPS in Serbien',
+      'Mit Bank-QR begleichen: EPC im Euroraum (wird getestet), IPS in Serbien',
       "Unterstützte Fiskalbeleg-QR-Formate und OCR für gedruckte Belege aus jedem Land",
       'Mehrere Währungen und Live-Wechselkurse',
       'Ausgaben-Statistiken und Diagramme',

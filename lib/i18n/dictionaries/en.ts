@@ -30,14 +30,31 @@ export const en: Dictionary = {
     toggleMenu: 'Toggle menu',
   },
   hero: {
-    titleStart: 'Split travel expenses',
-    titleHighlight: 'effortlessly',
+    titleStart: "Split group expenses.",
+    titleHighlight: "Friends join from a link, no app needed.",
     subtitle:
-      'Track shared costs, settle balances, and enjoy your trip. Add participants, log expenses by category, and see who owes what — or share the trip so friends add expenses with you.',
+      "Send one link: friends see the balances and add expenses in their browser, with no app or account. Trevvy works out who owes whom, and in Serbia a debt is paid back with one IPS QR scan.",
     appStore: 'Download on App Store',
     googlePlay: 'Get it on Google Play',
     howItWorks: 'See How It Works',
     screenshotAlt: 'Trevvy app – Expenses screen',
+  },
+  pillars: {
+    title: "What Trevvy does for your group",
+    items: {
+      friends: {
+        title: "Friends don't need the app",
+        description: "They open a link in the browser to see the balances, add an expense or mark a payment.",
+      },
+      qr: {
+        title: "Pay back with one scan",
+        description: "Show a payment QR code for a debt and your friend scans it in their bank app. Tested with the Serbian IPS QR; other formats are being tested.",
+      },
+      receipts: {
+        title: "Receipt to expense in seconds",
+        description: "Scan the fiscal QR code on a receipt and the amount, date and currency are filled in. Premium or Trip Pass.",
+      },
+    },
   },
   features: {
     eyebrow: 'Features',
@@ -85,7 +102,7 @@ export const en: Dictionary = {
       qrPay: {
         title: 'Settle up with a bank QR',
         description:
-          'Show a payment QR code for a debt and your friend pays it from their bank app: IPS QR in Serbia (RSD), EPC QR in the euro area (EUR).',
+          'Show a payment QR code for a debt and your friend pays it from their bank app: IPS QR in Serbia (RSD), EPC QR in the euro area (EUR, being tested).',
       },
     },
   },
@@ -215,6 +232,12 @@ export const en: Dictionary = {
           `Yes. Share a trip and send the invite link; friends who join can add and edit expenses with you, and everyone sees changes as they happen. Sharing is free for up to ${MAX_FREE_SHARED_TRIPS} trips at once; for more, the owner needs Premium or a Trip Pass for that trip. Invited friends always join for free.`,
       },
       {
+        id: 'guestLink',
+        question: "Do my friends need the app?",
+        answer:
+          "No. Besides inviting friends into the app, you can send a guest link. In their browser, without an account, they see the balances and expenses, add an expense and mark a payment as paid. A free guest link is valid for a limited time; with Premium you choose a longer one, and guests never pay.",
+      },
+      {
         question: 'How does QR receipt scanning work?',
         answer:
           "Scan a supported receipt QR code to pre-fill the expense form with the available details. Some QR codes include data directly; others need an internet connection to retrieve it. Review the extracted amount, currency and date before saving.",
@@ -297,7 +320,7 @@ export const en: Dictionary = {
     featureList: [
       'Expense splitting with optimized settlement',
       `Trip sharing with live updates, free for up to ${MAX_FREE_SHARED_TRIPS} trips`,
-      'Bank QR settle-up: IPS in Serbia, EPC in the euro area',
+      'Bank QR settle-up: IPS in Serbia, EPC in the euro area (being tested)',
       "Supported fiscal QR formats and OCR for printed receipts from any country",
       'Multi-currency support with live exchange rates',
       'Spending analytics and charts',

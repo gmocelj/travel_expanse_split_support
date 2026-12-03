@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button"
 import { Apple } from "lucide-react"
 import type { Dictionary } from "@/lib/i18n/types"
 import { appStoreUrl, googlePlayUrl } from "@/lib/store-links"
+import { HERO_MEDIA, type HeroMedia } from "@/lib/hero-media"
 
 export function Hero({ t }: { t: Dictionary["hero"] }) {
   return (
@@ -17,7 +18,7 @@ export function Hero({ t }: { t: Dictionary["hero"] }) {
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
         <div className="mx-auto max-w-3xl text-center">
           {/* Headline */}
-          <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-6xl lg:text-7xl text-balance">
+          <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl lg:text-6xl text-balance">
             {t.titleStart}{" "}
             <span className="text-primary">{t.titleHighlight}</span>
           </h1>
@@ -55,18 +56,36 @@ export function Hero({ t }: { t: Dictionary["hero"] }) {
         <div className="mt-16 lg:mt-24 relative">
           <div className="mx-auto max-w-xs">
             <div className="relative drop-shadow-2xl">
-              <Image
-                src="/screenshots/expenses-list.webp"
-                alt={t.screenshotAlt}
-                width={390}
-                height={844}
-                className="rounded-[3rem] w-full ring-2 ring-primary/40"
-                priority
-              />
+              <HeroMediaView media={HERO_MEDIA} alt={t.screenshotAlt} />
             </div>
           </div>
         </div>
       </div>
     </section>
   )
+}
+
+const mediaClass = "rounded-[3rem] w-full ring-2 ring-primary/40"
+
+/** The media slot of the hero: the app screenshot, or a demo clip once one exists. */
+function HeroMediaView({ media, alt }: { media: HeroMedia; alt: string }) {
+  if (media.kind === "video") {
+    // No autoplay: the visitor starts it, which also respects reduced-motion settings.
+    return (
+      <video
+        src={media.src}
+        poster={media.poster}
+        width={media.width}
+        height={media.height}
+        aria-label={alt}
+        className={mediaClass}
+        controls
+        muted
+        loop
+        playsInline
+        preload="none"
+      />
+    )
+  }
+  return <Image src={media.src} alt={alt} width={media.width} height={media.height} className={mediaClass} priority />
 }

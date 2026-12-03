@@ -14,6 +14,10 @@ export const STORE_PLACEMENTS = [
   'open-scan',
   'open-new-trip',
   'guest',
+  'friends',
+  'qr',
+  'receipts',
+  'press',
 ] as const
 
 export type StorePlacement = (typeof STORE_PLACEMENTS)[number]

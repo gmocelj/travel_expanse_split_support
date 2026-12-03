@@ -10,6 +10,9 @@ import { Support } from "@/components/landing/support"
 import { Footer } from "@/components/landing/footer"
 import { getDictionary, homeUrl, localeInfo, type Locale } from "@/lib/i18n"
 import { APP_STORE_ID } from "@/lib/store-links"
+import { faqPageJsonLd, softwareAppJsonLd } from "@/lib/structured-data"
+import { JsonLd } from "@/components/landing/json-ld"
+import { Pillars } from "@/components/landing/pillars"
 
 async function fetchAppStoreRating(): Promise<{ ratingValue: string; ratingCount: string } | null> {
   try {
@@ -36,32 +39,15 @@ export async function LandingPage({ locale }: { locale: Locale }) {
   const rating = await fetchAppStoreRating()
   const inLanguage = localeInfo[locale].htmlLang
 
-  const faqJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    inLanguage,
-    mainEntity: t.faq.items.map((faq) => ({
-      '@type': 'Question',
-      name: faq.question,
-      acceptedAnswer: { '@type': 'Answer', text: faq.answer },
-    })),
-  }
+  const faqJsonLd = faqPageJsonLd(t.faq.items, inLanguage)
 
-  const softwareAppJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
-    name: 'Trevvy',
-    description: t.schema.description,
-    inLanguage,
-    applicationCategory: 'TravelApplication',
-    operatingSystem: ['iOS', 'Android'],
-    url: homeUrl(locale),
-    offers: {
-      '@type': 'Offer',
-      price: '0',
-      priceCurrency: 'USD',
-    },
-    featureList: t.schema.featureList,
+  const appJsonLd = {
+    ...softwareAppJsonLd({
+      description: t.schema.description,
+      inLanguage,
+      url: homeUrl(locale),
+      featureList: t.schema.featureList,
+    }),
     screenshot: [
       'https://trevvy.app/screenshots/expenses-list.png',
       'https://trevvy.app/screenshots/travels-list.png',
@@ -81,16 +67,11 @@ export async function LandingPage({ locale }: { locale: Locale }) {
 
   return (
     <main className="min-h-screen">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareAppJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-      />
+      <JsonLd data={appJsonLd} />
+      <JsonLd data={faqJsonLd} />
       <Header locale={locale} t={t.nav} />
       <Hero t={t.hero} />
+      <Pillars locale={locale} t={t.pillars} />
       <Features t={t.features} />
       <SupportedCountries t={t.countries} />
       <HowItWorks t={t.howItWorks} />

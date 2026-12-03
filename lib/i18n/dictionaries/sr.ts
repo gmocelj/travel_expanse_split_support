@@ -32,14 +32,31 @@ export const sr: Dictionary = {
     toggleMenu: 'Otvori meni',
   },
   hero: {
-    titleStart: 'Podela troškova putovanja',
-    titleHighlight: 'bez računanja',
+    titleStart: "Podela troškova bez računanja.",
+    titleHighlight: "Prijatelji ne moraju ništa da instaliraju.",
     subtitle:
-      'Ideš na put sa društvom? Dodaj učesnike, beleži troškove po kategorijama i odmah vidi ko kome koliko duguje — ili podeli putovanje da i drugi upisuju troškove sa tobom.',
+      "Pošalji link, društvo upisuje troškove u pregledaču, a dug izmirujete skeniranjem IPS QR koda.",
     appStore: 'Preuzmi na App Store',
     googlePlay: 'Preuzmi na Google Play',
     howItWorks: 'Pogledaj kako radi',
     screenshotAlt: 'Trevvy aplikacija – lista troškova putovanja',
+  },
+  pillars: {
+    title: "Šta Trevvy radi za tvoje društvo",
+    items: {
+      friends: {
+        title: "Prijateljima ne treba aplikacija",
+        description: "Otvore link u pregledaču, vide stanje, upišu trošak ili označe uplatu.",
+      },
+      qr: {
+        title: "Dug izmiren jednim skeniranjem",
+        description: "Pokažeš QR kod za plaćanje duga, a prijatelj ga skenira u aplikaciji svoje banke. Provereno sa IPS QR kodom u Srbiji; ostali formati su u fazi testiranja.",
+      },
+      receipts: {
+        title: "Od računa do troška za par sekundi",
+        description: "Skeniraj fiskalni QR kod sa računa i iznos, datum i valuta se sami popune. Premium ili Trip Pass.",
+      },
+    },
   },
   features: {
     eyebrow: 'Mogućnosti',
@@ -86,7 +103,7 @@ export const sr: Dictionary = {
       qrPay: {
         title: 'Izmirenje duga QR kodom banke',
         description:
-          'Pokaži QR kod za plaćanje duga i prijatelj ga plati iz aplikacije svoje banke: IPS QR u Srbiji (RSD), EPC QR u evrozoni (EUR).',
+          'Pokaži QR kod za plaćanje duga i prijatelj ga plati iz aplikacije svoje banke: IPS QR u Srbiji (RSD), EPC QR u evrozoni (EUR, u fazi testiranja).',
       },
     },
   },
@@ -221,6 +238,12 @@ export const sr: Dictionary = {
           `Da. Podeli putovanje i pošalji link za poziv; prijatelji koji se pridruže mogu da dodaju i menjaju troškove sa tobom, a svi odmah vide promene. Deljenje je besplatno za do ${MAX_FREE_SHARED_TRIPS} putovanja istovremeno; za više vlasniku treba Premium ili Trip Pass za to putovanje. Pozvani prijatelji se uvek pridružuju besplatno.`,
       },
       {
+        id: 'guestLink',
+        question: "Da li prijateljima treba aplikacija?",
+        answer:
+          "Ne. Osim poziva u aplikaciju, možeš da pošalješ link za goste. U pregledaču, bez naloga, vide stanje i troškove, dodaju trošak i označe uplatu kao plaćenu. Besplatan link za goste važi ograničeno vreme; sa Premiumom biraš duže trajanje, a gosti nikad ne plaćaju.",
+      },
+      {
         question: 'Kako radi skeniranje QR koda sa računa?',
         answer:
           "Skeniraj podržani QR kod računa da popuniš trošak dostupnim podacima. Neki kodovi sadrže podatke direktno, dok drugi traže internet da ih preuzmu. Proveri iznos, valutu i datum pre čuvanja.",
@@ -303,7 +326,7 @@ export const sr: Dictionary = {
     featureList: [
       'Podela troškova sa izmirenjem uz najmanje uplata',
       `Deljenje putovanja sa promenama uživo, besplatno za do ${MAX_FREE_SHARED_TRIPS} putovanja`,
-      'Izmirenje duga QR kodom banke: IPS u Srbiji, EPC u evrozoni',
+      'Izmirenje duga QR kodom banke: IPS u Srbiji, EPC u evrozoni (u fazi testiranja)',
       "Podržani fiskalni QR formati i OCR za štampane račune iz bilo koje zemlje",
       'Više valuta i kursna lista uživo',
       'Analitika i grafikoni potrošnje',

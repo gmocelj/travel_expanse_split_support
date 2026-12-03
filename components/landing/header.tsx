@@ -17,7 +17,14 @@ import { appStoreUrl, googlePlayUrl } from "@/lib/store-links"
 
 const linkClass = "whitespace-nowrap text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
 
-export function Header({ locale, t }: { locale: Locale; t: Dictionary["nav"] }) {
+interface HeaderProps {
+  locale: Locale
+  t: Dictionary["nav"]
+  /** Where the language menu leads; the landing page of each language when left out. */
+  languageLinks?: Record<Locale, string>
+}
+
+export function Header({ locale, t, languageLinks }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const home = homePath(locale)
   const navLinks = [
@@ -46,7 +53,7 @@ export function Header({ locale, t }: { locale: Locale; t: Dictionary["nav"] }) 
         </div>
 
         <div className="hidden lg:flex lg:items-center lg:gap-2">
-          <LanguageMenu locale={locale} label={t.language} />
+          <LanguageMenu locale={locale} label={t.language} links={languageLinks} />
           <Button asChild variant="outline" size="sm" className="rounded-full px-4 hover:shadow-md transition-all">
             <Link href={appStoreUrl("header")} target="_blank" rel="noopener noreferrer">
               App Store
@@ -61,7 +68,7 @@ export function Header({ locale, t }: { locale: Locale; t: Dictionary["nav"] }) 
 
         {/* Mobile: language + menu button */}
         <div className="flex items-center gap-1 lg:hidden">
-          <LanguageMenu locale={locale} label={t.language} />
+          <LanguageMenu locale={locale} label={t.language} links={languageLinks} />
           <button
             className="p-2 text-foreground"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -98,7 +105,7 @@ export function Header({ locale, t }: { locale: Locale; t: Dictionary["nav"] }) 
   )
 }
 
-function LanguageMenu({ locale, label }: { locale: Locale; label: string }) {
+function LanguageMenu({ locale, label, links }: { locale: Locale; label: string; links?: Record<Locale, string> }) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -110,7 +117,7 @@ function LanguageMenu({ locale, label }: { locale: Locale; label: string }) {
       <DropdownMenuContent align="end">
         {locales.map((l) => (
           <DropdownMenuItem key={l} asChild>
-            <Link href={homePath(l)} hrefLang={localeInfo[l].htmlLang} lang={localeInfo[l].htmlLang} aria-current={l === locale ? "true" : undefined}>
+            <Link href={links?.[l] ?? homePath(l)} hrefLang={localeInfo[l].htmlLang} lang={localeInfo[l].htmlLang} aria-current={l === locale ? "true" : undefined}>
               <span aria-hidden="true" className="text-base leading-none">{localeInfo[l].flag}</span>
               {localeInfo[l].nativeName}
             </Link>
