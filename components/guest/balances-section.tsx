@@ -5,6 +5,8 @@ import { cardClass } from './styles'
 
 interface BalancesSectionProps {
   balances: BalanceView[]
+  /** Listed expenses left out of the balances (unresolved payer or participant). */
+  uncountedExpenses: number
   symbol: string
   htmlLang: string
   texts: GuestTexts['balances']
@@ -12,7 +14,7 @@ interface BalancesSectionProps {
 
 const SETTLED_LIMIT = 0.01
 
-export function BalancesSection({ balances, symbol, htmlLang, texts }: BalancesSectionProps) {
+export function BalancesSection({ balances, uncountedExpenses, symbol, htmlLang, texts }: BalancesSectionProps) {
   return (
     <section aria-labelledby="guest-balances" className={cardClass}>
       <h2 id="guest-balances" className="mb-3 text-lg font-semibold">
@@ -30,6 +32,7 @@ export function BalancesSection({ balances, symbol, htmlLang, texts }: BalancesS
           ))}
         </ul>
       )}
+      {uncountedExpenses > 0 && <p className="mt-3 text-sm text-muted-foreground">{texts.uncounted}</p>}
     </section>
   )
 }

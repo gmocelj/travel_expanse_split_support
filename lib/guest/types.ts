@@ -5,6 +5,7 @@ export interface GuestTrip {
   name: string
   currency_code: string
   currency_symbol: string
+  /** "YYYY-MM-DD" (from epoch milliseconds) or the ISO string the server sent. */
   start_date: string | null
   end_date: string | null
 }
@@ -20,8 +21,13 @@ export interface GuestExpense {
   amount: number
   currency_code: string
   exchange_rate: number | null
-  payer_id: string
-  participant_ids: string[]
+  /** Null when the server could not resolve the stored payer name to a participant. */
+  payer_id: string | null
+  /** In order; null for a stored name that matches no participant. */
+  participant_ids: (string | null)[]
+  /** Names stored with the expense (the app keeps names); shown when an id is missing. */
+  payer_name?: string | null
+  participant_names?: string[]
   split_type: string
   /** JSON text keyed by participant id (or name, for old rows); null for an equal split. */
   split_details: string | null

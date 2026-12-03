@@ -71,7 +71,13 @@ export function GuestTripView({ state, locale, texts, refreshError, paused, refr
         </div>
       )}
 
-      <BalancesSection balances={view.balances} symbol={view.currencySymbol} htmlLang={htmlLang} texts={texts.balances} />
+      <BalancesSection
+        balances={view.balances}
+        uncountedExpenses={view.uncountedExpenses}
+        symbol={view.currencySymbol}
+        htmlLang={htmlLang}
+        texts={texts.balances}
+      />
       <PaymentsSection
         payments={view.suggestedPayments}
         participants={view.participants}

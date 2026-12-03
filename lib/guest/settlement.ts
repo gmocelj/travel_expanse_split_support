@@ -8,6 +8,10 @@
 // Differences, on purpose:
 // - keys are participant ids (the guest document always has them), the app
 //   keys by display name at the end;
+// - an expense whose payer or a participant the server could not resolve to a
+//   participant id (an app-made expense naming nobody in the trip) is left
+//   out; the app would key it by the bare name. The page lists it and says
+//   that it is not counted;
 // - an expense in another currency uses its stored exchange_rate
 //   (CurrencyConversionService.getConvertedExpenses). Without a stored rate the
 //   app would ask for a live or fallback rate; a guest page has none, so the
@@ -38,6 +42,17 @@ export interface SettlementResult {
 }
 
 type Amounts = Map<string, number>
+
+/** An expense whose payer and participants all have an id. */
+export type CountedExpense = Omit<GuestExpense, 'payer_id' | 'participant_ids'> & {
+  payer_id: string
+  participant_ids: string[]
+}
+
+/** Whether the expense can be counted in balances (05a § 4, T22). */
+export function isCounted(expense: GuestExpense): expense is CountedExpense {
+  return expense.payer_id !== null && expense.participant_ids.every((id) => id !== null)
+}
 
 /** Dart's `double.round()` (half away from zero), scaled to cents. */
 function roundToCents(amount: number): number {
@@ -114,7 +129,7 @@ function calculateSplitAmounts(
 }
 
 function splitExpense(
-  expense: GuestExpense,
+  expense: CountedExpense,
   amount: number,
   resolveKey: (name: string) => string,
 ): Amounts {
@@ -140,7 +155,7 @@ function calculateBalances(input: SettlementInput): Amounts {
   }
   const resolveKey = (name: string) => keyByName.get(name) ?? name
 
-  for (const expense of input.expenses) {
+  for (const expense of input.expenses.filter(isCounted)) {
     const amount = convertedAmount(expense, input.trip.currency_code)
     const paidBy = expense.payer_id
     if (paidBy.trim() === '' || amount === 0 || expense.participant_ids.length === 0) continue

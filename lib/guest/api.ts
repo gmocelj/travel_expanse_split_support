@@ -76,10 +76,28 @@ function strOrNull(value: unknown): string | null {
   return typeof value === 'string' ? value : null
 }
 
+/** A list of items; a malformed item is skipped, only a missing list is fatal. */
 function list<T>(value: unknown, parseItem: (item: unknown) => T | null): T[] | null {
   if (!Array.isArray(value)) return null
-  const items = value.map(parseItem)
-  return items.every((item): item is T => item !== null) ? items : null
+  return value.map(parseItem).filter((item): item is T => item !== null)
+}
+
+const DAY_MS = 86_400_000
+
+/**
+ * A trip date: the app stores local midnight as epoch milliseconds (number, or
+ * a numeric string), older rows may hold an ISO string. Epoch values are
+ * rounded to the nearest UTC midnight, which gives the owner's calendar day for
+ * every UTC offset from -11 to +12 without depending on the viewer's zone.
+ */
+function tripDate(value: unknown): string | null {
+  const epoch = typeof value === 'string' && /^-?\d+$/.test(value.trim()) ? Number(value) : value
+  if (typeof epoch === 'number') {
+    if (!Number.isFinite(epoch)) return null
+    const day = new Date(Math.round(epoch / DAY_MS) * DAY_MS)
+    return Number.isNaN(day.getTime()) ? null : day.toISOString().slice(0, 10)
+  }
+  return strOrNull(epoch)
 }
 
 function parseTrip(value: unknown): GuestTrip | null {
@@ -92,8 +110,8 @@ function parseTrip(value: unknown): GuestTrip | null {
     name,
     currency_code: code,
     currency_symbol: symbol,
-    start_date: strOrNull(value.start_date),
-    end_date: strOrNull(value.end_date),
+    start_date: tripDate(value.start_date),
+    end_date: tripDate(value.end_date),
   }
 }
 
@@ -104,7 +122,7 @@ function parseParticipant(value: unknown): GuestParticipant | null {
   return id === null || name === null ? null : { id, name }
 }
 
-function parseIdList(value: unknown): string[] | null {
+function jsonArray(value: unknown): unknown[] | null {
   let raw = value
   if (typeof value === 'string') {
     try {
@@ -113,7 +131,19 @@ function parseIdList(value: unknown): string[] | null {
       return null
     }
   }
-  return list(raw, str)
+  return Array.isArray(raw) ? raw : null
+}
+
+/** Participant ids in order; an unresolved person is null. */
+function parseIdList(value: unknown): (string | null)[] | null {
+  const raw = jsonArray(value)
+  if (raw === null) return null
+  return raw.every((id) => id === null || typeof id === 'string') ? (raw as (string | null)[]) : null
+}
+
+function parseNameList(value: unknown): string[] | null {
+  const raw = jsonArray(value)
+  return raw === null ? null : raw.map((name) => (typeof name === 'string' ? name : ''))
 }
 
 function parseSplitDetails(value: unknown): string | null {
@@ -127,9 +157,11 @@ function parseExpense(value: unknown): GuestExpense | null {
   const name = str(value.name)
   const amount = num(value.amount)
   const currency = str(value.currency_code)
-  const payer = str(value.payer_id)
-  const participantIds = parseIdList(value.participant_ids)
-  if (id === null || name === null || amount === null || currency === null || payer === null || participantIds === null) {
+  const participantNames = parseNameList(value.participant_names)
+  // Without ids, the stored names still say how many people shared it.
+  const participantIds =
+    parseIdList(value.participant_ids) ?? participantNames?.map((): string | null => null) ?? null
+  if (id === null || name === null || amount === null || currency === null || participantIds === null) {
     return null
   }
   return {
@@ -138,8 +170,10 @@ function parseExpense(value: unknown): GuestExpense | null {
     amount,
     currency_code: currency,
     exchange_rate: num(value.exchange_rate),
-    payer_id: payer,
+    payer_id: str(value.payer_id),
     participant_ids: participantIds,
+    payer_name: str(value.payer_name),
+    participant_names: participantNames ?? [],
     split_type: str(value.split_type) ?? 'equal',
     split_details: parseSplitDetails(value.split_details),
     category: strOrNull(value.category),
@@ -172,7 +206,10 @@ function parseSettlement(value: unknown): GuestSettlement | null {
   return settlement
 }
 
-/** Validates a `guest_get_trip` document; null when anything essential is missing. */
+/**
+ * Validates a `guest_get_trip` document; null only when the trip, the link or
+ * a top-level list is missing. Malformed items inside a list are skipped.
+ */
 export function parseGuestTrip(value: unknown): GuestTripData | null {
   if (!isRecord(value) || !isRecord(value.link)) return null
   const expiresAt = str(value.link.expires_at)

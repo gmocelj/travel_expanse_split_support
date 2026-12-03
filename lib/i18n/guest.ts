@@ -13,9 +13,17 @@ export interface GuestTexts {
   invalid: { title: string; body: string; hint: string }
   unavailable: { title: string; body: string; retry: string }
   framed: { title: string; body: string; open: string }
-  balances: { title: string; owed: string; owes: string; settled: string; empty: string }
+  balances: { title: string; owed: string; owes: string; settled: string; empty: string; uncounted: string }
   payments: { title: string; none: string; line: string; markPaid: string; markPaidLabel: string }
-  expenses: { title: string; empty: string; viaGuest: string; paidBy: string; participants: string; showMore: string }
+  expenses: {
+    title: string
+    empty: string
+    viaGuest: string
+    paidBy: string
+    participants: string
+    showMore: string
+    notCounted: string
+  }
   refresh: { button: string; stale: string; refreshing: string }
   addExpense: {
     open: string
@@ -81,6 +89,7 @@ export const guestTexts: Record<Locale, GuestTexts> = {
       owes: 'owes {amount}',
       settled: 'is settled up',
       empty: 'Add the first expense to see balances.',
+      uncounted: 'Some expenses can’t be counted in balances.',
     },
     payments: {
       title: 'Suggested payments',
@@ -96,6 +105,7 @@ export const guestTexts: Record<Locale, GuestTexts> = {
       paidBy: 'Paid by {name}',
       participants: 'Shared by {count}',
       showMore: 'Show more',
+      notCounted: 'Not counted in balances',
     },
     refresh: {
       button: 'Refresh',
@@ -210,6 +220,7 @@ export const guestTexts: Record<Locale, GuestTexts> = {
       owes: 'duguje {amount}',
       settled: 'je izmiren',
       empty: 'Dodaj prvi trošak da vidiš stanja.',
+      uncounted: 'Neki troškovi ne mogu da se uračunaju u stanja.',
     },
     payments: {
       title: 'Predložene uplate',
@@ -225,6 +236,7 @@ export const guestTexts: Record<Locale, GuestTexts> = {
       paidBy: 'Platio/la: {name}',
       participants: 'Učesnika: {count}',
       showMore: 'Prikaži još',
+      notCounted: 'Nije uračunato u stanja',
     },
     refresh: {
       button: 'Osveži',
@@ -339,6 +351,7 @@ export const guestTexts: Record<Locale, GuestTexts> = {
       owes: 'duguje {amount}',
       settled: 'je podmiren',
       empty: 'Dodaj prvi trošak da vidiš stanja.',
+      uncounted: 'Neki troškovi ne mogu se uračunati u stanja.',
     },
     payments: {
       title: 'Predložene uplate',
@@ -354,6 +367,7 @@ export const guestTexts: Record<Locale, GuestTexts> = {
       paidBy: 'Platio/la: {name}',
       participants: 'Sudionika: {count}',
       showMore: 'Prikaži još',
+      notCounted: 'Nije uračunato u stanja',
     },
     refresh: {
       button: 'Osvježi',
@@ -468,6 +482,7 @@ export const guestTexts: Record<Locale, GuestTexts> = {
       owes: 'duguje {amount}',
       settled: 'je izmiren',
       empty: 'Dodaj prvi trošak da vidiš stanja.',
+      uncounted: 'Neki troškovi se ne mogu uračunati u stanja.',
     },
     payments: {
       title: 'Predložene uplate',
@@ -483,6 +498,7 @@ export const guestTexts: Record<Locale, GuestTexts> = {
       paidBy: 'Platio/la: {name}',
       participants: 'Učesnika: {count}',
       showMore: 'Prikaži još',
+      notCounted: 'Nije uračunato u stanja',
     },
     refresh: {
       button: 'Osvježi',
@@ -597,6 +613,7 @@ export const guestTexts: Record<Locale, GuestTexts> = {
       owes: 'должен(на) {amount}',
       settled: 'в расчёте',
       empty: 'Добавьте первый расход, чтобы увидеть балансы.',
+      uncounted: 'Некоторые расходы не удаётся учесть в балансах.',
     },
     payments: {
       title: 'Предлагаемые платежи',
@@ -612,6 +629,7 @@ export const guestTexts: Record<Locale, GuestTexts> = {
       paidBy: 'Заплатил(а): {name}',
       participants: 'Участников: {count}',
       showMore: 'Показать ещё',
+      notCounted: 'Не учтено в балансах',
     },
     refresh: {
       button: 'Обновить',
@@ -726,6 +744,7 @@ export const guestTexts: Record<Locale, GuestTexts> = {
       owes: 'schuldet {amount}',
       settled: 'ist ausgeglichen',
       empty: 'Füge die erste Ausgabe hinzu, um Salden zu sehen.',
+      uncounted: 'Einige Ausgaben können in den Salden nicht berücksichtigt werden.',
     },
     payments: {
       title: 'Vorgeschlagene Zahlungen',
@@ -741,6 +760,7 @@ export const guestTexts: Record<Locale, GuestTexts> = {
       paidBy: 'Bezahlt von {name}',
       participants: 'Geteilt durch {count}',
       showMore: 'Mehr anzeigen',
+      notCounted: 'Nicht in den Salden berücksichtigt',
     },
     refresh: {
       button: 'Aktualisieren',
@@ -855,6 +875,7 @@ export const guestTexts: Record<Locale, GuestTexts> = {
       owes: 'debe {amount}',
       settled: 'está al día',
       empty: 'Añade el primer gasto para ver los saldos.',
+      uncounted: 'Algunos gastos no se pueden incluir en los saldos.',
     },
     payments: {
       title: 'Pagos sugeridos',
@@ -870,6 +891,7 @@ export const guestTexts: Record<Locale, GuestTexts> = {
       paidBy: 'Pagó {name}',
       participants: 'Compartido entre {count}',
       showMore: 'Mostrar más',
+      notCounted: 'No incluido en los saldos',
     },
     refresh: {
       button: 'Actualizar',

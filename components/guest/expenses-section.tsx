@@ -126,6 +126,7 @@ function ExpenseRow({ expense, symbol, htmlLang, texts }: ExpenseRowProps) {
           {texts.expenses.viaGuest}
         </p>
       )}
+      {!expense.counted && <p className="text-xs font-medium text-muted-foreground">{texts.expenses.notCounted}</p>}
     </li>
   )
 }

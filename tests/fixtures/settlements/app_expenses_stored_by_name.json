@@ -1,0 +1,140 @@
+{
+  "name": "app_expenses_stored_by_name",
+  "input": {
+    "trip": {
+      "name": "Test trip",
+      "currency_code": "EUR",
+      "currency_symbol": "€",
+      "start_date": "2026-07-01",
+      "end_date": "2026-07-10"
+    },
+    "participants": [
+      {
+        "id": "p-alice",
+        "name": "Alice"
+      },
+      {
+        "id": "p-bob",
+        "name": "Bob"
+      },
+      {
+        "id": "p-carol",
+        "name": "Carol"
+      }
+    ],
+    "expenses": [
+      {
+        "id": "e1",
+        "name": "Expense e1",
+        "amount": 90,
+        "currency_code": "EUR",
+        "exchange_rate": null,
+        "payer_id": "p-alice",
+        "participant_ids": [
+          "p-alice",
+          "p-bob",
+          "p-carol"
+        ],
+        "split_type": "equal",
+        "split_details": null,
+        "category": "food",
+        "created_at": "2026-07-02T10:00:00Z",
+        "via_guest": false,
+        "payer_name": "Alice",
+        "participant_names": [
+          "Alice",
+          "Bob",
+          "Carol"
+        ]
+      },
+      {
+        "id": "e2",
+        "name": "Expense e2",
+        "amount": 60,
+        "currency_code": "EUR",
+        "exchange_rate": null,
+        "payer_id": "p-bob",
+        "participant_ids": [
+          "p-bob",
+          "p-carol"
+        ],
+        "split_type": "exact",
+        "split_details": "{\"p-bob\":15,\"p-carol\":45}",
+        "category": "food",
+        "created_at": "2026-07-02T10:00:00Z",
+        "via_guest": false,
+        "payer_name": "Bob",
+        "participant_names": [
+          "Bob",
+          "Carol"
+        ]
+      },
+      {
+        "id": "e3",
+        "name": "Expense e3",
+        "amount": 40,
+        "currency_code": "EUR",
+        "exchange_rate": null,
+        "payer_id": "p-carol",
+        "participant_ids": [
+          "p-alice",
+          "p-bob",
+          "p-carol"
+        ],
+        "split_type": "shares",
+        "split_details": "{\"p-alice\":1,\"p-bob\":1,\"p-carol\":2}",
+        "category": "food",
+        "created_at": "2026-07-02T10:00:00Z",
+        "via_guest": false,
+        "payer_name": "Carol",
+        "participant_names": [
+          "Alice",
+          "Bob",
+          "Carol"
+        ]
+      }
+    ],
+    "settlements": [
+      {
+        "id": "s1",
+        "from_person_id": "p-bob",
+        "to_person_id": "p-alice",
+        "amount": 10,
+        "currency_code": "EUR",
+        "payment_date": 1783000000000,
+        "via_guest": false
+      }
+    ]
+  },
+  "expected": {
+    "balances": {
+      "p-alice": 50.0,
+      "p-bob": 5.0,
+      "p-carol": -55.0
+    },
+    "debts_before_settlements": [
+      {
+        "from": "p-carol",
+        "to": "p-alice",
+        "amount": 50.0
+      },
+      {
+        "from": "p-carol",
+        "to": "p-bob",
+        "amount": 5.0
+      }
+    ],
+    "debts": [
+      {
+        "from": "p-carol",
+        "to": "p-alice",
+        "amount": 50.0
+      },
+      {
+        "from": "p-carol",
+        "to": "p-bob",
+        "amount": 5.0
+      }
+    ]
+  }
+}
