@@ -20,7 +20,15 @@ export function readyState(token: string, data: GuestTripData): GuestPageState {
 }
 
 export async function loadGuestPage(hash: string, fetchFn: FetchFn, signal?: AbortSignal): Promise<GuestPageState> {
-  const token = readTokenFromHash(hash) // secret-scan: allow (reads the token at runtime)
+  return loadGuestPageForToken(readTokenFromHash(hash), fetchFn, signal) // secret-scan: allow (reads the token at runtime)
+}
+
+/** Same as loadGuestPage for a token already taken from the page (token-store.ts). */
+export async function loadGuestPageForToken(
+  token: string | null,
+  fetchFn: FetchFn,
+  signal?: AbortSignal,
+): Promise<GuestPageState> {
   if (token === null) return { kind: 'invalid', storeLinks: true }
   return loadTrip(token, fetchFn, signal)
 }

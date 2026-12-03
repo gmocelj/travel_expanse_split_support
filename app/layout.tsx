@@ -75,7 +75,7 @@ export default function RootLayout({
         {/* Security: Content Security Policy */}
         <meta
           httpEquiv="Content-Security-Policy"
-          content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://nxexkoujinezufylvctc.supabase.co; frame-ancestors 'none';"
+          content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self'; connect-src 'self' https://nxexkoujinezufylvctc.supabase.co; base-uri 'none'; form-action 'self'; object-src 'none'; frame-ancestors 'none';"
         />
         {/* Security: prevent clickjacking */}
         <meta httpEquiv="X-Frame-Options" content="DENY" />

@@ -1,7 +1,8 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { loadGuestPage, type GuestPageState } from '@/lib/guest/load-page'
+import { loadGuestPageForToken, type GuestPageState } from '@/lib/guest/load-page'
+import { createGuestTokenSource, tabStorageOrNull } from '@/lib/guest/token-store'
 import { pollDecision } from '@/lib/guest/polling'
 import type { GuestErrorCode } from '@/lib/guest/errors'
 
@@ -34,13 +35,21 @@ export function useGuestTrip(): GuestTripResource {
   const pausedRef = useRef(false)
   const lastLoadAt = useRef(0)
   const lastInteractionAt = useRef(0)
+  const tokenSource = useRef<(() => string | null) | null>(null)
 
   // Starts a request and applies its result. No state is set before the first await.
   const load = useCallback(async () => {
     controller.current?.abort()
     const current = new AbortController()
     controller.current = current
-    const next = await loadGuestPage(window.location.hash, fetch, current.signal)
+    // Takes the token from the fragment once (and removes it from the address
+    // bar), afterwards from this tab's storage (token-store.ts).
+    tokenSource.current ??= createGuestTokenSource({
+      location: window.location,
+      history: window.history,
+      storage: tabStorageOrNull(),
+    })
+    const next = await loadGuestPageForToken(tokenSource.current(), fetch, current.signal)
     if (current.signal.aborted || next.kind === 'aborted') return
     lastLoadAt.current = Date.now()
     setRefreshing(false)
