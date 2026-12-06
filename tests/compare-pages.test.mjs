@@ -25,7 +25,7 @@ const decode = (s) => s.replaceAll('&#x27;', "'").replaceAll('&quot;', '"').repl
 
 test('two comparisons, Splitwise and Tricount, checked on a stated date', () => {
   assert.deepEqual(COMPARISONS.map((c) => c.slug), SLUGS)
-  assert.equal(CHECKED_ON, '2026-12-03')
+  assert.equal(CHECKED_ON, '2026-12-06')
 })
 
 for (const c of COMPARISONS) {
@@ -59,7 +59,7 @@ for (const c of COMPARISONS) {
       assert.ok(html.includes(row.competitor), `${row.topic}: competitor text missing`)
       for (const s of row.sources) assert.ok(html.includes(`href="${s.url}"`), `${row.topic}: source link missing`)
     }
-    assert.ok(html.includes('3 December 2026'), 'check date shown')
+    assert.ok(html.includes('6 December 2026'), 'check date shown')
     assert.ok(html.includes(`mailto:${REPORT_ERROR_EMAIL}`), 'report-an-error address')
   })
 
@@ -80,9 +80,11 @@ for (const c of COMPARISONS) {
   })
 }
 
-test('comparison pages are not in the sitemap and not linked from the landing pages', () => {
+test('comparison pages are in the sitemap only once approved, and not linked from the landing pages', () => {
   const xml = readFileSync(path.join(outDir, 'sitemap.xml'), 'utf8')
-  assert.ok(!xml.includes('/compare/'), 'sitemap lists a comparison page')
+  for (const slug of SLUGS) {
+    assert.equal(xml.includes(`https://trevvy.app/compare/${slug}/`), COMPARISON_PAGES_APPROVED, `sitemap and ${slug}`)
+  }
   for (const dir of ['', 'sr', 'hr', 'bs', 'ru', 'de', 'es']) {
     assert.ok(!readOut(dir).includes('/compare/'), `landing /${dir} links to a comparison page`)
   }
@@ -93,6 +95,23 @@ test('no competitor logo files in the site', () => {
     readdirSync(dir, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(dir, e.name)) : [e.name]))
   const files = walk(path.join(root, 'public'))
   assert.deepEqual(files.filter((f) => /splitwise|tricount|settle-?up|splid|kittysplit/i.test(f)), [])
+})
+
+test('published by the owner (T31, approved 2026-12-03 / 2026-12-06)', () => {
+  assert.equal(COMPARISON_PAGES_APPROVED, true)
+})
+
+test('re-check 2026-12-06: Splitwise Pro wording and Tricount guests without the app', () => {
+  const splitwise = COMPARISONS.find((c) => c.slug === 'trevvy-vs-splitwise')
+  const price = splitwise.rows.find((row) => row.topic === 'Price and limits')
+  assert.ok(price.competitor.includes('“A totally ad-free experience”'))
+  const tricount = COMPARISONS.find((c) => c.slug === 'trevvy-vs-tricount')
+  const guests = tricount.rows.find((row) => row.topic === 'Friends without the app')
+  assert.ok(guests.competitor.includes('Others can view and add expenses without installing the app'))
+  assert.ok(guests.sources.some((s) => s.url === 'https://tricount.com/en-us/blog/how-to-split-expenses-with-friends'))
+  assert.notEqual(guests.better, 'unconfirmed')
+  // Both apps let friends take part without installing: not a Trevvy point.
+  assert.ok(!tricount.fit.trevvy.includes('will not install'))
 })
 
 test('the Tricount comparison has no "Users" row (owner decision 2026-12-03)', () => {

@@ -12,11 +12,11 @@ import { MAX_FREE_SHARED_TRIPS } from './pricing.ts'
  * sitemap and are not linked from the site. Flip it only after the owner (and,
  * for a translated version, a legal check) approved the texts.
  */
-export const COMPARISON_PAGES_APPROVED = false
+export const COMPARISON_PAGES_APPROVED: boolean = true
 
 /** When every row below was last checked against its source (ISO date). */
-export const CHECKED_ON = '2026-12-03'
-export const CHECKED_ON_TEXT = '3 December 2026'
+export const CHECKED_ON = '2026-12-06'
+export const CHECKED_ON_TEXT = '6 December 2026'
 
 export const REPORT_ERROR_EMAIL = 'support@trevvy.app'
 
@@ -58,6 +58,10 @@ const TINK_SPLITWISE: ComparisonSource = {
   url: 'https://tink.com/blog/news/splitwise-pay-by-bank-germany-france/',
 }
 const TRICOUNT: ComparisonSource = { label: 'tricount.com', url: 'https://www.tricount.com/' }
+const TRICOUNT_BLOG: ComparisonSource = {
+  label: 'tricount.com, How to split expenses with friends',
+  url: 'https://tricount.com/en-us/blog/how-to-split-expenses-with-friends',
+}
 const TRICOUNT_REQUESTS: ComparisonSource = {
   label: 'tricount.com, payment requests',
   url: 'https://tricount.com/expense-tracker-features/payment-requests',
@@ -85,7 +89,7 @@ export const COMPARISONS: readonly Comparison[] = [
         topic: 'Price and limits',
         trevvy: TREVVY_PRICING,
         competitor:
-          'A free version and Splitwise Pro. Pro lists “Unlimited expenses”, “Add as many expenses as you like each day” and an “Ad-free experience”.',
+          'A free version and Splitwise Pro. Pro lists “Unlimited expenses”, “Add as many expenses as you like each day” and “A totally ad-free experience”.',
         better: 'equal',
         sources: [SPLITWISE_PRO],
       },
@@ -173,14 +177,14 @@ export const COMPARISONS: readonly Comparison[] = [
         trevvy:
           'With a guest link, friends see balances, add an expense and mark a payment in their browser, without installing anything or creating an account.',
         competitor:
-          'We could not confirm on tricount.com whether friends can add expenses from a browser without the app. The site says you can “Try tricount without signing up”.',
-        better: 'unconfirmed',
-        sources: [TRICOUNT],
+          'Tricount says: “One person creates a group and shares a link. Others can view and add expenses without installing the app.”',
+        better: 'equal',
+        sources: [TRICOUNT_BLOG],
       },
     ],
     fit: {
       trevvy:
-        'Trevvy may suit you if your friends will not install another app, if you settle up in Serbia with IPS QR, or if you scan fiscal receipts from the region.',
+        'Trevvy may suit you if you settle up in Serbia with IPS QR, or if you scan fiscal receipts from the region.',
       competitor:
         'Tricount may suit you if you want everything free without limits, use a bunq card, or your group already uses it.',
     },
