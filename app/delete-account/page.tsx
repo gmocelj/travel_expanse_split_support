@@ -13,7 +13,7 @@ export const metadata: Metadata = englishPageMetadata("/delete-account/", {
 
 export default function DeleteAccount() {
   return (
-    <LegalPage eyebrow="Account" title="Delete your Trevvy account" updated="October 11, 2026">
+    <LegalPage eyebrow="Account" title="Delete your Trevvy account" updated="December 7, 2026">
       <LegalSection title="Delete it in the app">
         <LegalText>
           You can delete your account at any time from inside Trevvy, on iPhone and Android:
@@ -46,6 +46,7 @@ export default function DeleteAccount() {
             "Trips you shared with other people stay available to those people, read-only, so they keep their record of shared expenses. They are no longer linked to you.",
             "In trips other people own, the expenses you added stay part of their trip, under the participant name used in that trip, no longer linked to your account.",
             "Copies in our hosting provider's backups expire within 30 days.",
+            "Purchase and subscription events (received from the App Store or Google Play through RevenueCat) and records of actions that went beyond the free plan are kept for up to 90 days after they happened and then deleted automatically. They hold your former account identifier, but no name or email address.",
           ]}
         />
         <LegalText>

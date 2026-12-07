@@ -131,7 +131,9 @@ export default function PrivacyPolicy() {
             Delete your account
           </Link>{" "}
           for what is deleted and what is kept. Deletion takes effect immediately; copies in our hosting
-          provider&apos;s backups expire within 30 days.
+          provider&apos;s backups expire within 30 days. Purchase and subscription events and records of actions that
+          went beyond the free plan are kept for up to 90 days after they happened, also after the account is deleted,
+          and are then deleted automatically.
         </LegalText>
       </LegalSection>
 
