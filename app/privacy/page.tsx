@@ -15,7 +15,7 @@ const strong = "text-foreground"
 
 export default function PrivacyPolicy() {
   return (
-    <LegalPage eyebrow="Legal" title="Privacy Policy" updated="December 3, 2026">
+    <LegalPage eyebrow="Legal" title="Privacy Policy" updated="December 7, 2026">
       <LegalSection title="Overview">
         <LegalText>
           Trevvy helps you track and split travel expenses. This policy explains what Trevvy stores, where, why, and
@@ -51,6 +51,46 @@ export default function PrivacyPolicy() {
         </LegalText>
       </LegalSection>
 
+      <LegalSection title="Guest links">
+        <LegalText>
+          A trip owner can create a guest link. Anyone who has the link can open the trip in a browser, without an
+          account, for as long as the link is valid (up to 90 days, or until the owner revokes it): they see the trip
+          name, the participants&apos; names, expenses and settlements, and can add an expense or mark a payment. To
+          stop abuse we count requests per link and per day, and per network address per minute; we store the address
+          only as a keyed hash, never the address itself, and delete these counters after at most 30 days (the
+          address counters after one day). We also count how often a link was opened and used per day; these counts
+          contain no address and are deleted with the link.
+        </LegalText>
+      </LegalSection>
+
+      <LegalSection title="Notifications">
+        <LegalText>
+          If you allow notifications on a device, we store that device&apos;s notification token, its platform (iOS or
+          Android) and your app language on our servers, linked to your account, so we can tell you when a guest adds
+          an expense or marks a payment on one of your trips. You can turn notifications off for a single device or
+          mute a single trip in the app; turning them off on a device or signing out deletes that device&apos;s token.
+          Notifications are delivered by Apple Push Notification service and Google Firebase Cloud Messaging and
+          show the trip name and who paid how much for what (several entries at once are shown only as a count).
+        </LegalText>
+      </LegalSection>
+
+      <LegalSection title="Anonymous usage statistics (optional)">
+        <LegalText>
+          If you allow it in the app (you are asked once and, if you said no, reminded at most once after six
+          months; you can change it at any time in Settings → Anonymous usage statistics), Trevvy sends anonymous
+          usage statistics to Google Analytics for Firebase, a service of Google Ireland Limited, which processes them
+          on our behalf. We count which features are used, for example that a trip was created or shared, that an
+          expense was added by hand or by scanning a receipt, that a payment QR code was shown, or that the plans page
+          was opened, together with your app version, device model, operating system, language and approximate region.
+          We never send your name, email address, trip names, amounts, notes or any other content of your trips, and
+          we do not use an advertising identifier, Google signals or ad personalization. The data is identified only
+          by a random app-instance identifier that is not linked to your Trevvy account, is kept for 14 months and is
+          used only to improve Trevvy. The legal basis is your consent (Art. 6(1)(a) GDPR), which you can withdraw at
+          any time in Settings; withdrawing stops any further collection. Google may process the data outside the EU
+          under the EU Standard Contractual Clauses.
+        </LegalText>
+      </LegalSection>
+
       <LegalSection title="Who can see your data">
         <LegalList
           items={[
@@ -70,6 +110,8 @@ export default function PrivacyPolicy() {
             <><strong className={strong}>Apple</strong> (Sign in with Apple, App Store purchases) and <strong className={strong}>Google</strong> (Google Sign-In, Google Play purchases).</>,
             <><strong className={strong}>RevenueCat</strong> manages subscriptions and links purchases to your account identifier (<a href="https://www.revenuecat.com/privacy/" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">privacy policy</a>).</>,
             <><strong className={strong}>ExchangeRate-API</strong> provides exchange rates; no personal data is sent to it.</>,
+            <><strong className={strong}>Google Firebase</strong> (Google Ireland Limited) delivers notifications (Firebase Cloud Messaging) and, only if you allow it, processes anonymous usage statistics (Google Analytics for Firebase) (<a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">privacy information</a>).</>,
+            <><strong className={strong}>Apple Push Notification service</strong> delivers notifications on iPhone and iPad.</>,
           ]}
         />
       </LegalSection>
@@ -103,7 +145,9 @@ export default function PrivacyPolicy() {
 
       <LegalSection title="Advertising and tracking">
         <LegalText>
-          Trevvy contains no advertising, no tracking and no analytics that collect personal data.
+          Trevvy contains no advertising and no tracking: we do not use an advertising identifier, do not track you
+          across other apps or websites, and do not share data with data brokers. Usage statistics are collected only
+          with your consent, as described above.
         </LegalText>
       </LegalSection>
 
