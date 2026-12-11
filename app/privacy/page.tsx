@@ -15,11 +15,11 @@ const strong = "text-foreground"
 
 export default function PrivacyPolicy() {
   return (
-    <LegalPage eyebrow="Legal" title="Privacy Policy" updated="December 7, 2026">
+    <LegalPage eyebrow="Legal" title="Privacy Policy" updated="December 11, 2026">
       <LegalSection title="Overview">
         <LegalText>
           Trevvy helps you track and split travel expenses. This policy explains what Trevvy stores, where, why, and
-          how you can delete it. In short: without an account everything stays on your phone; with an account your
+          how you can delete it. In short: without an account your trips stay on your phone; with an account your
           trips are also stored on our servers so you can back them up and share them.
         </LegalText>
       </LegalSection>
@@ -29,6 +29,12 @@ export default function PrivacyPolicy() {
           You can use Trevvy without signing in. Then all your data stays on your device and is never sent to us:
           trips, participants, expenses, settlements, categories, receipt photos and app preferences. Uninstalling
           the app deletes it.
+        </LegalText>
+        <LegalText>
+          If you buy Premium or a Trip Pass without an account, the App Store or Google Play and RevenueCat tell our
+          server about the purchase under a random purchase identifier that RevenueCat creates. It holds no name or
+          email address. We keep it so the purchase can move to your account when you sign in; at that point it is
+          linked to your account.
         </LegalText>
       </LegalSection>
 
