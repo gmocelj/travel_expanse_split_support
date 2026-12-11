@@ -1,0 +1,15 @@
+# Keeps the SHA-pinned GitHub Actions current (T41).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    # Wait a week before proposing a new release, so a compromised tag
+    # has time to be caught upstream.
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        patterns:
+          - "*"
