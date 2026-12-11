@@ -1,4 +1,5 @@
 import { MAX_FREE_SHARED_TRIPS } from '../../pricing.ts'
+import { entityDefinition } from '../entity.ts'
 import type { Dictionary } from '../types'
 
 export const en: Dictionary = {
@@ -19,8 +20,7 @@ export const en: Dictionary = {
   hero: {
     titleStart: "Split group expenses.",
     titleHighlight: "Friends join from a link, no app needed.",
-    subtitle:
-      "Send one link: friends see the balances and add expenses in their browser, with no app or account. Trevvy works out who owes whom, and in Serbia a debt is paid back with one IPS QR scan.",
+    subtitle: entityDefinition.en,
     appStore: 'Download on App Store',
     googlePlay: 'Get it on Google Play',
     howItWorks: 'See How It Works',
@@ -195,8 +195,7 @@ export const en: Dictionary = {
     items: [
       {
         question: 'What is Trevvy?',
-        answer:
-          'Trevvy is a travel expense splitting app for iOS and Android. Create a trip, add friends, log shared expenses, and Trevvy calculates who owes what — with optimized settlement suggestions so everyone pays as few transfers as possible.',
+        answer: entityDefinition.en,
       },
       {
         question: 'Which app is best for splitting travel expenses with friends?',
@@ -302,8 +301,6 @@ export const en: Dictionary = {
     rights: 'All rights reserved.',
   },
   schema: {
-    description:
-      'Track shared costs, settle balances, and enjoy your trip with friends. The simple, fast, and stress-free way to split travel expenses — share a trip so everyone adds expenses together.',
     featureList: [
       'Expense splitting with optimized settlement',
       `Trip sharing with live updates, free for up to ${MAX_FREE_SHARED_TRIPS} trips`,

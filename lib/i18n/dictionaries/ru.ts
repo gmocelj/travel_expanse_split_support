@@ -1,4 +1,5 @@
 import { MAX_FREE_SHARED_TRIPS } from '../../pricing.ts'
+import { entityDefinition } from '../entity.ts'
 import type { Dictionary } from '../types'
 
 // Russian. Polite "вы", as in the app.
@@ -20,8 +21,7 @@ export const ru: Dictionary = {
   hero: {
     titleStart: "Делите расходы в компании.",
     titleHighlight: "Друзьям не нужно приложение.",
-    subtitle:
-      "Отправьте ссылку: друзья видят баланс и добавляют расходы в браузере, без приложения и аккаунта. Trevvy посчитает, кто кому должен.",
+    subtitle: entityDefinition.ru,
     appStore: 'Загрузить в App Store',
     googlePlay: 'Доступно в Google Play',
     howItWorks: 'Как это работает',
@@ -195,8 +195,7 @@ export const ru: Dictionary = {
     items: [
       {
         question: 'Что такое Trevvy?',
-        answer:
-          'Trevvy — приложение для разделения расходов в поездках для iOS и Android. Создайте поездку, добавьте друзей, записывайте общие расходы, а Trevvy посчитает, кто кому сколько должен, и предложит расчёт с минимальным числом переводов.',
+        answer: entityDefinition.ru,
       },
       {
         question: 'Какое приложение лучше всего подходит для разделения расходов в поездке?',
@@ -302,8 +301,6 @@ export const ru: Dictionary = {
     rights: 'Все права защищены.',
   },
   schema: {
-    description:
-      'Приложение для разделения расходов в поездке с друзьями: записывает, кто за что заплатил, делит расходы и показывает, кто кому сколько должен.',
     featureList: [
       'Разделение расходов с расчётом минимальным числом переводов',
       `Совместные поездки с обновлениями в реальном времени, бесплатно до ${MAX_FREE_SHARED_TRIPS} поездок`,

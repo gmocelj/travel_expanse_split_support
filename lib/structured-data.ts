@@ -1,6 +1,7 @@
 // schema.org JSON-LD builders shared by the landing page and the other pages.
-// Ratings are never marked up here: aggregateRating needs real store ratings
-// (the landing page adds it only when the App Store returns them).
+// No aggregateRating anywhere: add it only once real store ratings meet the
+// markup rules and the rating is shown on the page (GTM §3.5).
+import { STORE_LISTING_URLS } from './store-links.ts'
 
 export interface QuestionAnswer {
   question: string
@@ -60,6 +61,8 @@ export function organizationJsonLd(siteUrl: string) {
     url: `${siteUrl}/`,
     logo: `${siteUrl}/trevvy-app-icon.png`,
     email: SUPPORT_EMAIL,
+    // Add social profiles here once they exist (GTM §3.5).
+    sameAs: [...STORE_LISTING_URLS],
   }
 }
 

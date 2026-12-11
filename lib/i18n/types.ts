@@ -124,7 +124,6 @@ export type Dictionary = {
     rights: string
   }
   schema: {
-    description: string
     featureList: string[]
   }
 }

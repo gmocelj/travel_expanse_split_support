@@ -1,4 +1,5 @@
 import { MAX_FREE_SHARED_TRIPS } from '../../pricing.ts'
+import { entityDefinition } from '../entity.ts'
 import type { Dictionary } from '../types'
 
 // Spanish (neutral, for Spain and Latin America). Informal "tú", as in the app.
@@ -20,8 +21,7 @@ export const es: Dictionary = {
   hero: {
     titleStart: "Divide gastos en grupo.",
     titleHighlight: "Tus amigos no necesitan la app.",
-    subtitle:
-      "Envía un enlace: tus amigos ven el saldo y añaden gastos desde el navegador, sin app ni cuenta. Trevvy calcula quién debe a quién.",
+    subtitle: entityDefinition.es,
     appStore: 'Descargar en App Store',
     googlePlay: 'Disponible en Google Play',
     howItWorks: 'Ver cómo funciona',
@@ -195,8 +195,7 @@ export const es: Dictionary = {
     items: [
       {
         question: '¿Qué es Trevvy?',
-        answer:
-          'Trevvy es una app para dividir gastos de viaje para iOS y Android. Crea un viaje, añade amigos, registra los gastos compartidos y Trevvy calcula quién debe cuánto a quién, con una liquidación que usa el menor número de pagos.',
+        answer: entityDefinition.es,
       },
       {
         question: '¿Cuál es la mejor app para dividir gastos de viaje con amigos?',
@@ -302,8 +301,6 @@ export const es: Dictionary = {
     rights: 'Todos los derechos reservados.',
   },
   schema: {
-    description:
-      'App para dividir gastos de viaje con amigos: registra quién pagó qué, divide los gastos y muestra quién debe cuánto a quién.',
     featureList: [
       'División de gastos con liquidación en el menor número de pagos',
       `Viajes compartidos con cambios en vivo, gratis para hasta ${MAX_FREE_SHARED_TRIPS} viajes`,
