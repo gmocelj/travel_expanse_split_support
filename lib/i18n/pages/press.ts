@@ -2,6 +2,7 @@
 // localized screenshots and the demo video are not on the site yet (listed in
 // the Trevvy task T30). The privacy line repeats the privacy policy.
 import { MAX_FREE_SHARED_TRIPS } from '../../pricing.ts'
+import { entityDefinition } from '../entity.ts'
 import type { Locale } from '../config.ts'
 import type { PressTexts } from './types.ts'
 
@@ -16,8 +17,7 @@ export const pressTexts: Record<Locale, PressTexts> = {
     title: 'Press kit',
     intro: 'Writing about Trevvy? Here are descriptions, key facts and images you may use. For anything else, write to us.',
     shortTitle: 'Short description',
-    short:
-      'Trevvy is an iOS and Android app for splitting group expenses on trips, in shared flats and at events. Friends can join from a link in their browser, without the app or an account. In Serbia a debt is paid back by scanning an IPS QR code in a bank app.',
+    short: entityDefinition.en,
     longTitle: 'Longer description',
     long: [
       'Trevvy helps groups keep track of shared costs. You add the people and the expenses; Trevvy shows who owes whom and suggests the fewest payments to settle up. Expenses can be split equally, by percentage, by exact amounts or by shares, in more than 150 currencies, and the app works offline.',
@@ -54,8 +54,7 @@ export const pressTexts: Record<Locale, PressTexts> = {
     title: 'Materijal za medije',
     intro: 'Pišeš o aplikaciji Trevvy? Ovde su opisi, ključne činjenice i slike koje možeš da koristiš. Za sve ostalo nam piši.',
     shortTitle: 'Kratak opis',
-    short:
-      'Trevvy je aplikacija za iOS i Android za podelu troškova u grupi: na putovanju, u zajedničkom stanu ili na događaju. Prijatelji se priključuju preko linka u pregledaču, bez aplikacije i bez naloga. U Srbiji se dug vraća skeniranjem IPS QR koda u aplikaciji banke.',
+    short: entityDefinition.sr,
     longTitle: 'Duži opis',
     long: [
       'Trevvy pomaže društvu da prati zajedničke troškove. Dodaš ljude i troškove, a Trevvy pokaže ko kome duguje i predloži najmanji broj uplata za izmirenje. Troškovi se dele na jednake delove, procentualno, tačnim iznosima ili po udelima, u preko 150 valuta, a aplikacija radi i bez interneta.',
@@ -92,8 +91,7 @@ export const pressTexts: Record<Locale, PressTexts> = {
     title: 'Materijali za medije',
     intro: 'Pišeš o aplikaciji Trevvy? Ovdje su opisi, ključne činjenice i slike koje možeš koristiti. Za sve ostalo nam piši.',
     shortTitle: 'Kratki opis',
-    short:
-      'Trevvy je aplikacija za iOS i Android za podjelu troškova u grupi: na putovanju, u zajedničkom stanu ili na događaju. Prijatelji se pridružuju preko poveznice u pregledniku, bez aplikacije i bez korisničkog računa. U Srbiji se dug vraća skeniranjem IPS QR koda u aplikaciji banke.',
+    short: entityDefinition.hr,
     longTitle: 'Dulji opis',
     long: [
       'Trevvy pomaže društvu pratiti zajedničke troškove. Dodaš ljude i troškove, a Trevvy pokaže tko kome duguje i predloži najmanji broj uplata za podmirenje. Troškovi se dijele na jednake dijelove, postotno, točnim iznosima ili po udjelima, u više od 150 valuta, a aplikacija radi i bez interneta.',
@@ -130,8 +128,7 @@ export const pressTexts: Record<Locale, PressTexts> = {
     title: 'Materijal za medije',
     intro: 'Pišeš o aplikaciji Trevvy? Ovdje su opisi, ključne činjenice i slike koje možeš koristiti. Za sve ostalo nam piši.',
     shortTitle: 'Kratak opis',
-    short:
-      'Trevvy je aplikacija za iOS i Android za podjelu troškova u grupi: na putovanju, u zajedničkom stanu ili na događaju. Prijatelji se pridružuju preko linka u pregledniku, bez aplikacije i bez naloga. U Srbiji se dug vraća skeniranjem IPS QR koda u aplikaciji banke.',
+    short: entityDefinition.bs,
     longTitle: 'Duži opis',
     long: [
       'Trevvy pomaže društvu da prati zajedničke troškove. Dodaš ljude i troškove, a Trevvy pokaže ko kome duguje i predloži najmanji broj uplata za izmirenje. Troškovi se dijele na jednake dijelove, procentualno, tačnim iznosima ili po udjelima, u više od 150 valuta, a aplikacija radi i bez interneta.',
@@ -168,8 +165,7 @@ export const pressTexts: Record<Locale, PressTexts> = {
     title: 'Материалы для прессы',
     intro: 'Пишете о Trevvy? Здесь описания, ключевые факты и изображения, которые можно использовать. По остальным вопросам напишите нам.',
     shortTitle: 'Краткое описание',
-    short:
-      'Trevvy — приложение для iOS и Android, чтобы делить расходы в компании: в поездке, в общей квартире или на мероприятии. Друзья присоединяются по ссылке в браузере, без приложения и без аккаунта. В Сербии долг возвращают, отсканировав IPS QR-код в приложении банка.',
+    short: entityDefinition.ru,
     longTitle: 'Подробное описание',
     long: [
       'Trevvy помогает компании следить за общими расходами. Вы добавляете людей и расходы, а Trevvy показывает, кто кому должен, и предлагает минимальное число платежей для расчёта. Расходы делятся поровну, в процентах, точными суммами или по долям, более чем в 150 валютах, а приложение работает без интернета.',
@@ -206,8 +202,7 @@ export const pressTexts: Record<Locale, PressTexts> = {
     title: 'Pressematerial',
     intro: 'Du schreibst über Trevvy? Hier findest du Beschreibungen, Fakten und Bilder, die du verwenden kannst. Für alles andere schreib uns.',
     shortTitle: 'Kurzbeschreibung',
-    short:
-      'Trevvy ist eine App für iOS und Android, mit der Gruppen Ausgaben teilen: auf Reisen, in der WG oder bei Events. Freunde machen über einen Link im Browser mit, ohne App und ohne Konto. In Serbien wird eine Schuld per IPS-QR-Code in der Banking-App zurückgezahlt.',
+    short: entityDefinition.de,
     longTitle: 'Ausführliche Beschreibung',
     long: [
       'Trevvy hilft Gruppen, gemeinsame Kosten im Blick zu behalten. Du fügst Personen und Ausgaben hinzu; Trevvy zeigt, wer wem was schuldet, und schlägt die wenigsten Zahlungen zum Ausgleich vor. Ausgaben lassen sich gleichmäßig, nach Prozent, nach festen Beträgen oder nach Anteilen aufteilen, in mehr als 150 Währungen, und die App funktioniert offline.',
@@ -244,8 +239,7 @@ export const pressTexts: Record<Locale, PressTexts> = {
     title: 'Kit de prensa',
     intro: '¿Escribes sobre Trevvy? Aquí tienes descripciones, datos clave e imágenes que puedes usar. Para cualquier otra cosa, escríbenos.',
     shortTitle: 'Descripción breve',
-    short:
-      'Trevvy es una app para iOS y Android para dividir gastos en grupo: en viajes, pisos compartidos o eventos. Los amigos se unen con un enlace desde el navegador, sin app y sin cuenta. En Serbia, una deuda se paga escaneando un código QR IPS en la app del banco.',
+    short: entityDefinition.es,
     longTitle: 'Descripción larga',
     long: [
       'Trevvy ayuda a los grupos a llevar los gastos comunes. Añades a las personas y los gastos; Trevvy muestra quién debe a quién y propone el menor número de pagos para ajustar cuentas. Los gastos se dividen a partes iguales, por porcentajes, por importes exactos o por partes, en más de 150 monedas, y la app funciona sin conexión.',

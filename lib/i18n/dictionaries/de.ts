@@ -1,4 +1,5 @@
 import { MAX_FREE_SHARED_TRIPS } from '../../pricing.ts'
+import { entityDefinition } from '../entity.ts'
 import type { Dictionary } from '../types'
 
 // German. Informal "du", as in the app.
@@ -20,8 +21,7 @@ export const de: Dictionary = {
   hero: {
     titleStart: "Gruppenkosten teilen.",
     titleHighlight: "Freunde brauchen keine App.",
-    subtitle:
-      "Ein Link genügt: Freunde sehen den Stand und tragen Ausgaben im Browser ein, ohne App und ohne Konto. Trevvy rechnet aus, wer wem was schuldet.",
+    subtitle: entityDefinition.de,
     appStore: 'Laden im App Store',
     googlePlay: 'Jetzt bei Google Play',
     howItWorks: "So funktioniert's",
@@ -195,8 +195,7 @@ export const de: Dictionary = {
     items: [
       {
         question: 'Was ist Trevvy?',
-        answer:
-          'Trevvy ist eine App zum Teilen von Reisekosten für iOS und Android. Leg eine Reise an, füge Freunde hinzu, erfasse gemeinsame Ausgaben — Trevvy berechnet, wer wem wie viel schuldet, und schlägt eine Abrechnung mit möglichst wenigen Zahlungen vor.',
+        answer: entityDefinition.de,
       },
       {
         question: 'Welche App ist am besten, um Reisekosten mit Freunden zu teilen?',
@@ -302,8 +301,6 @@ export const de: Dictionary = {
     rights: 'Alle Rechte vorbehalten.',
   },
   schema: {
-    description:
-      'App zum Teilen von Reisekosten mit Freunden: hält fest, wer was bezahlt hat, teilt die Kosten und zeigt, wer wem wie viel schuldet.',
     featureList: [
       'Kosten teilen mit Abrechnung über möglichst wenige Zahlungen',
       `Reisen teilen mit Live-Updates, kostenlos für bis zu ${MAX_FREE_SHARED_TRIPS} Reisen`,

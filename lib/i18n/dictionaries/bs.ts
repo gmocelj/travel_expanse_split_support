@@ -1,4 +1,5 @@
 import { MAX_FREE_SHARED_TRIPS } from '../../pricing.ts'
+import { entityDefinition } from '../entity.ts'
 import type { Dictionary } from '../types'
 
 // Bosnian, ijekavian, Latin script. Informal "ti", as in the app.
@@ -20,8 +21,7 @@ export const bs: Dictionary = {
   hero: {
     titleStart: "Podjela troškova uz link.",
     titleHighlight: "Prijatelji ne moraju instalirati aplikaciju.",
-    subtitle:
-      "Pošalji link: prijatelji u pregledniku vide stanje i upisuju troškove, bez instalacije i bez naloga. Trevvy izračuna ko kome koliko duguje.",
+    subtitle: entityDefinition.bs,
     appStore: 'Preuzmi na App Store',
     googlePlay: 'Preuzmi na Google Play',
     howItWorks: 'Pogledaj kako radi',
@@ -195,8 +195,7 @@ export const bs: Dictionary = {
     items: [
       {
         question: 'Šta je Trevvy?',
-        answer:
-          'Trevvy je aplikacija za podjelu troškova putovanja za iOS i Android. Napraviš putovanje, dodaš društvo, upisuješ zajedničke troškove, a Trevvy izračuna ko kome koliko duguje — i predloži izmirenje sa što manje uplata.',
+        answer: entityDefinition.bs,
       },
       {
         question: 'Koja aplikacija je najbolja za podjelu troškova puta?',
@@ -307,8 +306,6 @@ export const bs: Dictionary = {
     rights: 'Sva prava zadržana.',
   },
   schema: {
-    description:
-      'Aplikacija za podjelu troškova putovanja s društvom: bilježi ko je šta platio, dijeli troškove i pokazuje ko kome koliko duguje.',
     featureList: [
       'Podjela troškova s izmirenjem uz najmanje uplata',
       `Dijeljenje putovanja s promjenama uživo, besplatno za do ${MAX_FREE_SHARED_TRIPS} putovanja`,

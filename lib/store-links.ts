@@ -26,6 +26,9 @@ export type StorePlacement = (typeof STORE_PLACEMENTS)[number]
 const APP_STORE_BASE = `https://apps.apple.com/app/trevvy/id${APP_STORE_ID}`
 const PLAY_BASE = 'https://play.google.com/store/apps/details'
 
+/** Store listings without campaign parameters, for Organization.sameAs. */
+export const STORE_LISTING_URLS = [APP_STORE_BASE, `${PLAY_BASE}?id=${PLAY_PACKAGE}`] as const
+
 /** Coarse campaign name; Apple limits `ct` to 30 characters. */
 export function campaignName(placement: StorePlacement): string {
   return `web-${placement}`

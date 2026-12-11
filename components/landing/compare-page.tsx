@@ -1,6 +1,9 @@
 import { DownloadCTA } from "@/components/landing/download-cta"
+import { JsonLd } from "@/components/landing/json-ld"
 import { PageFrame, sectionTitleClass } from "@/components/landing/page-frame"
-import { getDictionary } from "@/lib/i18n"
+import { SITE_URL, getDictionary, homeUrl } from "@/lib/i18n"
+import { pageChrome } from "@/lib/i18n/pages/chrome"
+import { breadcrumbJsonLd } from "@/lib/structured-data"
 import { CHECKED_ON, CHECKED_ON_TEXT, REPORT_ERROR_EMAIL, type Comparison } from "@/lib/compare"
 
 const linkClass = "text-primary underline-offset-4 hover:underline"
@@ -11,6 +14,12 @@ export function ComparePage({ comparison }: { comparison: Comparison }) {
   const cta = { title: "Try Trevvy on your next trip", subtitle: "Free to download for iOS and Android.", note: d.cta.note }
   return (
     <PageFrame locale="en" name={comparison.h1} after={<DownloadCTA t={cta} hero={d.hero} placement="compare" />}>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: pageChrome.en.home, url: homeUrl("en") },
+          { name: comparison.h1, url: `${SITE_URL}/compare/${comparison.slug}/` },
+        ])}
+      />
       <header className="max-w-3xl">
         <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-5xl text-balance">{comparison.h1}</h1>
         <p className="mt-6 text-lg leading-8 text-muted-foreground text-pretty">{comparison.intro}</p>

@@ -9,41 +9,21 @@ import { DownloadCTA } from "@/components/landing/download-cta"
 import { Support } from "@/components/landing/support"
 import { Footer } from "@/components/landing/footer"
 import { SITE_URL, getDictionary, homeUrl, localeInfo, type Locale } from "@/lib/i18n"
-import { APP_STORE_ID } from "@/lib/store-links"
+import { entityDefinition } from "@/lib/i18n/entity"
 import { faqPageJsonLd, organizationJsonLd, softwareAppJsonLd, websiteJsonLd } from "@/lib/structured-data"
 import { JsonLd } from "@/components/landing/json-ld"
 import { Pillars } from "@/components/landing/pillars"
 
-async function fetchAppStoreRating(): Promise<{ ratingValue: string; ratingCount: string } | null> {
-  try {
-    const res = await fetch(
-      `https://itunes.apple.com/lookup?id=${APP_STORE_ID}`,
-      { next: { revalidate: false } },
-    )
-    if (!res.ok) return null
-    const data = await res.json()
-    const app = data?.results?.[0]
-    if (!app?.averageUserRating || !app?.userRatingCount) return null
-    return {
-      ratingValue: app.averageUserRating.toFixed(1),
-      ratingCount: String(app.userRatingCount),
-    }
-  } catch {
-    return null
-  }
-}
-
 /** The landing page in one language, with its structured data. */
-export async function LandingPage({ locale }: { locale: Locale }) {
+export function LandingPage({ locale }: { locale: Locale }) {
   const t = getDictionary(locale)
-  const rating = await fetchAppStoreRating()
   const inLanguage = localeInfo[locale].htmlLang
 
   const faqJsonLd = faqPageJsonLd(t.faq.items, inLanguage)
 
   const appJsonLd = {
     ...softwareAppJsonLd({
-      description: t.schema.description,
+      description: entityDefinition[locale],
       inLanguage,
       url: homeUrl(locale),
       featureList: t.schema.featureList,
@@ -54,15 +34,6 @@ export async function LandingPage({ locale }: { locale: Locale }) {
       'https://trevvy.app/screenshots/analytics-chart.png',
       'https://trevvy.app/screenshots/settlement-payments.png',
     ],
-    ...(rating && {
-      aggregateRating: {
-        '@type': 'AggregateRating',
-        ratingValue: rating.ratingValue,
-        ratingCount: rating.ratingCount,
-        bestRating: '5',
-        worstRating: '1',
-      },
-    }),
   }
 
   return (
