@@ -9,7 +9,7 @@ import type { Locale } from './config.ts'
 import { pickJoinLocale } from './join.ts'
 
 export interface GuestTexts {
-  page: { loading: string; expires: string; requiredMark: string; optionalMark: string }
+  page: { loading: string; expires: string; viewOnly: string; requiredMark: string; optionalMark: string }
   invalid: { title: string; body: string; hint: string }
   unavailable: { title: string; body: string; retry: string }
   framed: { title: string; body: string; open: string }
@@ -67,6 +67,7 @@ export const guestTexts: Record<Locale, GuestTexts> = {
     page: {
       loading: 'Loading the trip…',
       expires: 'This link is valid until {date}.',
+      viewOnly: 'This link is view only: you can see the expenses and balances, but not add expenses or payments.',
       requiredMark: 'required',
       optionalMark: 'optional',
     },
@@ -168,6 +169,7 @@ export const guestTexts: Record<Locale, GuestTexts> = {
     },
     errors: {
       link_invalid: 'This link is not valid any more. Ask the trip owner for a new one.',
+      link_read_only: 'This link is now view only. Expenses and payments can no longer be added.',
       rate_limited: 'Too many requests. Wait a minute and try again.',
       link_quota: 'This link has reached its daily limit for changes. Try again tomorrow.',
       trip_quota: 'This trip has reached its daily limit for guest changes. Try again tomorrow.',
@@ -203,6 +205,7 @@ export const guestTexts: Record<Locale, GuestTexts> = {
     page: {
       loading: 'Učitavanje putovanja…',
       expires: 'Ovaj link važi do {date}.',
+      viewOnly: 'Ovaj link je samo za pregled: vidiš troškove i stanja, ali ne možeš da dodaješ troškove ni uplate.',
       requiredMark: 'obavezno',
       optionalMark: 'nije obavezno',
     },
@@ -304,6 +307,7 @@ export const guestTexts: Record<Locale, GuestTexts> = {
     },
     errors: {
       link_invalid: 'Ovaj link više ne važi. Zatraži novi od vlasnika putovanja.',
+      link_read_only: 'Ovaj link je sada samo za pregled. Troškovi i uplate se više ne mogu dodavati.',
       rate_limited: 'Previše zahteva. Sačekaj minut pa pokušaj ponovo.',
       link_quota: 'Ovaj link je dostigao dnevno ograničenje izmena. Pokušaj sutra.',
       trip_quota: 'Ovo putovanje je dostiglo dnevno ograničenje izmena gostiju. Pokušaj sutra.',
@@ -339,6 +343,7 @@ export const guestTexts: Record<Locale, GuestTexts> = {
     page: {
       loading: 'Učitavanje putovanja…',
       expires: 'Ova poveznica vrijedi do {date}.',
+      viewOnly: 'Ova poveznica je samo za pregled: vidiš troškove i stanja, ali ne možeš dodavati troškove ni uplate.',
       requiredMark: 'obavezno',
       optionalMark: 'neobavezno',
     },
@@ -440,6 +445,7 @@ export const guestTexts: Record<Locale, GuestTexts> = {
     },
     errors: {
       link_invalid: 'Ova poveznica više ne vrijedi. Zatraži novu od vlasnika putovanja.',
+      link_read_only: 'Ova poveznica je sada samo za pregled. Troškovi i uplate više se ne mogu dodavati.',
       rate_limited: 'Previše zahtjeva. Pričekaj minutu pa pokušaj ponovno.',
       link_quota: 'Ova je poveznica dosegnula dnevno ograničenje izmjena. Pokušaj sutra.',
       trip_quota: 'Ovo je putovanje doseglo dnevno ograničenje izmjena gostiju. Pokušaj sutra.',
@@ -475,6 +481,7 @@ export const guestTexts: Record<Locale, GuestTexts> = {
     page: {
       loading: 'Učitavanje putovanja…',
       expires: 'Ovaj link vrijedi do {date}.',
+      viewOnly: 'Ovaj link je samo za pregled: vidiš troškove i stanja, ali ne možeš dodavati troškove ni uplate.',
       requiredMark: 'obavezno',
       optionalMark: 'nije obavezno',
     },
@@ -576,6 +583,7 @@ export const guestTexts: Record<Locale, GuestTexts> = {
     },
     errors: {
       link_invalid: 'Ovaj link više ne vrijedi. Zatraži novi od vlasnika putovanja.',
+      link_read_only: 'Ovaj link je sada samo za pregled. Troškovi i uplate se više ne mogu dodavati.',
       rate_limited: 'Previše zahtjeva. Sačekaj minutu pa pokušaj ponovo.',
       link_quota: 'Ovaj link je dostigao dnevno ograničenje izmjena. Pokušaj sutra.',
       trip_quota: 'Ovo putovanje je dostiglo dnevno ograničenje izmjena gostiju. Pokušaj sutra.',
@@ -611,6 +619,7 @@ export const guestTexts: Record<Locale, GuestTexts> = {
     page: {
       loading: 'Загружаем поездку…',
       expires: 'Эта ссылка действует до {date}.',
+      viewOnly: 'Эта ссылка только для просмотра: вы видите расходы и балансы, но не можете добавлять расходы или платежи.',
       requiredMark: 'обязательно',
       optionalMark: 'необязательно',
     },
@@ -712,6 +721,7 @@ export const guestTexts: Record<Locale, GuestTexts> = {
     },
     errors: {
       link_invalid: 'Эта ссылка больше не действует. Попросите новую у владельца поездки.',
+      link_read_only: 'Эта ссылка теперь только для просмотра. Добавлять расходы и платежи больше нельзя.',
       rate_limited: 'Слишком много запросов. Подождите минуту и попробуйте снова.',
       link_quota: 'Для этой ссылки достигнут дневной лимит изменений. Попробуйте завтра.',
       trip_quota: 'Для этой поездки достигнут дневной лимит гостевых изменений. Попробуйте завтра.',
@@ -747,6 +757,7 @@ export const guestTexts: Record<Locale, GuestTexts> = {
     page: {
       loading: 'Reise wird geladen…',
       expires: 'Dieser Link ist gültig bis {date}.',
+      viewOnly: 'Dieser Link ist nur zum Ansehen: Du siehst Ausgaben und Salden, kannst aber keine Ausgaben oder Zahlungen hinzufügen.',
       requiredMark: 'erforderlich',
       optionalMark: 'optional',
     },
@@ -848,6 +859,7 @@ export const guestTexts: Record<Locale, GuestTexts> = {
     },
     errors: {
       link_invalid: 'Dieser Link ist nicht mehr gültig. Frag den Reiseorganisator nach einem neuen.',
+      link_read_only: 'Dieser Link ist jetzt nur zum Ansehen. Ausgaben und Zahlungen können nicht mehr hinzugefügt werden.',
       rate_limited: 'Zu viele Anfragen. Warte eine Minute und versuche es erneut.',
       link_quota: 'Dieser Link hat sein Tageslimit für Änderungen erreicht. Versuche es morgen erneut.',
       trip_quota: 'Diese Reise hat ihr Tageslimit für Gäste-Änderungen erreicht. Versuche es morgen erneut.',
@@ -883,6 +895,7 @@ export const guestTexts: Record<Locale, GuestTexts> = {
     page: {
       loading: 'Cargando el viaje…',
       expires: 'Este enlace es válido hasta el {date}.',
+      viewOnly: 'Este enlace es solo de lectura: ves los gastos y los saldos, pero no puedes añadir gastos ni pagos.',
       requiredMark: 'obligatorio',
       optionalMark: 'opcional',
     },
@@ -984,6 +997,7 @@ export const guestTexts: Record<Locale, GuestTexts> = {
     },
     errors: {
       link_invalid: 'Este enlace ya no es válido. Pide uno nuevo al organizador del viaje.',
+      link_read_only: 'Este enlace ahora es solo de lectura. Ya no se pueden añadir gastos ni pagos.',
       rate_limited: 'Demasiadas solicitudes. Espera un minuto e inténtalo de nuevo.',
       link_quota: 'Este enlace ha alcanzado su límite diario de cambios. Inténtalo mañana.',
       trip_quota: 'Este viaje ha alcanzado su límite diario de cambios de invitados. Inténtalo mañana.',

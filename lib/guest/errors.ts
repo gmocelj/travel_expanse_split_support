@@ -5,6 +5,7 @@
 /** Codes returned by the Edge Function (`{error: code}`) and two client-side ones. */
 export const GUEST_ERROR_CODES = [
   'link_invalid',
+  'link_read_only',
   'rate_limited',
   'link_quota',
   'trip_quota',

@@ -16,6 +16,8 @@ interface ExpensesSectionProps {
   currencyCode: string
   htmlLang: string
   texts: GuestTexts
+  /** False for a view-only link (T45): no add button and no form. */
+  canWrite: boolean
   onWritten: (notice: string) => void
 }
 
@@ -29,6 +31,7 @@ export function ExpensesSection({
   currencyCode,
   htmlLang,
   texts,
+  canWrite,
   onWritten,
 }: ExpensesSectionProps) {
   const [formOpen, setFormOpen] = useState(false)
@@ -46,19 +49,21 @@ export function ExpensesSection({
         <h2 id="guest-expenses" className="text-lg font-semibold">
           {texts.expenses.title}
         </h2>
-        <button
-          ref={trigger}
-          type="button"
-          className={primaryButtonClass}
-          aria-expanded={formOpen}
-          aria-controls="guest-add-expense"
-          onClick={() => setFormOpen(true)}
-        >
-          {texts.addExpense.open}
-        </button>
+        {canWrite && (
+          <button
+            ref={trigger}
+            type="button"
+            className={primaryButtonClass}
+            aria-expanded={formOpen}
+            aria-controls="guest-add-expense"
+            onClick={() => setFormOpen(true)}
+          >
+            {texts.addExpense.open}
+          </button>
+        )}
       </div>
       <div id="guest-add-expense">
-        {formOpen && (
+        {canWrite && formOpen && (
           <div className="mb-5 rounded-xl border border-border bg-background p-4">
             <AddExpenseForm
               participants={participants}

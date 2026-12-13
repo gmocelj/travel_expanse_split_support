@@ -15,6 +15,8 @@ interface PaymentsSectionProps {
   currencyCode: string
   htmlLang: string
   texts: GuestTexts
+  /** False for a view-only link (T45): no mark-paid button and no form. */
+  canWrite: boolean
   onWritten: (notice: string) => void
 }
 
@@ -26,6 +28,7 @@ export function PaymentsSection({
   currencyCode,
   htmlLang,
   texts,
+  canWrite,
   onWritten,
 }: PaymentsSectionProps) {
   const [selectedKey, setSelectedKey] = useState<string | null>(null)
@@ -49,25 +52,27 @@ export function PaymentsSection({
                   <span className="font-medium">{line}</span>{' '}
                   <span className="whitespace-nowrap text-muted-foreground">{amount}</span>
                 </p>
-                <button
-                  type="button"
-                  className={secondaryButtonClass}
-                  aria-expanded={selectedKey === payment.key}
-                  aria-label={fillTemplate(texts.payments.markPaidLabel, {
-                    from: payment.fromName,
-                    to: payment.toName,
-                    amount,
-                  })}
-                  onClick={() => setSelectedKey(payment.key)}
-                >
-                  {texts.payments.markPaid}
-                </button>
+                {canWrite && (
+                  <button
+                    type="button"
+                    className={secondaryButtonClass}
+                    aria-expanded={selectedKey === payment.key}
+                    aria-label={fillTemplate(texts.payments.markPaidLabel, {
+                      from: payment.fromName,
+                      to: payment.toName,
+                      amount,
+                    })}
+                    onClick={() => setSelectedKey(payment.key)}
+                  >
+                    {texts.payments.markPaid}
+                  </button>
+                )}
               </li>
             )
           })}
         </ul>
       )}
-      {selected && (
+      {canWrite && selected && (
         <div className={`mt-4 ${cardClass} bg-background`}>
           <MarkPaidForm
             key={`${selected.key}|${selected.amount}`}

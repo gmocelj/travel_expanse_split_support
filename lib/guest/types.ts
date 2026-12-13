@@ -54,7 +54,8 @@ export interface GuestTripData {
   participants: GuestParticipant[]
   expenses: GuestExpense[]
   settlements: GuestSettlement[]
-  link: { expires_at: string }
+  /** can_write false: a view-only link (T45); every write is refused. */
+  link: { expires_at: string; can_write: boolean }
 }
 
 /** What the balance computation reads. */

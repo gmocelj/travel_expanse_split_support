@@ -220,7 +220,10 @@ export function parseGuestTrip(value: unknown): GuestTripData | null {
   if (expiresAt === null || trip === null || participants === null || expenses === null || settlements === null) {
     return null
   }
-  return { trip, participants, expenses, settlements, link: { expires_at: expiresAt } }
+  // T45: only an explicit false makes the link view only; a server without
+  // the field (before T45) has writable links.
+  const canWrite = value.link.can_write !== false
+  return { trip, participants, expenses, settlements, link: { expires_at: expiresAt, can_write: canWrite } }
 }
 
 export type TripResult = { ok: true; data: GuestTripData } | { ok: false; error: GuestErrorCode | 'aborted' }

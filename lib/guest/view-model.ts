@@ -41,6 +41,8 @@ export interface GuestView {
   currencySymbol: string
   dateRange: { start: string | null; end: string | null } | null
   expiresAt: string
+  /** False for a view-only link (T45): no add or mark-paid controls. */
+  canWrite: boolean
   participants: { id: string; name: string }[]
   balances: BalanceView[]
   suggestedPayments: PaymentView[]
@@ -80,6 +82,7 @@ export function buildGuestView(data: GuestTripData): GuestView {
     currencySymbol: data.trip.currency_symbol,
     dateRange: start === null && end === null ? null : { start, end },
     expiresAt: data.link.expires_at,
+    canWrite: data.link.can_write,
     participants: data.participants,
     balances: settlement.balancesAfterPayments
       .filter((balance) => listed.has(balance.id))

@@ -56,6 +56,11 @@ export function GuestTripView({ state, locale, texts, refreshError, paused, refr
         <p className="text-sm text-muted-foreground">
           {fillTemplate(texts.page.expires, { date: formatTimestamp(view.expiresAt, htmlLang) })}
         </p>
+        {!view.canWrite && (
+          <p className="mt-2 rounded-xl border border-border bg-secondary px-4 py-3 text-sm font-medium text-secondary-foreground">
+            {texts.page.viewOnly}
+          </p>
+        )}
       </header>
 
       <div role="status" aria-live="polite" className="min-h-6 text-sm font-medium text-primary">
@@ -92,6 +97,7 @@ export function GuestTripView({ state, locale, texts, refreshError, paused, refr
         currencyCode={view.currencyCode}
         htmlLang={htmlLang}
         texts={texts}
+        canWrite={view.canWrite}
         onWritten={written}
       />
       <ExpensesSection
@@ -102,6 +108,7 @@ export function GuestTripView({ state, locale, texts, refreshError, paused, refr
         currencyCode={view.currencyCode}
         htmlLang={htmlLang}
         texts={texts}
+        canWrite={view.canWrite}
         onWritten={written}
       />
       <GetAppCta locale={locale} texts={texts.cta} />
