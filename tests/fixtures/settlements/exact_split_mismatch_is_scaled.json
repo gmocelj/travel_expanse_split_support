@@ -39,10 +39,12 @@
         "split_details": "{\"p-alice\":20,\"p-bob\":20,\"p-carol\":20}",
         "category": "food",
         "created_at": "2026-07-02T10:00:00Z",
+        "updated_at": "2026-07-02T10:00:00Z",
         "via_guest": false
       }
     ],
-    "settlements": []
+    "settlements": [],
+    "deleted_expenses": []
   },
   "expected": {
     "balances": {
@@ -54,12 +56,12 @@
       {
         "from": "p-alice",
         "to": "p-bob",
-        "amount": 33.333333333333336
+        "amount": 33.33
       },
       {
         "from": "p-carol",
         "to": "p-bob",
-        "amount": 33.333333333333336
+        "amount": 33.33
       }
     ],
     "debts": [

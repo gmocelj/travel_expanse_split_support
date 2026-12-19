@@ -1,0 +1,158 @@
+{
+  "name": "fewest_payments_after_one_payment",
+  "input": {
+    "trip": {
+      "name": "Test trip",
+      "currency_code": "RSD",
+      "currency_symbol": "RSD",
+      "start_date": "2026-07-01",
+      "end_date": "2026-07-10"
+    },
+    "participants": [
+      {
+        "id": "p-dragana",
+        "name": "Dragana"
+      },
+      {
+        "id": "p-marica",
+        "name": "Marica"
+      },
+      {
+        "id": "p-olja",
+        "name": "Olja"
+      },
+      {
+        "id": "p-tijana",
+        "name": "Tijana"
+      }
+    ],
+    "expenses": [
+      {
+        "id": "e1",
+        "name": "Expense e1",
+        "amount": 7200,
+        "currency_code": "RSD",
+        "exchange_rate": null,
+        "payer_id": "p-dragana",
+        "participant_ids": [
+          "p-dragana",
+          "p-marica",
+          "p-olja",
+          "p-tijana"
+        ],
+        "split_type": "equal",
+        "split_details": null,
+        "category": "food",
+        "created_at": "2026-07-02T10:00:00Z",
+        "updated_at": "2026-07-02T10:00:00Z",
+        "via_guest": false
+      },
+      {
+        "id": "e2",
+        "name": "Expense e2",
+        "amount": 400,
+        "currency_code": "RSD",
+        "exchange_rate": null,
+        "payer_id": "p-dragana",
+        "participant_ids": [
+          "p-dragana",
+          "p-tijana"
+        ],
+        "split_type": "equal",
+        "split_details": null,
+        "category": "food",
+        "created_at": "2026-07-02T10:00:00Z",
+        "updated_at": "2026-07-02T10:00:00Z",
+        "via_guest": false
+      },
+      {
+        "id": "e3",
+        "name": "Expense e3",
+        "amount": 1900,
+        "currency_code": "RSD",
+        "exchange_rate": null,
+        "payer_id": "p-marica",
+        "participant_ids": [
+          "p-dragana",
+          "p-marica",
+          "p-olja",
+          "p-tijana"
+        ],
+        "split_type": "equal",
+        "split_details": null,
+        "category": "food",
+        "created_at": "2026-07-02T10:00:00Z",
+        "updated_at": "2026-07-02T10:00:00Z",
+        "via_guest": false
+      },
+      {
+        "id": "e4",
+        "name": "Expense e4",
+        "amount": 1900,
+        "currency_code": "RSD",
+        "exchange_rate": null,
+        "payer_id": "p-marica",
+        "participant_ids": [
+          "p-marica",
+          "p-tijana"
+        ],
+        "split_type": "equal",
+        "split_details": null,
+        "category": "food",
+        "created_at": "2026-07-02T10:00:00Z",
+        "updated_at": "2026-07-02T10:00:00Z",
+        "via_guest": false
+      }
+    ],
+    "settlements": [
+      {
+        "id": "s1",
+        "from_person_id": "p-olja",
+        "to_person_id": "p-marica",
+        "amount": 575,
+        "currency_code": "RSD",
+        "payment_date": 1783000000000,
+        "created_at": "2026-07-02T13:46:40Z",
+        "via_guest": false
+      }
+    ],
+    "deleted_expenses": []
+  },
+  "expected": {
+    "balances": {
+      "p-dragana": 5125.0,
+      "p-marica": 575.0,
+      "p-olja": -2275.0,
+      "p-tijana": -3425.0
+    },
+    "debts_before_settlements": [
+      {
+        "from": "p-tijana",
+        "to": "p-dragana",
+        "amount": 3425.0
+      },
+      {
+        "from": "p-olja",
+        "to": "p-dragana",
+        "amount": 1700.0
+      },
+      {
+        "from": "p-olja",
+        "to": "p-marica",
+        "amount": 575.0
+      }
+    ],
+    "debts": [
+      {
+        "from": "p-tijana",
+        "to": "p-dragana",
+        "amount": 3425.0
+      },
+      {
+        "from": "p-olja",
+        "to": "p-dragana",
+        "amount": 1700.0
+      }
+    ]
+  }
+}

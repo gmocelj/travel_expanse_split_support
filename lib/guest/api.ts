@@ -2,6 +2,7 @@
 // in the POST body only, is never logged, and is not stored by this module.
 import { isGuestErrorCode, type GuestErrorCode } from './errors.ts'
 import type {
+  GuestDeletedExpense,
   GuestExpense,
   GuestParticipant,
   GuestSettlement,
@@ -178,7 +179,21 @@ function parseExpense(value: unknown): GuestExpense | null {
     split_details: parseSplitDetails(value.split_details),
     category: strOrNull(value.category),
     created_at: str(value.created_at) ?? '',
+    // T50: absent (older server) stays absent; null is kept as unknown.
+    ...('updated_at' in value ? { updated_at: str(value.updated_at) } : {}),
     via_guest: value.via_guest === true,
+  }
+}
+
+function parseDeletedExpense(value: unknown): GuestDeletedExpense | null {
+  if (!isRecord(value)) return null
+  const id = str(value.id)
+  if (id === null) return null
+  return {
+    id,
+    payer_id: str(value.payer_id),
+    participant_ids: parseIdList(value.participant_ids) ?? [],
+    updated_at: str(value.updated_at),
   }
 }
 
@@ -203,6 +218,8 @@ function parseSettlement(value: unknown): GuestSettlement | null {
   if (status !== null) settlement.status = status
   const original = num(value.original_debt_amount)
   if (original !== null) settlement.original_debt_amount = original
+  const createdAt = str(value.created_at)
+  if (createdAt !== null) settlement.created_at = createdAt
   return settlement
 }
 
@@ -223,7 +240,18 @@ export function parseGuestTrip(value: unknown): GuestTripData | null {
   // T45: only an explicit false makes the link view only; a server without
   // the field (before T45) has writable links.
   const canWrite = value.link.can_write !== false
-  return { trip, participants, expenses, settlements, link: { expires_at: expiresAt, can_write: canWrite } }
+  const data: GuestTripData = {
+    trip,
+    participants,
+    expenses,
+    settlements,
+    link: { expires_at: expiresAt, can_write: canWrite },
+  }
+  // T50: an older server sends no deleted_expenses; a missing or malformed
+  // list stays undefined, which the settlement treats conservatively.
+  const deleted = list(value.deleted_expenses, parseDeletedExpense)
+  if (deleted !== null) data.deleted_expenses = deleted
+  return data
 }
 
 export type TripResult = { ok: true; data: GuestTripData } | { ok: false; error: GuestErrorCode | 'aborted' }

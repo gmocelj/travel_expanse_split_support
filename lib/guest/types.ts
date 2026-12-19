@@ -33,7 +33,22 @@ export interface GuestExpense {
   split_details: string | null
   category: string | null
   created_at: string
+  /**
+   * Last save time (ISO). Sent since app migration 20261219120000; absent
+   * from an older server, which makes the drift tolerance fall back to the
+   * conservative path (lib/guest/settlement.ts).
+   */
+  updated_at?: string | null
   via_guest: boolean
+}
+
+/** An expense deleted from the trip (`guest_get_trip.deleted_expenses`, T50). */
+export interface GuestDeletedExpense {
+  id: string
+  payer_id: string | null
+  participant_ids: (string | null)[]
+  /** Deletion time (ISO); null when unknown (counts as newest). */
+  updated_at: string | null
 }
 
 export interface GuestSettlement {
@@ -47,6 +62,8 @@ export interface GuestSettlement {
   /** Not sent by the server today; the app counts only "completed" ones. */
   status?: string
   original_debt_amount?: number | null
+  /** When the payment was recorded (ISO); absent from an older server. */
+  created_at?: string
 }
 
 export interface GuestTripData {
@@ -54,9 +71,17 @@ export interface GuestTripData {
   participants: GuestParticipant[]
   expenses: GuestExpense[]
   settlements: GuestSettlement[]
+  /**
+   * Deleted expenses (T50); undefined when the server does not send the list
+   * (before app migration 20261219120000).
+   */
+  deleted_expenses?: GuestDeletedExpense[]
   /** can_write false: a view-only link (T45); every write is refused. */
   link: { expires_at: string; can_write: boolean }
 }
 
 /** What the balance computation reads. */
-export type SettlementInput = Pick<GuestTripData, 'trip' | 'participants' | 'expenses' | 'settlements'>
+export type SettlementInput = Pick<
+  GuestTripData,
+  'trip' | 'participants' | 'expenses' | 'settlements' | 'deleted_expenses'
+>

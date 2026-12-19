@@ -1,0 +1,126 @@
+{
+  "name": "unpaid_debt_stays_when_someone_else_pays",
+  "input": {
+    "trip": {
+      "name": "Test trip",
+      "currency_code": "EUR",
+      "currency_symbol": "€",
+      "start_date": "2026-07-01",
+      "end_date": "2026-07-10"
+    },
+    "participants": [
+      {
+        "id": "p-ana",
+        "name": "Ana"
+      },
+      {
+        "id": "p-bob",
+        "name": "Bob"
+      },
+      {
+        "id": "p-cid",
+        "name": "Cid"
+      },
+      {
+        "id": "p-dea",
+        "name": "Dea"
+      }
+    ],
+    "expenses": [
+      {
+        "id": "e1",
+        "name": "Expense e1",
+        "amount": 1008,
+        "currency_code": "USD",
+        "exchange_rate": null,
+        "payer_id": "p-ana",
+        "participant_ids": [
+          "p-ana",
+          "p-bob"
+        ],
+        "split_type": "equal",
+        "split_details": null,
+        "category": "food",
+        "created_at": "2026-07-02T10:00:00Z",
+        "updated_at": "2026-07-02T10:00:00Z",
+        "via_guest": false
+      },
+      {
+        "id": "e2",
+        "name": "Expense e2",
+        "amount": 1000,
+        "currency_code": "USD",
+        "exchange_rate": null,
+        "payer_id": "p-bob",
+        "participant_ids": [
+          "p-ana",
+          "p-bob"
+        ],
+        "split_type": "equal",
+        "split_details": null,
+        "category": "food",
+        "created_at": "2026-07-02T10:00:00Z",
+        "updated_at": "2026-07-02T10:00:00Z",
+        "via_guest": false
+      },
+      {
+        "id": "e3",
+        "name": "Expense e3",
+        "amount": 100,
+        "currency_code": "EUR",
+        "exchange_rate": null,
+        "payer_id": "p-cid",
+        "participant_ids": [
+          "p-cid",
+          "p-dea"
+        ],
+        "split_type": "equal",
+        "split_details": null,
+        "category": "food",
+        "created_at": "2026-07-02T10:00:00Z",
+        "updated_at": "2026-07-02T10:00:00Z",
+        "via_guest": false
+      }
+    ],
+    "settlements": [
+      {
+        "id": "s1",
+        "from_person_id": "p-dea",
+        "to_person_id": "p-cid",
+        "amount": 50,
+        "currency_code": "EUR",
+        "payment_date": 1783000000000,
+        "created_at": "2026-07-02T13:46:40Z",
+        "via_guest": false
+      }
+    ],
+    "deleted_expenses": []
+  },
+  "expected": {
+    "balances": {
+      "p-ana": 4.0,
+      "p-bob": -4.0,
+      "p-cid": 50.0,
+      "p-dea": -50.0
+    },
+    "debts_before_settlements": [
+      {
+        "from": "p-dea",
+        "to": "p-cid",
+        "amount": 50.0
+      },
+      {
+        "from": "p-bob",
+        "to": "p-ana",
+        "amount": 4.0
+      }
+    ],
+    "debts": [
+      {
+        "from": "p-bob",
+        "to": "p-ana",
+        "amount": 4.0
+      }
+    ]
+  }
+}
