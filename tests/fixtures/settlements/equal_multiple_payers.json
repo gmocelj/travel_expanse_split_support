@@ -44,6 +44,7 @@
         "split_details": null,
         "category": "food",
         "created_at": "2026-07-02T10:00:00Z",
+        "updated_at": "2026-07-02T10:00:00Z",
         "via_guest": false
       },
       {
@@ -61,6 +62,7 @@
         "split_details": null,
         "category": "food",
         "created_at": "2026-07-02T10:00:00Z",
+        "updated_at": "2026-07-02T10:00:00Z",
         "via_guest": false
       },
       {
@@ -79,6 +81,7 @@
         "split_details": null,
         "category": "food",
         "created_at": "2026-07-02T10:00:00Z",
+        "updated_at": "2026-07-02T10:00:00Z",
         "via_guest": false
       },
       {
@@ -97,10 +100,12 @@
         "split_details": null,
         "category": "food",
         "created_at": "2026-07-02T10:00:00Z",
+        "updated_at": "2026-07-02T10:00:00Z",
         "via_guest": false
       }
     ],
-    "settlements": []
+    "settlements": [],
+    "deleted_expenses": []
   },
   "expected": {
     "balances": {
@@ -111,46 +116,36 @@
     },
     "debts_before_settlements": [
       {
+        "from": "p-dave",
+        "to": "p-alice",
+        "amount": 34.45
+      },
+      {
         "from": "p-bob",
         "to": "p-alice",
-        "amount": 18.157184698901656
+        "amount": 17.78
       },
       {
         "from": "p-bob",
         "to": "p-carol",
-        "amount": 0.20281530109834456
-      },
-      {
-        "from": "p-dave",
-        "to": "p-alice",
-        "amount": 34.06614863443169
-      },
-      {
-        "from": "p-dave",
-        "to": "p-carol",
-        "amount": 0.3805180322349842
+        "amount": 0.58
       }
     ],
     "debts": [
       {
+        "from": "p-dave",
+        "to": "p-alice",
+        "amount": 34.45
+      },
+      {
         "from": "p-bob",
         "to": "p-alice",
-        "amount": 18.16
+        "amount": 17.78
       },
       {
         "from": "p-bob",
         "to": "p-carol",
-        "amount": 0.2
-      },
-      {
-        "from": "p-dave",
-        "to": "p-alice",
-        "amount": 34.07
-      },
-      {
-        "from": "p-dave",
-        "to": "p-carol",
-        "amount": 0.38
+        "amount": 0.58
       }
     ]
   }

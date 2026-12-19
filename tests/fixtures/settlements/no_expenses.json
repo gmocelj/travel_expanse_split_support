@@ -23,7 +23,8 @@
       }
     ],
     "expenses": [],
-    "settlements": []
+    "settlements": [],
+    "deleted_expenses": []
   },
   "expected": {
     "balances": {

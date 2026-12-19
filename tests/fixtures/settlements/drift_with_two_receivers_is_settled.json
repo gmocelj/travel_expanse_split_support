@@ -1,0 +1,109 @@
+{
+  "name": "drift_with_two_receivers_is_settled",
+  "input": {
+    "trip": {
+      "name": "Test trip",
+      "currency_code": "EUR",
+      "currency_symbol": "€",
+      "start_date": "2026-07-01",
+      "end_date": "2026-07-10"
+    },
+    "participants": [
+      {
+        "id": "p-alice",
+        "name": "Alice"
+      },
+      {
+        "id": "p-bob",
+        "name": "Bob"
+      },
+      {
+        "id": "p-carol",
+        "name": "Carol"
+      }
+    ],
+    "expenses": [
+      {
+        "id": "e1",
+        "name": "Expense e1",
+        "amount": 200.6,
+        "currency_code": "USD",
+        "exchange_rate": null,
+        "payer_id": "p-alice",
+        "participant_ids": [
+          "p-alice",
+          "p-bob"
+        ],
+        "split_type": "equal",
+        "split_details": null,
+        "category": "food",
+        "created_at": "2026-07-02T10:00:00Z",
+        "updated_at": "2026-07-02T10:00:00Z",
+        "via_guest": false
+      },
+      {
+        "id": "e2",
+        "name": "Expense e2",
+        "amount": 200.6,
+        "currency_code": "USD",
+        "exchange_rate": null,
+        "payer_id": "p-carol",
+        "participant_ids": [
+          "p-carol",
+          "p-bob"
+        ],
+        "split_type": "equal",
+        "split_details": null,
+        "category": "food",
+        "created_at": "2026-07-02T10:00:00Z",
+        "updated_at": "2026-07-02T10:00:00Z",
+        "via_guest": false
+      }
+    ],
+    "settlements": [
+      {
+        "id": "s1",
+        "from_person_id": "p-bob",
+        "to_person_id": "p-alice",
+        "amount": 100,
+        "currency_code": "EUR",
+        "payment_date": 1783000000000,
+        "created_at": "2026-07-02T13:46:40Z",
+        "via_guest": false,
+        "original_debt_amount": 100
+      },
+      {
+        "id": "s2",
+        "from_person_id": "p-bob",
+        "to_person_id": "p-carol",
+        "amount": 100,
+        "currency_code": "EUR",
+        "payment_date": 1783000000000,
+        "created_at": "2026-07-02T13:46:40Z",
+        "via_guest": false,
+        "original_debt_amount": 100
+      }
+    ],
+    "deleted_expenses": []
+  },
+  "expected": {
+    "balances": {
+      "p-alice": 100.3,
+      "p-bob": -200.6,
+      "p-carol": 100.3
+    },
+    "debts_before_settlements": [
+      {
+        "from": "p-bob",
+        "to": "p-alice",
+        "amount": 100.3
+      },
+      {
+        "from": "p-bob",
+        "to": "p-carol",
+        "amount": 100.3
+      }
+    ],
+    "debts": []
+  }
+}

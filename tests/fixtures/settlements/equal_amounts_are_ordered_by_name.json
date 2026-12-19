@@ -1,0 +1,102 @@
+{
+  "name": "equal_amounts_are_ordered_by_name",
+  "input": {
+    "trip": {
+      "name": "Test trip",
+      "currency_code": "EUR",
+      "currency_symbol": "€",
+      "start_date": "2026-07-01",
+      "end_date": "2026-07-10"
+    },
+    "participants": [
+      {
+        "id": "p-dave",
+        "name": "Dave"
+      },
+      {
+        "id": "p-carol",
+        "name": "Carol"
+      },
+      {
+        "id": "p-bob",
+        "name": "Bob"
+      },
+      {
+        "id": "p-alice",
+        "name": "Alice"
+      }
+    ],
+    "expenses": [
+      {
+        "id": "e1",
+        "name": "Expense e1",
+        "amount": 20,
+        "currency_code": "EUR",
+        "exchange_rate": null,
+        "payer_id": "p-alice",
+        "participant_ids": [
+          "p-alice",
+          "p-carol"
+        ],
+        "split_type": "equal",
+        "split_details": null,
+        "category": "food",
+        "created_at": "2026-07-02T10:00:00Z",
+        "updated_at": "2026-07-02T10:00:00Z",
+        "via_guest": false
+      },
+      {
+        "id": "e2",
+        "name": "Expense e2",
+        "amount": 20,
+        "currency_code": "EUR",
+        "exchange_rate": null,
+        "payer_id": "p-bob",
+        "participant_ids": [
+          "p-bob",
+          "p-dave"
+        ],
+        "split_type": "equal",
+        "split_details": null,
+        "category": "food",
+        "created_at": "2026-07-02T10:00:00Z",
+        "updated_at": "2026-07-02T10:00:00Z",
+        "via_guest": false
+      }
+    ],
+    "settlements": [],
+    "deleted_expenses": []
+  },
+  "expected": {
+    "balances": {
+      "p-dave": -10.0,
+      "p-carol": -10.0,
+      "p-bob": 10.0,
+      "p-alice": 10.0
+    },
+    "debts_before_settlements": [
+      {
+        "from": "p-carol",
+        "to": "p-alice",
+        "amount": 10.0
+      },
+      {
+        "from": "p-dave",
+        "to": "p-bob",
+        "amount": 10.0
+      }
+    ],
+    "debts": [
+      {
+        "from": "p-carol",
+        "to": "p-alice",
+        "amount": 10.0
+      },
+      {
+        "from": "p-dave",
+        "to": "p-bob",
+        "amount": 10.0
+      }
+    ]
+  }
+}

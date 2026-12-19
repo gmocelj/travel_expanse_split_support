@@ -1,9 +1,12 @@
 // Port of the app's settlement computation (lib/utils/travel_utils.dart:
 // computeTravelSettlementComputation, _calculateBalanceByPerson,
-// _calculateSplitAmounts, calculateProportionalDebtsFromBalances,
-// subtractCompletedSettlements). The order of every floating point operation
-// is kept so results match the app; tests/guest-balances.test.mjs compares it
-// with fixtures exported from the app.
+// _calculateSplitAmounts, calculateFewestPaymentsFromBalances,
+// TravelSettlementComputation.balancesAfterPayments / debtsAfterPayments).
+// The rules are specified in the app repo,
+// docs/plans/growth-2026-11/tasks/T50-fewest-payments.md, "Website port".
+// The order of every floating point operation is kept so results match the
+// app; tests/guest-balances.test.mjs compares it with fixtures exported from
+// the app.
 //
 // Differences, on purpose:
 // - keys are participant ids (the guest document always has them), the app
@@ -15,7 +18,14 @@
 // - an expense in another currency uses its stored exchange_rate
 //   (CurrencyConversionService.getConvertedExpenses). Without a stored rate the
 //   app would ask for a live or fallback rate; a guest page has none, so the
-//   original amount is used, as the app does when conversion fails.
+//   original amount is used, as the app does when conversion fails;
+// - an older server (before app migration 20261219120000) sends no
+//   expenses[].updated_at, settlements[].created_at or deleted_expenses. Then
+//   an edit or a deletion after a payment cannot be told apart from exchange
+//   rate drift, so drift is never absorbed: the trip counts as settled only
+//   when every balance after the payments is within 0.01 (see
+//   `changeTimesKnown`). This can show a small difference the app hides; it
+//   never hides a debt.
 import type { GuestExpense, GuestSettlement, SettlementInput } from './types.ts'
 
 export interface PersonBalance {
@@ -35,9 +45,9 @@ export interface SettlementResult {
   balances: PersonBalance[]
   /** `balances` after the completed payments, rounded to cents (what the page shows). */
   balancesAfterPayments: PersonBalance[]
-  /** Proportional debts from the balances, before any payment. */
+  /** Fewest payments from the balances, before any payment. */
   debtsBeforePayments: Debt[]
-  /** What is still owed after the completed payments. */
+  /** Fewest payments still owed after the completed payments. */
   debts: Debt[]
 }
 
@@ -144,8 +154,62 @@ function splitExpense(
   return calculateSplitAmounts(amount, expense.split_type, translated, keys)
 }
 
-function calculateBalances(input: SettlementInput): Amounts {
+/** Save or deletion time in ms; null when missing or unreadable (unknown). */
+function timeOf(value: string | number | null | undefined): number | null {
+  if (typeof value === 'number') return Number.isFinite(value) ? Math.trunc(value) : null
+  if (typeof value !== 'string' || value.trim() === '') return null
+  if (/^-?\d+$/.test(value.trim())) return Number(value)
+  // ISO text; without an offset it is read as local time, like the app (F6).
+  const parsed = Date.parse(value)
+  return Number.isNaN(parsed) ? null : parsed
+}
+
+/** The later of two times; null (no timestamp) counts as newest. */
+function later(a: number | null, b: number | null): number | null {
+  return a === null || b === null ? null : Math.max(a, b)
+}
+
+/** An expense's save time: the later of `updated_at` and `created_at`. */
+function savedAt(expense: GuestExpense): number | null {
+  const times = [timeOf(expense.updated_at), timeOf(expense.created_at)].filter((t): t is number => t !== null)
+  return times.length === 0 ? null : Math.max(...times)
+}
+
+/** Plain code-unit order (the app's String.compareTo), not localeCompare. */
+function compareCodeUnits(a: string, b: string): number {
+  if (a < b) return -1
+  return a > b ? 1 : 0
+}
+
+function byId<T extends { id: string }>(rows: readonly T[]): T[] {
+  return [...rows].sort((a, b) => compareCodeUnits(a.id, b.id))
+}
+
+/** Last change time per person; null = unknown (counts as newest). */
+type ChangeTimes = Map<string, number | null>
+
+function noteChange(lastChange: ChangeTimes, person: string, time: number | null): void {
+  lastChange.set(person, lastChange.has(person) ? later(lastChange.get(person) ?? null, time) : time)
+}
+
+interface Balances {
+  /** Net balance per person from the counted expenses. */
+  balances: Amounts
+  /** Net balance per person from expenses that depend on today's rate (signed). */
+  exposure: Amounts
+  /** Latest save or deletion time of an expense each person is in. */
+  lastChange: ChangeTimes
+}
+
+/** Converted 1:1 on the page and at today's rate in the app: may drift. */
+function isRateDependent(expense: GuestExpense, tripCurrency: string): boolean {
+  return expense.currency_code !== tripCurrency && expense.exchange_rate === null
+}
+
+function calculateBalances(input: SettlementInput): Balances {
   const balance: Amounts = new Map()
+  const exposure: Amounts = new Map()
+  const lastChange: ChangeTimes = new Map()
   const keyByName = new Map<string, string>()
   for (const person of input.participants) {
     if (person.name === '') continue
@@ -154,42 +218,127 @@ function calculateBalances(input: SettlementInput): Amounts {
     balance.set(key, 0)
   }
   const resolveKey = (name: string) => keyByName.get(name) ?? name
+  const tripCurrency = input.trip.currency_code
 
-  for (const expense of input.expenses.filter(isCounted)) {
-    const amount = convertedAmount(expense, input.trip.currency_code)
+  // Summed in id order, so the cents never depend on the order the rows
+  // arrive in (the server sends them newest first).
+  for (const expense of byId(input.expenses.filter(isCounted))) {
+    const amount = convertedAmount(expense, tripCurrency)
     const paidBy = expense.payer_id
     if (paidBy.trim() === '' || amount === 0 || expense.participant_ids.length === 0) continue
 
     const individual = splitExpense(expense, amount, resolveKey)
+    const exposed = isRateDependent(expense, tripCurrency)
+    const add = (person: string, change: number) => {
+      balance.set(person, (balance.get(person) ?? 0) + change)
+      if (exposed) exposure.set(person, (exposure.get(person) ?? 0) + change)
+    }
+
+    const saved = savedAt(expense)
+    for (const person of new Set([paidBy, ...individual.keys()])) noteChange(lastChange, person, saved)
+
     for (const [person, personAmount] of individual) {
-      if (person === paidBy) {
-        balance.set(paidBy, (balance.get(paidBy) ?? 0) + (amount - personAmount))
-      } else {
-        balance.set(person, (balance.get(person) ?? 0) - personAmount)
-      }
+      if (person === paidBy) add(paidBy, amount - personAmount)
+      else add(person, -personAmount)
     }
     // A payer who is not a participant is credited the full amount.
-    if (!individual.has(paidBy)) balance.set(paidBy, (balance.get(paidBy) ?? 0) + amount)
+    if (!individual.has(paidBy)) add(paidBy, amount)
   }
-  return balance
+
+  // A deletion is a change for the people of the deleted expense.
+  const currentIds = new Set(input.expenses.map((expense) => expense.id))
+  for (const row of input.deleted_expenses ?? []) {
+    if (currentIds.has(row.id)) continue
+    const time = timeOf(row.updated_at)
+    const people = new Set([row.payer_id, ...row.participant_ids])
+    for (const person of people) if (person !== null && person !== '') noteChange(lastChange, person, time)
+  }
+  return { balances: balance, exposure, lastChange }
 }
 
 const DEBT_THRESHOLD = 0.01
+const DEBT_THRESHOLD_CENTS = 1
+/** Exchange-rate drift tolerated after a full payment (owner decision, T50). */
+const RATE_DRIFT_TOLERANCE = 0.005
 
-function proportionalDebts(balances: Amounts): Debt[] {
-  const debtors = [...balances].filter(([, balance]) => balance < -DEBT_THRESHOLD)
-  const creditors = [...balances].filter(([, balance]) => balance > DEBT_THRESHOLD)
-  let totalCredit = 0
-  for (const [, balance] of creditors) totalCredit += balance
-  if (totalCredit <= 0) return []
+function roundHalfAwayFromZero(value: number): number {
+  return value < 0 ? -Math.round(-value) : Math.round(value)
+}
+
+type PersonOrder = (a: string, b: string) => number
+
+/** Display name, then id (code units), so equal names stay apart. */
+function personOrder(nameOf: (id: string) => string): PersonOrder {
+  return (a, b) => compareCodeUnits(nameOf(a), nameOf(b)) || compareCodeUnits(a, b)
+}
+
+/** Balances in whole cents, corrected to add up to zero (Website port § 2). */
+function zeroSumCents(balances: Amounts, order: PersonOrder): Map<string, number> {
+  const exact = new Map([...balances].map(([id, amount]) => [id, amount * 100]))
+  const cents = new Map([...exact].map(([id, value]) => [id, roundHalfAwayFromZero(value)]))
+  let residual = 0
+  for (const value of cents.values()) residual += value
+  // Not the balances of one trip (those add up to zero): leave them.
+  if (Math.abs(residual) > cents.size) return cents
+
+  const people = [...cents.keys()].sort(order)
+  while (residual !== 0) {
+    const step = Math.sign(residual)
+    // The balance that rounding moved the most towards the residual.
+    const errorOf = (id: string) => ((cents.get(id) ?? 0) - (exact.get(id) ?? 0)) * step
+    let pick = people[0]
+    for (const id of people) if (errorOf(id) > errorOf(pick)) pick = id
+    cents.set(pick, (cents.get(pick) ?? 0) - step)
+    residual -= step
+  }
+  return cents
+}
+
+/** The key with the largest amount; equal amounts go to the first in order. */
+function largest(amounts: Map<string, number>, order: PersonOrder): string {
+  let pick: string | undefined
+  for (const [id, amount] of amounts) {
+    if (pick === undefined) {
+      pick = id
+      continue
+    }
+    const best = amounts.get(pick) ?? 0
+    if (amount > best || (amount === best && order(id, pick) < 0)) pick = id
+  }
+  return pick ?? ''
+}
+
+function reduce(amounts: Map<string, number>, id: string, by: number): void {
+  const left = (amounts.get(id) ?? 0) - by
+  if (left === 0) amounts.delete(id)
+  else amounts.set(id, left)
+}
+
+/**
+ * The fewest payments that settle the balances (Website port § 2–3; the
+ * app's calculateFewestPaymentsFromBalances): whole cents with a zero-sum
+ * correction, then the largest debtor pays the largest creditor, ties by
+ * name then id. At most n − 1 payments, largest first.
+ */
+export function fewestPayments(balances: Amounts, nameOf: (id: string) => string): Debt[] {
+  const order = personOrder(nameOf)
+  const cents = zeroSumCents(balances, order)
+  const debtors = new Map<string, number>()
+  const creditors = new Map<string, number>()
+  for (const [id, value] of cents) {
+    if (value < 0) debtors.set(id, -value)
+    else if (value > 0) creditors.set(id, value)
+  }
 
   const debts: Debt[] = []
-  for (const [debtor, balance] of debtors) {
-    const totalDebt = -balance
-    for (const [creditor, credit] of creditors) {
-      const amount = totalDebt * (credit / totalCredit)
-      if (amount > DEBT_THRESHOLD) debts.push({ from: debtor, to: creditor, amount })
-    }
+  while (debtors.size > 0 && creditors.size > 0) {
+    const from = largest(debtors, order)
+    const to = largest(creditors, order)
+    const amount = Math.min(debtors.get(from) ?? 0, creditors.get(to) ?? 0)
+    if (amount <= DEBT_THRESHOLD_CENTS) break
+    debts.push({ from, to, amount: amount / 100 })
+    reduce(debtors, from, amount)
+    reduce(creditors, to, amount)
   }
   return debts
 }
@@ -198,50 +347,90 @@ function isCompleted(settlement: GuestSettlement): boolean {
   return (settlement.status ?? 'completed') === 'completed'
 }
 
-function subtractCompletedSettlements(debts: Debt[], settlements: readonly GuestSettlement[]): Debt[] {
-  const paidByPair = new Map<string, number>()
-  const recordedDebtByPair = new Map<string, number>()
-  for (const settlement of settlements) {
-    if (!isCompleted(settlement)) continue
-    const key = `${settlement.from_person_id}||${settlement.to_person_id}`
-    paidByPair.set(key, (paidByPair.get(key) ?? 0) + settlement.amount)
-    recordedDebtByPair.set(
-      key,
-      (recordedDebtByPair.get(key) ?? 0) + (settlement.original_debt_amount ?? settlement.amount),
-    )
-  }
-
-  const remaining: Debt[] = []
-  for (const debt of debts) {
-    const key = `${debt.from}||${debt.to}`
-    // A debt covered by the debt recorded at payment time stays settled even
-    // if the exchange rates changed afterwards.
-    const recorded = recordedDebtByPair.get(key) ?? 0
-    if (recorded >= debt.amount - Math.max(0.01, debt.amount * 0.005)) continue
-    const left = roundToCents(debt.amount - (paidByPair.get(key) ?? 0))
-    if (left > DEBT_THRESHOLD) remaining.push({ from: debt.from, to: debt.to, amount: left })
-  }
-  return remaining
+/**
+ * Whether the document carries the change times the drift tolerance needs
+ * (app migration 20261219120000: expenses[].updated_at,
+ * settlements[].created_at, deleted_expenses). Without them an expense edited
+ * or deleted after a payment looks like rate drift, so the caller falls back
+ * to the conservative path: absorb only when every balance is within 0.01.
+ * Production guest_get_trip did not send them yet when this was written.
+ */
+function changeTimesKnown(input: SettlementInput, counted: readonly GuestSettlement[]): boolean {
+  return (
+    input.deleted_expenses !== undefined &&
+    input.expenses.every((expense) => expense.updated_at !== undefined) &&
+    counted.every((settlement) => settlement.created_at !== undefined)
+  )
 }
 
-function applyCompletedPayments(balances: Amounts, settlements: readonly GuestSettlement[]): PersonBalance[] {
+/**
+ * The expense balances after the completed payments (Website port § 5; the
+ * app's balancesAfterPayments). A counted payment (completed, in the trip
+ * currency, between two current participants) adds its amount to the payer's
+ * balance and takes it from the receiver's, in id order. Exchange-rate drift
+ * after the payments is absorbed all or nothing: only when every person is
+ * within 0.01, or took part in a payment, changed no expense at or after
+ * their latest payment and is within 0.5% of their net rate-dependent
+ * balance. An unpaid debt or a new expense is never absorbed.
+ */
+export function balancesAfterPayments(
+  balances: Amounts,
+  exposure: Amounts,
+  lastChange: ChangeTimes,
+  input: SettlementInput,
+  now: number = Date.now(),
+): Amounts {
   const after = new Map(balances)
-  for (const settlement of settlements) {
-    if (!isCompleted(settlement)) continue
+  const current = new Set(
+    input.participants.filter((person) => person.name !== '').map((person) => person.id || person.name),
+  )
+  const counted = byId(input.settlements).filter(
+    (s) =>
+      isCompleted(s) &&
+      s.currency_code === input.trip.currency_code &&
+      current.has(s.from_person_id) &&
+      current.has(s.to_person_id),
+  )
+  const lastPayment = new Map<string, number>()
+  for (const settlement of counted) {
     const { from_person_id: from, to_person_id: to, amount } = settlement
-    if (after.has(from)) after.set(from, (after.get(from) ?? 0) + amount)
-    if (after.has(to)) after.set(to, (after.get(to) ?? 0) - amount)
+    after.set(from, (after.get(from) ?? 0) + amount)
+    after.set(to, (after.get(to) ?? 0) - amount)
+    // The payment's date, but never later than when it was recorded or than
+    // now (a wrong clock must not hide a later expense).
+    const times = [timeOf(settlement.payment_date), timeOf(settlement.created_at), now]
+    const paidAt = Math.min(...times.filter((t): t is number => t !== null))
+    for (const person of [from, to]) lastPayment.set(person, Math.max(lastPayment.get(person) ?? 0, paidAt))
   }
-  return [...after].map(([id, amount]) => ({ id, amount: roundToCents(amount) }))
+
+  const driftAllowed = changeTimesKnown(input, counted)
+  const isRateDrift = (id: string, remainder: number): boolean => {
+    if (Math.abs(remainder) <= DEBT_THRESHOLD) return true
+    if (!driftAllowed) return false
+    const paidAt = lastPayment.get(id)
+    if (paidAt === undefined) return false
+    if (lastChange.has(id)) {
+      const changed = lastChange.get(id) ?? null
+      if (changed === null || changed >= paidAt) return false
+    }
+    return Math.abs(remainder) <= Math.abs(exposure.get(id) ?? 0) * RATE_DRIFT_TOLERANCE
+  }
+
+  if (lastPayment.size > 0 && [...after].every(([id, remainder]) => isRateDrift(id, remainder))) {
+    for (const id of after.keys()) after.set(id, 0)
+  }
+  return after
 }
 
 export function computeSettlement(input: SettlementInput): SettlementResult {
-  const balances = calculateBalances(input)
-  const debtsBeforePayments = proportionalDebts(balances)
+  const { balances, exposure, lastChange } = calculateBalances(input)
+  const after = balancesAfterPayments(balances, exposure, lastChange, input)
+  const names = new Map<string, string>(input.participants.map((person) => [person.id, person.name]))
+  const nameOf = (id: string) => names.get(id) ?? id
   return {
     balances: [...balances].map(([id, amount]) => ({ id, amount })),
-    balancesAfterPayments: applyCompletedPayments(balances, input.settlements),
-    debtsBeforePayments,
-    debts: subtractCompletedSettlements(debtsBeforePayments, input.settlements),
+    balancesAfterPayments: [...after].map(([id, amount]) => ({ id, amount: roundToCents(amount) })),
+    debtsBeforePayments: fewestPayments(balances, nameOf),
+    debts: fewestPayments(after, nameOf),
   }
 }

@@ -39,6 +39,7 @@
         "split_details": null,
         "category": "food",
         "created_at": "2026-07-02T10:00:00Z",
+        "updated_at": "2026-07-02T10:00:00Z",
         "via_guest": false
       },
       {
@@ -57,6 +58,7 @@
         "split_details": null,
         "category": "food",
         "created_at": "2026-07-02T10:00:00Z",
+        "updated_at": "2026-07-02T10:00:00Z",
         "via_guest": false
       },
       {
@@ -75,10 +77,12 @@
         "split_details": null,
         "category": "food",
         "created_at": "2026-07-02T10:00:00Z",
+        "updated_at": "2026-07-02T10:00:00Z",
         "via_guest": false
       }
     ],
-    "settlements": []
+    "settlements": [],
+    "deleted_expenses": []
   },
   "expected": {
     "balances": {
@@ -88,26 +92,26 @@
     },
     "debts_before_settlements": [
       {
-        "from": "p-bob",
-        "to": "p-alice",
-        "amount": 26.67666666666667
-      },
-      {
         "from": "p-carol",
         "to": "p-alice",
-        "amount": 36.63666666666667
+        "amount": 36.64
+      },
+      {
+        "from": "p-bob",
+        "to": "p-alice",
+        "amount": 26.67
       }
     ],
     "debts": [
       {
-        "from": "p-bob",
-        "to": "p-alice",
-        "amount": 26.68
-      },
-      {
         "from": "p-carol",
         "to": "p-alice",
         "amount": 36.64
+      },
+      {
+        "from": "p-bob",
+        "to": "p-alice",
+        "amount": 26.67
       }
     ]
   }
