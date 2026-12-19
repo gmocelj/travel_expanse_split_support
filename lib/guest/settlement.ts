@@ -15,6 +15,11 @@
 //   participant id (an app-made expense naming nobody in the trip) is left
 //   out; the app would key it by the bare name. The page lists it and says
 //   that it is not counted;
+// - a row's people are its participant_ids as sent; the app ignores a stored id
+//   when the row's name belongs to a different current participant (a stale
+//   id). split_details keys do follow the app (T59 F2, `splitDetailsKeys`),
+//   except a stale key that guest_get_trip already turned into the id of a
+//   deleted participant with that name: it is not counted here;
 // - an expense in another currency uses its stored exchange_rate
 //   (CurrencyConversionService.getConvertedExpenses). Without a stored rate the
 //   app would ask for a live or fallback rate; a guest page has none, so the
@@ -138,20 +143,70 @@ function calculateSplitAmounts(
   return filtered
 }
 
-function splitExpense(
+/** Maps split_details keys to balance keys (the app's _PersonKeyResolver). */
+interface KeyResolver {
+  /**
+   * The key of a person stored as [name] next to [id] (the app's keyOf): the
+   * id of a current participant, unless the name belongs to another current
+   * participant; otherwise by name.
+   */
+  keyOf(name: string, id: string | undefined): string
+}
+
+function keyResolver(participants: SettlementInput['participants']): KeyResolver {
+  const keyByName = new Map<string, string>()
+  const nameByKey = new Map<string, string>()
+  for (const person of participants) {
+    if (person.name === '') continue
+    const key = person.id === '' ? person.name : person.id
+    keyByName.set(person.name, key)
+    nameByKey.set(key, person.name)
+  }
+  // A current participant's name first; anything else is its own key.
+  const resolveName = (name: string) => keyByName.get(name) ?? name
+  const isKnown = (name: string) => keyByName.has(name) || nameByKey.has(name)
+  return {
+    keyOf(name, id) {
+      if (id !== undefined && id !== '' && nameByKey.has(id) && (nameByKey.get(id) === name || !isKnown(name))) {
+        return id
+      }
+      return name.trim() === '' && id !== undefined ? id : resolveName(name)
+    },
+  }
+}
+
+/**
+ * split_details keyed by balance keys (the app's splitDetailsKeys, T59 F2).
+ * A key that is one of the row's participant_names resolves with the id at
+ * the same position of participant_ids (when both have the same length), so a
+ * name renamed on another phone, or a guest's old display name, still charges
+ * the person whose id is in the row. Other keys (ids from the server, or old
+ * rows' display names) resolve by name.
+ */
+function splitDetailsKeys(
+  details: Map<string, unknown>,
   expense: CountedExpense,
-  amount: number,
-  resolveKey: (name: string) => string,
-): Amounts {
+  resolver: KeyResolver,
+): Map<string, unknown> {
+  const names = expense.participant_names ?? []
+  const ids = expense.participant_ids
+  const idByRowName = new Map<string, string>()
+  if (names.length === ids.length) {
+    names.forEach((name, i) => {
+      if (!idByRowName.has(name)) idByRowName.set(name, ids[i])
+    })
+  }
+  return new Map([...details].map(([key, value]) => [resolver.keyOf(key, idByRowName.get(key)), value]))
+}
+
+function splitExpense(expense: CountedExpense, amount: number, resolver: KeyResolver): Amounts {
   const keys = expense.participant_ids
   if (expense.split_type === 'equal') return equalSplit(amount, keys)
 
   const parsed = parseSplitDetails(expense.split_details)
   const details =
     parsed === 'malformed' ? new Map<string, unknown>(keys.map((key) => [key, amount / keys.length])) : parsed
-  // Details may be keyed by display name (old rows); translate to ids.
-  const translated = new Map<string, unknown>([...details].map(([key, value]) => [resolveKey(key), value]))
-  return calculateSplitAmounts(amount, expense.split_type, translated, keys)
+  return calculateSplitAmounts(amount, expense.split_type, splitDetailsKeys(details, expense, resolver), keys)
 }
 
 /** Save or deletion time in ms; null when missing or unreadable (unknown). */
@@ -210,14 +265,11 @@ function calculateBalances(input: SettlementInput): Balances {
   const balance: Amounts = new Map()
   const exposure: Amounts = new Map()
   const lastChange: ChangeTimes = new Map()
-  const keyByName = new Map<string, string>()
   for (const person of input.participants) {
     if (person.name === '') continue
-    const key = person.id === '' ? person.name : person.id
-    keyByName.set(person.name, key)
-    balance.set(key, 0)
+    balance.set(person.id === '' ? person.name : person.id, 0)
   }
-  const resolveKey = (name: string) => keyByName.get(name) ?? name
+  const resolver = keyResolver(input.participants)
   const tripCurrency = input.trip.currency_code
 
   // Summed in id order, so the cents never depend on the order the rows
@@ -227,7 +279,7 @@ function calculateBalances(input: SettlementInput): Balances {
     const paidBy = expense.payer_id
     if (paidBy.trim() === '' || amount === 0 || expense.participant_ids.length === 0) continue
 
-    const individual = splitExpense(expense, amount, resolveKey)
+    const individual = splitExpense(expense, amount, resolver)
     const exposed = isRateDependent(expense, tripCurrency)
     const add = (person: string, change: number) => {
       balance.set(person, (balance.get(person) ?? 0) + change)
