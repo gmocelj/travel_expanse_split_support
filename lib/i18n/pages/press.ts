@@ -22,7 +22,7 @@ export const pressTexts: Record<Locale, PressTexts> = {
     long: [
       'Trevvy helps groups keep track of shared costs. You add the people and the expenses; Trevvy shows who owes whom and suggests the fewest payments to settle up. Expenses can be split equally, by percentage, by exact amounts or by shares, in more than 150 currencies, and the app works offline.',
       'The organiser can send a guest link: friends open it in a browser, see the balances, add an expense and mark a payment as paid, with no app and no account. To settle up, Trevvy shows a bank payment QR code for a debt; the Serbian IPS QR has been tested with a bank app.',
-      'With Premium or a Trip Pass, the fiscal QR code on receipts from Croatia, Montenegro, Serbia, Republika Srpska and Slovenia fills in the expense. Trevvy is free to download, has no ads and is available in seven languages.',
+      'With Premium or a Trip Pass, the fiscal QR code on receipts from Croatia, Serbia, Republika Srpska and Slovenia fills in the expense. Trevvy is free to download, has no ads and is available in seven languages.',
     ],
     factsTitle: 'Key facts',
     facts: [
@@ -59,7 +59,7 @@ export const pressTexts: Record<Locale, PressTexts> = {
     long: [
       'Trevvy pomaže društvu da prati zajedničke troškove. Dodaš ljude i troškove, a Trevvy pokaže ko kome duguje i predloži najmanji broj uplata za izmirenje. Troškovi se dele na jednake delove, procentualno, tačnim iznosima ili po udelima, u preko 150 valuta, a aplikacija radi i bez interneta.',
       'Organizator može da pošalje link za goste: prijatelji ga otvore u pregledaču, vide stanje, dodaju trošak i označe uplatu, bez aplikacije i bez naloga. Za izmirenje Trevvy prikaže QR kod za plaćanje duga; IPS QR je proveren sa aplikacijom banke.',
-      'Uz Premium ili Trip Pass, fiskalni QR kod sa računa iz Srbije, Hrvatske, Crne Gore, Republike Srpske i Slovenije popuni trošak. Trevvy se besplatno preuzima, nema reklama i dostupan je na sedam jezika.',
+      'Uz Premium ili Trip Pass, fiskalni QR kod sa računa iz Srbije, Hrvatske, Republike Srpske i Slovenije popuni trošak. Trevvy se besplatno preuzima, nema reklama i dostupan je na sedam jezika.',
     ],
     factsTitle: 'Ključne činjenice',
     facts: [
@@ -96,7 +96,7 @@ export const pressTexts: Record<Locale, PressTexts> = {
     long: [
       'Trevvy pomaže društvu pratiti zajedničke troškove. Dodaš ljude i troškove, a Trevvy pokaže tko kome duguje i predloži najmanji broj uplata za podmirenje. Troškovi se dijele na jednake dijelove, postotno, točnim iznosima ili po udjelima, u više od 150 valuta, a aplikacija radi i bez interneta.',
       'Organizator može poslati poveznicu za goste: prijatelji je otvore u pregledniku, vide stanje, dodaju trošak i označe uplatu, bez aplikacije i bez korisničkog računa. Za podmirenje Trevvy prikaže QR kod za plaćanje duga; srpski IPS QR provjeren je s aplikacijom banke.',
-      'Uz Premium ili Trip Pass fiskalni QR kod s računa iz Hrvatske, Crne Gore, Srbije, Republike Srpske i Slovenije ispuni trošak. Trevvy se besplatno preuzima, nema oglasa i dostupan je na sedam jezika.',
+      'Uz Premium ili Trip Pass fiskalni QR kod s računa iz Hrvatske, Srbije, Republike Srpske i Slovenije ispuni trošak. Trevvy se besplatno preuzima, nema oglasa i dostupan je na sedam jezika.',
     ],
     factsTitle: 'Ključne činjenice',
     facts: [
@@ -133,7 +133,7 @@ export const pressTexts: Record<Locale, PressTexts> = {
     long: [
       'Trevvy pomaže društvu da prati zajedničke troškove. Dodaš ljude i troškove, a Trevvy pokaže ko kome duguje i predloži najmanji broj uplata za izmirenje. Troškovi se dijele na jednake dijelove, procentualno, tačnim iznosima ili po udjelima, u više od 150 valuta, a aplikacija radi i bez interneta.',
       'Organizator može poslati link za goste: prijatelji ga otvore u pregledniku, vide stanje, dodaju trošak i označe uplatu, bez aplikacije i bez naloga. Za izmirenje Trevvy prikaže QR kod za plaćanje duga; srpski IPS QR je provjeren s aplikacijom banke.',
-      'Uz Premium ili Trip Pass, fiskalni QR kod s računa iz Republike Srpske, Srbije, Hrvatske, Crne Gore i Slovenije popuni trošak. Trevvy se besplatno preuzima, nema reklama i dostupan je na sedam jezika.',
+      'Uz Premium ili Trip Pass, fiskalni QR kod s računa iz Republike Srpske, Srbije, Hrvatske i Slovenije popuni trošak. Trevvy se besplatno preuzima, nema reklama i dostupan je na sedam jezika.',
     ],
     factsTitle: 'Ključne činjenice',
     facts: [
@@ -170,7 +170,7 @@ export const pressTexts: Record<Locale, PressTexts> = {
     long: [
       'Trevvy помогает компании следить за общими расходами. Вы добавляете людей и расходы, а Trevvy показывает, кто кому должен, и предлагает минимальное число платежей для расчёта. Расходы делятся поровну, в процентах, точными суммами или по долям, более чем в 150 валютах, а приложение работает без интернета.',
       'Организатор может отправить гостевую ссылку: друзья открывают её в браузере, видят баланс, добавляют расход и отмечают платёж без приложения и без аккаунта. Для расчёта Trevvy показывает QR-код для оплаты долга; сербский IPS QR проверен в банковском приложении.',
-      'С Premium или Trip Pass фискальный QR-код чеков из Хорватии, Черногории, Сербии, Республики Сербской и Словении заполняет расход. Trevvy можно скачать бесплатно, в нём нет рекламы, и он доступен на семи языках.',
+      'С Premium или Trip Pass фискальный QR-код чеков из Хорватии, Сербии, Республики Сербской и Словении заполняет расход. Trevvy можно скачать бесплатно, в нём нет рекламы, и он доступен на семи языках.',
     ],
     factsTitle: 'Ключевые факты',
     facts: [
@@ -207,7 +207,7 @@ export const pressTexts: Record<Locale, PressTexts> = {
     long: [
       'Trevvy hilft Gruppen, gemeinsame Kosten im Blick zu behalten. Du fügst Personen und Ausgaben hinzu; Trevvy zeigt, wer wem was schuldet, und schlägt die wenigsten Zahlungen zum Ausgleich vor. Ausgaben lassen sich gleichmäßig, nach Prozent, nach festen Beträgen oder nach Anteilen aufteilen, in mehr als 150 Währungen, und die App funktioniert offline.',
       'Wer organisiert, kann einen Gast-Link schicken: Freunde öffnen ihn im Browser, sehen den Stand, tragen eine Ausgabe ein und markieren eine Zahlung, ohne App und ohne Konto. Zum Abrechnen zeigt Trevvy einen Zahlungs-QR-Code für eine Schuld; der serbische IPS-QR ist mit einer Banking-App getestet.',
-      'Mit Premium oder einem Trip Pass füllt der Fiskal-QR-Code auf Belegen aus Kroatien, Montenegro, Serbien, der Republika Srpska und Slowenien die Ausgabe aus. Trevvy ist kostenlos erhältlich, werbefrei und in sieben Sprachen verfügbar.',
+      'Mit Premium oder einem Trip Pass füllt der Fiskal-QR-Code auf Belegen aus Kroatien, Serbien, der Republika Srpska und Slowenien die Ausgabe aus. Trevvy ist kostenlos erhältlich, werbefrei und in sieben Sprachen verfügbar.',
     ],
     factsTitle: 'Fakten',
     facts: [
@@ -244,7 +244,7 @@ export const pressTexts: Record<Locale, PressTexts> = {
     long: [
       'Trevvy ayuda a los grupos a llevar los gastos comunes. Añades a las personas y los gastos; Trevvy muestra quién debe a quién y propone el menor número de pagos para ajustar cuentas. Los gastos se dividen a partes iguales, por porcentajes, por importes exactos o por partes, en más de 150 monedas, y la app funciona sin conexión.',
       'Quien organiza puede enviar un enlace para invitados: los amigos lo abren en el navegador, ven el saldo, añaden un gasto y marcan un pago, sin app y sin cuenta. Para ajustar cuentas, Trevvy muestra un código QR de pago para una deuda; el QR IPS de Serbia se ha probado con una app bancaria.',
-      'Con Premium o un Trip Pass, el código QR fiscal de tickets de Croacia, Montenegro, Serbia, la República Srpska y Eslovenia rellena el gasto. Trevvy se descarga gratis, no tiene anuncios y está disponible en siete idiomas.',
+      'Con Premium o un Trip Pass, el código QR fiscal de tickets de Croacia, Serbia, la República Srpska y Eslovenia rellena el gasto. Trevvy se descarga gratis, no tiene anuncios y está disponible en siete idiomas.',
     ],
     factsTitle: 'Datos clave',
     facts: [

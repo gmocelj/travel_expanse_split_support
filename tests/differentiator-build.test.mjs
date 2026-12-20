@@ -113,7 +113,7 @@ test('scan-receipts: the country table reuses the landing country texts', async 
   for (const locale of Object.keys(HTML_LANG)) {
     const { [locale]: d } = await import(`../lib/i18n/dictionaries/${locale}.ts`)
     const html = readOut(pathOf(locale, 'scan-receipts')).replaceAll('&#x27;', "'")
-    for (const code of ['HR', 'ME', 'RS', 'BA', 'SI']) {
+    for (const code of ['HR', 'RS', 'BA', 'SI']) {
       assert.ok(html.includes(d.countries.details[code]), `${locale}: ${code} details`)
     }
   }

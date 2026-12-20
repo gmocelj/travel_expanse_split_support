@@ -97,11 +97,10 @@ export const hr: Dictionary = {
     eyebrow: 'Skeniranje QR računa',
     title: "Formati fiskalnih QR računa",
     subtitle:
-      "Iznos, datum i valuta čitaju se iz fiskalnog QR koda u Hrvatskoj, Crnoj Gori, Srbiji i Republici Srpskoj (BiH). U Sloveniji se datum čita iz QR koda bez interneta, a naziv tvrtke uz internet. Što se popunjava, ovisi o državi.",
+      "Iznos, datum i valuta čitaju se iz fiskalnog QR koda u Hrvatskoj, Srbiji i Republici Srpskoj (BiH). U Sloveniji se datum čita iz QR koda bez interneta, a naziv tvrtke uz internet. Što se popunjava, ovisi o državi.",
     footnote: "Račune iz Federacije BiH i drugih država možeš skenirati pomoću OCR-a. Rezultat ovisi o kvaliteti slike, jeziku i rasporedu teksta. U Sloveniji iznos upisuješ ručno. Za naziv trgovine ili tvrtke treba internet.",
     details: {
       HR: "Iznos, datum i valuta čitaju se iz QR koda. Radi bez interneta.",
-      ME: "Iznos, datum i valuta čitaju se iz QR koda. Radi bez interneta.",
       RS: "Iznos, datum i valuta čitaju se bez interneta. Naziv trgovine dodaje se kad si na mreži.",
       BA: "Republika Srpska: iznos, datum i valuta bez interneta, naziv trgovine uz internet. Federacija BiH: OCR ispisanog računa.",
       SI: "Datum se čita iz QR koda bez interneta, a naziv tvrtke dodaje se kad si na mreži. Slovenski QR kod nema iznos pa ga upisuješ sam.",
@@ -236,7 +235,7 @@ export const hr: Dictionary = {
       {
         question: 'Iz kojih zemalja mogu skenirati fiskalne račune?',
         answer:
-          "Fiskalni QR kod čita se u Hrvatskoj i Crnoj Gori (iznos, datum i valuta, bez interneta), u Srbiji i Republici Srpskoj u BiH (iznos, datum i valuta bez interneta; naziv trgovine dodaje se kad si na mreži) i u Sloveniji (datum bez interneta, naziv tvrtke uz internet; iznos nije u slovenskom QR kodu pa ga upisuješ ručno). Račune iz Federacije BiH i drugih država možeš skenirati pomoću OCR-a. Rezultat OCR-a ovisi o kvaliteti slike, jeziku i rasporedu teksta.",
+          "Fiskalni QR kod čita se u Hrvatskoj (iznos, datum i valuta, bez interneta), u Srbiji i Republici Srpskoj u BiH (iznos, datum i valuta bez interneta; naziv trgovine dodaje se kad si na mreži) i u Sloveniji (datum bez interneta, naziv tvrtke uz internet; iznos nije u slovenskom QR kodu pa ga upisuješ ručno). Račune iz Federacije BiH i drugih država možeš skenirati pomoću OCR-a. Rezultat OCR-a ovisi o kvaliteti slike, jeziku i rasporedu teksta.",
       },
       {
         question: 'Podržava li Trevvy više valuta?',

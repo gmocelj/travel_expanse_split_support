@@ -25,8 +25,11 @@ export type CountryKey =
   | 'EG' | 'HU' | 'IN' | 'IT' | 'KE' | 'KR' | 'MX' | 'PT' | 'RO'
   | 'RU' | 'SA' | 'RS' | 'SK' | 'SI' | 'ES' | 'TW' | 'TH' | 'UA' | 'BA' | 'ME'
 
-/** Countries whose fiscal QR codes the app reads. */
-export type QrCountryKey = 'HR' | 'ME' | 'RS' | 'BA' | 'SI'
+/**
+ * Countries whose fiscal QR codes the site advertises. Montenegro (ME) is
+ * left out until 10 real receipts pass (app task T72); the app still reads it.
+ */
+export type QrCountryKey = 'HR' | 'RS' | 'BA' | 'SI'
 
 /** All text of the landing page in one language. */
 export type Dictionary = {
