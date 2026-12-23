@@ -10,15 +10,41 @@
 //
 // Differences, on purpose:
 // - keys are participant ids (the guest document always has them), the app
-//   keys by display name at the end;
+//   keys by display name at the end; a removed person (an id that is no
+//   current participant next to a name nobody has) keeps the id, where the
+//   app keys them by the stored name;
 // - an expense whose payer or a participant the server could not resolve to a
 //   participant id (an app-made expense naming nobody in the trip) is left
 //   out; the app would key it by the bare name. The page lists it and says
 //   that it is not counted;
+// - a split_details key follows the app (T59 F2, `splitDetailsKeys`), except a
+//   stale key that guest_get_trip already turned into the id of a deleted
+//   participant with that name: it is not counted here;
+// - a row's names are matched to the participants' names as the page gets
+//   them (the display name when set); the app also knows the plain name of a
+//   participant with a display name, so a stale id next to that plain name
+//   is kept here and ignored there;
 // - an expense in another currency uses its stored exchange_rate
-//   (CurrencyConversionService.getConvertedExpenses). Without a stored rate the
-//   app would ask for a live or fallback rate; a guest page has none, so the
-//   original amount is used, as the app does when conversion fails;
+//   (CurrencyConversionService.convertExpense). Without a stored rate the app
+//   would use a live or fallback rate; a guest page has none, so the original
+//   amount is used, as the app does when conversion fails, and the expense
+//   counts as rate exposure. A rate tagged (exchange_rate_currency) for a
+//   previous trip currency needs the app's device rate onward: such an
+//   expense is left out until a phone re-derives the rate (`isRatePending`,
+//   owner decision 2026-12-23);
+// - a payment counts only in the trip currency or with a stored rate for it
+//   (T64, `paymentInTripCurrency`); the app never counts a payment with a
+//   device rate either, so here the two agree;
+// - people are resolved and labelled in lib/guest/person-keys.ts (the app's
+//   _PersonKeyResolver and personLabelsById, T66). A key that comes out twice
+//   for one row is spread over the people sharing the name also when the row
+//   has paired ids, as the app does since T66b: the same id twice
+//   (guest_get_trip turns an id-less row's names into the first such
+//   person's id), a removed id next to a current participant's name, or a
+//   stale id next to another participant's name. A key that still repeats
+//   (fewer people with the name than occurrences) is one person in the
+//   expense: every split mode uses the distinct keys, so the balances sum
+//   to zero (app T66b);
 // - an older server (before app migration 20261219120000) sends no
 //   expenses[].updated_at, settlements[].created_at or deleted_expenses. Then
 //   an edit or a deletion after a payment cannot be told apart from exchange
@@ -26,6 +52,7 @@
 //   when every balance after the payments is within 0.01 (see
 //   `changeTimesKnown`). This can show a small difference the app hides; it
 //   never hides a debt.
+import { dartTrim, keyResolver, type KeyResolver } from './person-keys.ts'
 import type { GuestExpense, GuestSettlement, SettlementInput } from './types.ts'
 
 export interface PersonBalance {
@@ -49,6 +76,10 @@ export interface SettlementResult {
   debtsBeforePayments: Debt[]
   /** Fewest payments still owed after the completed payments. */
   debts: Debt[]
+  /** Expenses left out until a phone re-derives their rate ([isRatePending]). */
+  ratePendingExpenses: number
+  /** Keys of the people (payer and participants) of those expenses. */
+  ratePendingPeople: string[]
 }
 
 type Amounts = Map<string, number>
@@ -70,10 +101,55 @@ function roundToCents(amount: number): number {
   return (scaled < 0 ? -Math.round(-scaled) : Math.round(scaled)) / 100
 }
 
+/** A usable exchange rate (a finite number above 0), else null (the app's validExchangeRate). */
+function validRate(value: number | null | undefined): number | null {
+  return typeof value === 'number' && Number.isFinite(value) && value > 0 ? value : null
+}
+
+/**
+ * The stored rate that converts [row] to [tripCurrency]: valid, and tagged
+ * with the trip currency or untagged (`exchange_rate_currency`, T62 L-A; an
+ * older server sends no tag). A rate tagged with a previous trip currency
+ * would need this device's onward rate in the app; the page has none.
+ */
+function storedRateFor(
+  row: { exchange_rate?: number | null; exchange_rate_currency?: string | null },
+  tripCurrency: string,
+): number | null {
+  const rate = validRate(row.exchange_rate)
+  const tag = row.exchange_rate_currency ?? null
+  return rate === null || (tag !== null && tag !== tripCurrency) ? null : rate
+}
+
+/**
+ * An expense in another currency converted with its stored rate
+ * ([storedRateFor]); null when it is in the trip currency or has no rate
+ * the page can use. The expense list's "≈" amount and the balances both
+ * read this.
+ */
+export function expenseInTripCurrency(expense: GuestExpense, tripCurrency: string): number | null {
+  if (expense.currency_code === tripCurrency) return null
+  const rate = storedRateFor(expense, tripCurrency)
+  return rate === null ? null : expense.amount * rate
+}
+
 function convertedAmount(expense: GuestExpense, tripCurrency: string): number {
-  const rate = expense.exchange_rate
-  if (rate !== null && expense.currency_code !== tripCurrency) return expense.amount * rate
-  return expense.amount
+  return expenseInTripCurrency(expense, tripCurrency) ?? expense.amount
+}
+
+/**
+ * What a payment counts as in the trip currency (the app's
+ * amountInTripCurrency, T64): its amount in the trip currency; in another
+ * currency `amount × exchange_rate` with a stored rate for the trip
+ * currency ([storedRateFor]), not rounded; otherwise null (it counts
+ * nowhere: never with a device rate, so the app and the page agree). An
+ * older server sends no payment rate: such a payment counts nowhere, as
+ * before.
+ */
+export function paymentInTripCurrency(settlement: GuestSettlement, tripCurrency: string): number | null {
+  if (settlement.currency_code === tripCurrency) return settlement.amount
+  const rate = storedRateFor(settlement, tripCurrency)
+  return rate === null ? null : settlement.amount * rate
 }
 
 function equalSplit(total: number, keys: readonly string[]): Amounts {
@@ -138,20 +214,42 @@ function calculateSplitAmounts(
   return filtered
 }
 
+/**
+ * split_details keyed by balance keys (the app's splitDetailsKeys, T59 F2).
+ * A key that is one of the row's participant_names resolves with the id at
+ * the same position of participant_ids (when both have the same length), so a
+ * name renamed on another phone, or a guest's old display name, still charges
+ * the person whose id is in the row. Other keys (ids from the server, or old
+ * rows' display names) resolve by name.
+ */
+function splitDetailsKeys(
+  details: Map<string, unknown>,
+  expense: CountedExpense,
+  resolver: KeyResolver,
+): Map<string, unknown> {
+  const names = expense.participant_names ?? []
+  const ids = expense.participant_ids
+  const idByRowName = new Map<string, string>()
+  if (names.length === ids.length) {
+    names.forEach((name, i) => {
+      if (!idByRowName.has(name)) idByRowName.set(name, ids[i])
+    })
+  }
+  return new Map([...details].map(([key, value]) => [resolver.keyOf(key, idByRowName.get(key)), value]))
+}
+
 function splitExpense(
   expense: CountedExpense,
   amount: number,
-  resolveKey: (name: string) => string,
+  keys: readonly string[],
+  resolver: KeyResolver,
 ): Amounts {
-  const keys = expense.participant_ids
   if (expense.split_type === 'equal') return equalSplit(amount, keys)
 
   const parsed = parseSplitDetails(expense.split_details)
   const details =
     parsed === 'malformed' ? new Map<string, unknown>(keys.map((key) => [key, amount / keys.length])) : parsed
-  // Details may be keyed by display name (old rows); translate to ids.
-  const translated = new Map<string, unknown>([...details].map(([key, value]) => [resolveKey(key), value]))
-  return calculateSplitAmounts(amount, expense.split_type, translated, keys)
+  return calculateSplitAmounts(amount, expense.split_type, splitDetailsKeys(details, expense, resolver), keys)
 }
 
 /** Save or deletion time in ms; null when missing or unreadable (unknown). */
@@ -199,35 +297,71 @@ interface Balances {
   exposure: Amounts
   /** Latest save or deletion time of an expense each person is in. */
   lastChange: ChangeTimes
+  /** How many expenses were left out because their rate is pending. */
+  ratePendingExpenses: number
+  /** People of those expenses. */
+  ratePendingPeople: Set<string>
 }
 
-/** Converted 1:1 on the page and at today's rate in the app: may drift. */
+/**
+ * An expense in another currency whose stored rate converts to a previous
+ * trip currency (its exchange_rate_currency tag is not the trip's; T62 L-A).
+ * The app converts it on with the device's rate until a phone re-derives the
+ * rate; the page has no device rate, so it lists the expense with a note and
+ * leaves it out of balances and debts (owner decision 2026-12-23: a guest
+ * never sees a wrong amount). An older server sends no tag: never pending.
+ */
+export function isRatePending(expense: GuestExpense, tripCurrency: string): boolean {
+  if (expense.currency_code === tripCurrency) return false
+  const tag = expense.exchange_rate_currency ?? null
+  return validRate(expense.exchange_rate) !== null && tag !== null && tag !== tripCurrency
+}
+
+/**
+ * Converted 1:1 on the page and at today's rate in the app: may drift (the
+ * app's _isRateDependent). Another currency without a usable stored rate,
+ * or with one tagged for a previous trip currency (T62 verifier L-B).
+ */
 function isRateDependent(expense: GuestExpense, tripCurrency: string): boolean {
-  return expense.currency_code !== tripCurrency && expense.exchange_rate === null
+  return expense.currency_code !== tripCurrency && storedRateFor(expense, tripCurrency) === null
 }
 
 function calculateBalances(input: SettlementInput): Balances {
   const balance: Amounts = new Map()
   const exposure: Amounts = new Map()
   const lastChange: ChangeTimes = new Map()
-  const keyByName = new Map<string, string>()
-  for (const person of input.participants) {
-    if (person.name === '') continue
-    const key = person.id === '' ? person.name : person.id
-    keyByName.set(person.name, key)
-    balance.set(key, 0)
-  }
-  const resolveKey = (name: string) => keyByName.get(name) ?? name
+  const resolver = keyResolver(input.participants)
+  for (const key of resolver.participantKeys) balance.set(key, 0)
   const tripCurrency = input.trip.currency_code
 
   // Summed in id order, so the cents never depend on the order the rows
   // arrive in (the server sends them newest first).
+  const ratePendingPeople = new Set<string>()
+  let ratePendingExpenses = 0
   for (const expense of byId(input.expenses.filter(isCounted))) {
+    if (isRatePending(expense, tripCurrency)) {
+      // Left out, but its people may still owe or be owed more: their
+      // balances are never treated as settled by drift (unknown change time).
+      ratePendingExpenses++
+      const payer = resolver.keyOf(expense.payer_name ?? '', expense.payer_id)
+      const people = [payer, ...resolver.keysOf(expense.participant_names ?? [], expense.participant_ids)]
+      for (const person of people) {
+        if (dartTrim(person) === '') continue
+        ratePendingPeople.add(person)
+        noteChange(lastChange, person, null)
+      }
+      continue
+    }
     const amount = convertedAmount(expense, tripCurrency)
-    const paidBy = expense.payer_id
-    if (paidBy.trim() === '' || amount === 0 || expense.participant_ids.length === 0) continue
+    const paidBy = resolver.keyOf(expense.payer_name ?? '', expense.payer_id)
+    if (dartTrim(paidBy) === '' || amount === 0) continue
+    // Each person once (app T66b): a key that still repeats after the spread
+    // (one Ana named twice) is one person in the expense, and every split
+    // builds its map from these keys, so the shares add up to the amount.
+    const keys = [...new Set(resolver.keysOf(expense.participant_names ?? [], expense.participant_ids))]
+    if (keys.length === 0) continue
 
-    const individual = splitExpense(expense, amount, resolveKey)
+    const individual = splitExpense(expense, amount, keys, resolver)
     const exposed = isRateDependent(expense, tripCurrency)
     const add = (person: string, change: number) => {
       balance.set(person, (balance.get(person) ?? 0) + change)
@@ -245,15 +379,17 @@ function calculateBalances(input: SettlementInput): Balances {
     if (!individual.has(paidBy)) add(paidBy, amount)
   }
 
-  // A deletion is a change for the people of the deleted expense.
+  // A deletion is a change for the people of the deleted expense, keyed by
+  // the same resolver as every other row (the app's _addDeletions). The
+  // server sends ids only, so each id is its own key.
   const currentIds = new Set(input.expenses.map((expense) => expense.id))
   for (const row of input.deleted_expenses ?? []) {
     if (currentIds.has(row.id)) continue
     const time = timeOf(row.updated_at)
-    const people = new Set([row.payer_id, ...row.participant_ids])
-    for (const person of people) if (person !== null && person !== '') noteChange(lastChange, person, time)
+    const people = new Set([resolver.keyOf('', row.payer_id), ...resolver.keysOf([], row.participant_ids)])
+    for (const person of people) if (person !== '') noteChange(lastChange, person, time)
   }
-  return { balances: balance, exposure, lastChange }
+  return { balances: balance, exposure, lastChange, ratePendingExpenses, ratePendingPeople }
 }
 
 const DEBT_THRESHOLD = 0.01
@@ -347,6 +483,11 @@ function isCompleted(settlement: GuestSettlement): boolean {
   return (settlement.status ?? 'completed') === 'completed'
 }
 
+/** Whether a payment changes the balances (the app's countsPayment): completed and counted in the trip currency. */
+export function countsPayment(settlement: GuestSettlement, tripCurrency: string): boolean {
+  return isCompleted(settlement) && paymentInTripCurrency(settlement, tripCurrency) !== null
+}
+
 /**
  * Whether the document carries the change times the drift tolerance needs
  * (app migration 20261219120000: expenses[].updated_at,
@@ -365,8 +506,9 @@ function changeTimesKnown(input: SettlementInput, counted: readonly GuestSettlem
 
 /**
  * The expense balances after the completed payments (Website port § 5; the
- * app's balancesAfterPayments). A counted payment (completed, in the trip
- * currency, between two current participants) adds its amount to the payer's
+ * app's balancesAfterPayments). A counted payment ([countsPayment]: completed,
+ * in the trip currency or with a stored rate for it, T64; between two current
+ * participants) adds what it counts as ([paymentInTripCurrency]) to the payer's
  * balance and takes it from the receiver's, in id order. Exchange-rate drift
  * after the payments is absorbed all or nothing: only when every person is
  * within 0.01, or took part in a payment, changed no expense at or after
@@ -381,19 +523,15 @@ export function balancesAfterPayments(
   now: number = Date.now(),
 ): Amounts {
   const after = new Map(balances)
-  const current = new Set(
-    input.participants.filter((person) => person.name !== '').map((person) => person.id || person.name),
-  )
+  const current = new Set(keyResolver(input.participants).participantKeys)
+  const tripCurrency = input.trip.currency_code
   const counted = byId(input.settlements).filter(
-    (s) =>
-      isCompleted(s) &&
-      s.currency_code === input.trip.currency_code &&
-      current.has(s.from_person_id) &&
-      current.has(s.to_person_id),
+    (s) => countsPayment(s, tripCurrency) && current.has(s.from_person_id) && current.has(s.to_person_id),
   )
   const lastPayment = new Map<string, number>()
   for (const settlement of counted) {
-    const { from_person_id: from, to_person_id: to, amount } = settlement
+    const { from_person_id: from, to_person_id: to } = settlement
+    const amount = paymentInTripCurrency(settlement, tripCurrency) ?? 0
     after.set(from, (after.get(from) ?? 0) + amount)
     after.set(to, (after.get(to) ?? 0) - amount)
     // The payment's date, but never later than when it was recorded or than
@@ -423,7 +561,7 @@ export function balancesAfterPayments(
 }
 
 export function computeSettlement(input: SettlementInput): SettlementResult {
-  const { balances, exposure, lastChange } = calculateBalances(input)
+  const { balances, exposure, lastChange, ratePendingExpenses, ratePendingPeople } = calculateBalances(input)
   const after = balancesAfterPayments(balances, exposure, lastChange, input)
   const names = new Map<string, string>(input.participants.map((person) => [person.id, person.name]))
   const nameOf = (id: string) => names.get(id) ?? id
@@ -432,5 +570,7 @@ export function computeSettlement(input: SettlementInput): SettlementResult {
     balancesAfterPayments: [...after].map(([id, amount]) => ({ id, amount: roundToCents(amount) })),
     debtsBeforePayments: fewestPayments(balances, nameOf),
     debts: fewestPayments(after, nameOf),
+    ratePendingExpenses,
+    ratePendingPeople: [...ratePendingPeople],
   }
 }

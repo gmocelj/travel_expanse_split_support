@@ -9,7 +9,7 @@ export const receiptsTexts: Record<Locale, ReceiptsPageTexts> = {
     meta: {
       title: 'Scan fiscal receipts into shared expenses | Trevvy',
       description:
-        'Scan the fiscal QR code on receipts from Croatia, Montenegro, Serbia, Republika Srpska and Slovenia, or use OCR. Premium or Trip Pass.',
+        'Scan the fiscal QR code on receipts from Croatia, Serbia, Republika Srpska and Slovenia, or use OCR. Premium or Trip Pass.',
     },
     nav: 'Scan receipts',
     eyebrow: 'Receipt scanning',
@@ -52,7 +52,7 @@ export const receiptsTexts: Record<Locale, ReceiptsPageTexts> = {
       {
         question: 'Does scanning work offline?',
         answer:
-          'In Croatia and Montenegro, yes. In Serbia and Republika Srpska the amount, date and currency are read offline and the shop name is added when you are online. In Slovenia the date is read offline.',
+          'In Croatia, yes. In Serbia and Republika Srpska the amount, date and currency are read offline and the shop name is added when you are online. In Slovenia the date is read offline.',
       },
       {
         question: 'What about receipts from other countries?',
@@ -73,7 +73,7 @@ export const receiptsTexts: Record<Locale, ReceiptsPageTexts> = {
     meta: {
       title: 'Skeniranje fiskalnih računa za podelu troškova | Trevvy',
       description:
-        'Skeniraj fiskalni QR kod sa računa iz Srbije, Hrvatske, Crne Gore, Republike Srpske i Slovenije ili koristi OCR. Premium ili Trip Pass.',
+        'Skeniraj fiskalni QR kod sa računa iz Srbije, Hrvatske, Republike Srpske i Slovenije ili koristi OCR. Premium ili Trip Pass.',
     },
     nav: 'Skeniranje računa',
     eyebrow: 'Skeniranje računa',
@@ -116,7 +116,7 @@ export const receiptsTexts: Record<Locale, ReceiptsPageTexts> = {
       {
         question: 'Da li skeniranje radi bez interneta?',
         answer:
-          'U Hrvatskoj i Crnoj Gori da. U Srbiji i Republici Srpskoj iznos, datum i valuta se čitaju bez interneta, a naziv prodavnice se dodaje kad si na mreži. U Sloveniji se bez interneta čita datum.',
+          'U Hrvatskoj da. U Srbiji i Republici Srpskoj iznos, datum i valuta se čitaju bez interneta, a naziv prodavnice se dodaje kad si na mreži. U Sloveniji se bez interneta čita datum.',
       },
       {
         question: 'Šta sa računima iz drugih zemalja?',
@@ -137,7 +137,7 @@ export const receiptsTexts: Record<Locale, ReceiptsPageTexts> = {
     meta: {
       title: 'Skeniranje fiskalnih računa za podjelu troškova | Trevvy',
       description:
-        'Skeniraj fiskalni QR kod s računa iz Hrvatske, Crne Gore, Srbije, Republike Srpske i Slovenije ili koristi OCR. Premium ili Trip Pass.',
+        'Skeniraj fiskalni QR kod s računa iz Hrvatske, Srbije, Republike Srpske i Slovenije ili koristi OCR. Premium ili Trip Pass.',
     },
     nav: 'Skeniranje računa',
     eyebrow: 'Skeniranje računa',
@@ -180,7 +180,7 @@ export const receiptsTexts: Record<Locale, ReceiptsPageTexts> = {
       {
         question: 'Radi li skeniranje bez interneta?',
         answer:
-          'U Hrvatskoj i Crnoj Gori da. U Srbiji i Republici Srpskoj iznos, datum i valuta čitaju se bez interneta, a naziv trgovine dodaje se kad si na mreži. U Sloveniji se bez interneta čita datum.',
+          'U Hrvatskoj da. U Srbiji i Republici Srpskoj iznos, datum i valuta čitaju se bez interneta, a naziv trgovine dodaje se kad si na mreži. U Sloveniji se bez interneta čita datum.',
       },
       {
         question: 'A računi iz drugih zemalja?',
@@ -201,7 +201,7 @@ export const receiptsTexts: Record<Locale, ReceiptsPageTexts> = {
     meta: {
       title: 'Skeniranje fiskalnih računa i podjela troškova | Trevvy',
       description:
-        'Skeniraj fiskalni QR kod s računa iz Republike Srpske, Srbije, Hrvatske, Crne Gore i Slovenije ili koristi OCR. Premium ili Trip Pass.',
+        'Skeniraj fiskalni QR kod s računa iz Republike Srpske, Srbije, Hrvatske i Slovenije ili koristi OCR. Premium ili Trip Pass.',
     },
     nav: 'Skeniranje računa',
     eyebrow: 'Skeniranje računa',
@@ -244,7 +244,7 @@ export const receiptsTexts: Record<Locale, ReceiptsPageTexts> = {
       {
         question: 'Da li skeniranje radi bez interneta?',
         answer:
-          'U Hrvatskoj i Crnoj Gori da. U Republici Srpskoj i Srbiji iznos, datum i valuta se čitaju bez interneta, a naziv prodavnice se dodaje kad si na mreži. U Sloveniji se bez interneta čita datum.',
+          'U Hrvatskoj da. U Republici Srpskoj i Srbiji iznos, datum i valuta se čitaju bez interneta, a naziv prodavnice se dodaje kad si na mreži. U Sloveniji se bez interneta čita datum.',
       },
       {
         question: 'Šta s računima iz drugih zemalja?',
@@ -266,7 +266,7 @@ export const receiptsTexts: Record<Locale, ReceiptsPageTexts> = {
     meta: {
       title: 'Сканируйте фискальные чеки и делите расходы | Trevvy',
       description:
-        'Сканируйте фискальный QR-код чеков из Хорватии, Черногории, Сербии, Республики Сербской и Словении или используйте OCR. Premium или Trip Pass.',
+        'Сканируйте фискальный QR-код чеков из Хорватии, Сербии, Республики Сербской и Словении или используйте OCR. Premium или Trip Pass.',
     },
     nav: 'Сканирование чеков',
     eyebrow: 'Сканирование чеков',
@@ -309,7 +309,7 @@ export const receiptsTexts: Record<Locale, ReceiptsPageTexts> = {
       {
         question: 'Сканирование работает без интернета?',
         answer:
-          'В Хорватии и Черногории — да. В Сербии и Республике Сербской сумма, дата и валюта читаются без интернета, а название магазина добавляется в сети. В Словении без интернета читается дата.',
+          'В Хорватии — да. В Сербии и Республике Сербской сумма, дата и валюта читаются без интернета, а название магазина добавляется в сети. В Словении без интернета читается дата.',
       },
       {
         question: 'А чеки из других стран?',
@@ -329,7 +329,7 @@ export const receiptsTexts: Record<Locale, ReceiptsPageTexts> = {
     meta: {
       title: 'Kassenbelege scannen und Kosten teilen | Trevvy',
       description:
-        'Scanne den Fiskal-QR-Code auf Belegen aus Kroatien, Montenegro, Serbien, der Republika Srpska und Slowenien oder nutze OCR. Premium oder Trip Pass.',
+        'Scanne den Fiskal-QR-Code auf Belegen aus Kroatien, Serbien, der Republika Srpska und Slowenien oder nutze OCR. Premium oder Trip Pass.',
     },
     nav: 'Belege scannen',
     eyebrow: 'Belege scannen',
@@ -372,7 +372,7 @@ export const receiptsTexts: Record<Locale, ReceiptsPageTexts> = {
       {
         question: 'Funktioniert das Scannen offline?',
         answer:
-          'In Kroatien und Montenegro ja. In Serbien und der Republika Srpska werden Betrag, Datum und Währung offline gelesen, der Geschäftsname kommt online dazu. In Slowenien wird offline das Datum gelesen.',
+          'In Kroatien ja. In Serbien und der Republika Srpska werden Betrag, Datum und Währung offline gelesen, der Geschäftsname kommt online dazu. In Slowenien wird offline das Datum gelesen.',
       },
       {
         question: 'Und Belege aus anderen Ländern?',
@@ -393,7 +393,7 @@ export const receiptsTexts: Record<Locale, ReceiptsPageTexts> = {
     meta: {
       title: 'Escanea tickets fiscales y divide el gasto | Trevvy',
       description:
-        'Escanea el código QR fiscal de tickets de Croacia, Montenegro, Serbia, la República Srpska y Eslovenia, o usa OCR. Premium o Trip Pass.',
+        'Escanea el código QR fiscal de tickets de Croacia, Serbia, la República Srpska y Eslovenia, o usa OCR. Premium o Trip Pass.',
     },
     nav: 'Escanear tickets',
     eyebrow: 'Escaneo de tickets',
@@ -436,7 +436,7 @@ export const receiptsTexts: Record<Locale, ReceiptsPageTexts> = {
       {
         question: '¿El escaneo funciona sin conexión?',
         answer:
-          'En Croacia y Montenegro, sí. En Serbia y la República Srpska el importe, la fecha y la moneda se leen sin conexión y el nombre de la tienda se añade con conexión. En Eslovenia se lee la fecha sin conexión.',
+          'En Croacia, sí. En Serbia y la República Srpska el importe, la fecha y la moneda se leen sin conexión y el nombre de la tienda se añade con conexión. En Eslovenia se lee la fecha sin conexión.',
       },
       {
         question: '¿Y los tickets de otros países?',

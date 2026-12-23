@@ -85,12 +85,14 @@ export function GuestTripView({ state, locale, texts, refreshError, paused, refr
       <BalancesSection
         balances={view.balances}
         uncountedExpenses={view.uncountedExpenses}
+        ratePendingExpenses={view.ratePendingExpenses}
         symbol={view.currencySymbol}
         htmlLang={htmlLang}
         texts={texts.balances}
       />
       <PaymentsSection
         payments={view.suggestedPayments}
+        ratePending={view.ratePendingExpenses > 0}
         participants={view.participants}
         token={token}
         symbol={view.currencySymbol}

@@ -131,7 +131,6 @@ function QrStandards({ locale }: { locale: Locale }) {
 
 const RECEIPT_COUNTRIES: { code: QrCountryKey; flag: string }[] = [
   { code: "HR", flag: "🇭🇷" },
-  { code: "ME", flag: "🇲🇪" },
   { code: "RS", flag: "🇷🇸" },
   { code: "BA", flag: "🇧🇦" },
   { code: "SI", flag: "🇸🇮" },

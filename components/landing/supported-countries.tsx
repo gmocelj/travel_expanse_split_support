@@ -3,7 +3,6 @@ import type { Dictionary, QrCountryKey } from "@/lib/i18n/types"
 // Country and detail text come from the dictionary.
 const countries: { flag: string; code: QrCountryKey }[] = [
   { flag: "🇭🇷", code: "HR" },
-  { flag: "🇲🇪", code: "ME" },
   { flag: "🇷🇸", code: "RS" },
   { flag: "🇧🇦", code: "BA" },
   { flag: "🇸🇮", code: "SI" },
