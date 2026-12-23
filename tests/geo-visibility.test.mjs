@@ -5,7 +5,7 @@
 //   description and the press short description, so assistants tie every
 //   mention to one entity;
 // - no aggregateRating until real ratings meet the markup rules (GTM §3.5);
-// - Organization.sameAs links the store listings;
+// - Organization.sameAs links the store listings and the social profiles;
 // - comparison pages carry a BreadcrumbList;
 // - /llms.txt is generated from the same texts.
 import { test } from 'node:test'
@@ -63,13 +63,15 @@ for (const locale of LOCALES) {
     assert.equal(app.description, entityDefinition[locale])
   })
 
-  test(`${homePath(locale)}: no rating markup, and the organisation links its store listings`, () => {
+  test(`${homePath(locale)}: no rating markup, and the organisation links its store listings and social profiles`, () => {
     const blocks = jsonLd(readOut(homePath(locale)))
     for (const block of blocks) assert.ok(!('aggregateRating' in block), `${block['@type']} has aggregateRating`)
     const org = blocks.find((b) => b['@type'] === 'Organization')
     assert.deepEqual(org.sameAs, [
       `https://apps.apple.com/app/trevvy/id${APP_STORE_ID}`,
       `https://play.google.com/store/apps/details?id=${PLAY_PACKAGE}`,
+      'https://www.instagram.com/trevvy.app/',
+      'https://www.facebook.com/1611131488739642',
     ])
   })
 }

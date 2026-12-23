@@ -30,6 +30,29 @@ function readPage(dir) {
   return readFileSync(file, 'utf8')
 }
 
+// Social profiles; the source of truth is lib/social-links.ts.
+const SOCIAL = {
+  Instagram: 'https://www.instagram.com/trevvy.app/',
+  Facebook: 'https://www.facebook.com/1611131488739642',
+}
+
+function footerOf(html) {
+  return html.match(/<footer[\s\S]*?<\/footer>/)?.[0] ?? ''
+}
+
+/** The footer links to both social profiles in a new tab, with visible text and a hidden icon. */
+function assertSocialLinks(html, where) {
+  const footer = footerOf(html)
+  for (const [name, url] of Object.entries(SOCIAL)) {
+    const anchor = footer.match(new RegExp(`<a[^>]*href="${url.replaceAll('.', '\\.')}"[^>]*>([\\s\\S]*?)</a>`))
+    assert.ok(anchor, `${where}: footer link to ${name} missing`)
+    assert.match(anchor[0], /rel="noopener noreferrer"/, `${where}: ${name} link needs rel="noopener noreferrer"`)
+    assert.match(anchor[0], /target="_blank"/, `${where}: ${name} link should open a new tab`)
+    assert.ok(anchor[1].includes(name), `${where}: ${name} link needs visible text`)
+    assert.match(anchor[1], /<svg[^>]*aria-hidden="true"/, `${where}: ${name} icon must be hidden from screen readers`)
+  }
+}
+
 function jsonLd(html) {
   return [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map((m) =>
     JSON.parse(m[1]),
@@ -87,6 +110,16 @@ for (const [code, l] of Object.entries(LOCALES)) {
     }
   })
 
+  test(`${code}: footer links to Instagram and Facebook`, () => {
+    assertSocialLinks(readPage(l.dir), `/${l.dir}`)
+  })
+
+  test(`${code}: Organization.sameAs lists the store listings and the social profiles`, () => {
+    const org = jsonLd(readPage(l.dir)).find((b) => b['@type'] === 'Organization')
+    assert.ok(org, 'Organization JSON-LD missing')
+    for (const url of Object.values(SOCIAL)) assert.ok(org.sameAs.includes(url), `sameAs misses ${url}`)
+  })
+
   test(`${code}: links to every language`, () => {
     const html = readPage(l.dir)
     for (const o of Object.values(LOCALES)) {
@@ -94,6 +127,11 @@ for (const [code, l] of Object.entries(LOCALES)) {
     }
   })
 }
+
+test('content and legal pages share the footer with the social links', () => {
+  assertSocialLinks(readPage('pay-with-qr'), '/pay-with-qr/')
+  assertSocialLinks(readPage('privacy'), '/privacy/')
+})
 
 test('legal pages stay English', () => {
   assert.match(readPage('privacy'), /<html lang="en"/)

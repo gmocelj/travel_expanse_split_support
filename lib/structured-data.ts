@@ -1,6 +1,7 @@
 // schema.org JSON-LD builders shared by the landing page and the other pages.
 // No aggregateRating anywhere: add it only once real store ratings meet the
 // markup rules and the rating is shown on the page (GTM §3.5).
+import { SOCIAL_PROFILE_URLS } from './social-links.ts'
 import { STORE_LISTING_URLS } from './store-links.ts'
 
 export interface QuestionAnswer {
@@ -61,8 +62,7 @@ export function organizationJsonLd(siteUrl: string) {
     url: `${siteUrl}/`,
     logo: `${siteUrl}/trevvy-app-icon.png`,
     email: SUPPORT_EMAIL,
-    // Add social profiles here once they exist (GTM §3.5).
-    sameAs: [...STORE_LISTING_URLS],
+    sameAs: [...STORE_LISTING_URLS, ...SOCIAL_PROFILE_URLS],
   }
 }
 
