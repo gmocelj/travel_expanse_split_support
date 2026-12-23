@@ -7,6 +7,8 @@ interface BalancesSectionProps {
   balances: BalanceView[]
   /** Listed expenses left out of the balances (unresolved payer or participant). */
   uncountedExpenses: number
+  /** Listed expenses left out until their exchange rate is updated. */
+  ratePendingExpenses: number
   symbol: string
   htmlLang: string
   texts: GuestTexts['balances']
@@ -14,7 +16,14 @@ interface BalancesSectionProps {
 
 const SETTLED_LIMIT = 0.01
 
-export function BalancesSection({ balances, uncountedExpenses, symbol, htmlLang, texts }: BalancesSectionProps) {
+export function BalancesSection({
+  balances,
+  uncountedExpenses,
+  ratePendingExpenses,
+  symbol,
+  htmlLang,
+  texts,
+}: BalancesSectionProps) {
   return (
     <section aria-labelledby="guest-balances" className={cardClass}>
       <h2 id="guest-balances" className="mb-3 text-lg font-semibold">
@@ -27,18 +36,21 @@ export function BalancesSection({ balances, uncountedExpenses, symbol, htmlLang,
           {balances.map((balance) => (
             <li key={balance.id} className="flex flex-wrap items-baseline justify-between gap-x-4 py-2">
               <span className="break-words font-medium">{balance.name}</span>
-              <span className="text-muted-foreground">{describe(balance.amount, symbol, htmlLang, texts)}</span>
+              <span className="text-muted-foreground">{describe(balance, symbol, htmlLang, texts)}</span>
             </li>
           ))}
         </ul>
       )}
       {uncountedExpenses > 0 && <p className="mt-3 text-sm text-muted-foreground">{texts.uncounted}</p>}
+      {ratePendingExpenses > 0 && <p className="mt-3 text-sm text-muted-foreground">{texts.ratePending}</p>}
     </section>
   )
 }
 
-function describe(amount: number, symbol: string, htmlLang: string, texts: GuestTexts['balances']): string {
-  if (Math.abs(amount) <= SETTLED_LIMIT) return texts.settled
+function describe(balance: BalanceView, symbol: string, htmlLang: string, texts: GuestTexts['balances']): string {
+  const { amount } = balance
+  // A person in an expense left out until its rate is updated is not settled up yet.
+  if (Math.abs(amount) <= SETTLED_LIMIT) return balance.ratePending ? texts.ratePendingPerson : texts.settled
   const template = amount > 0 ? texts.owed : texts.owes
   return fillTemplate(template, { amount: formatMoney(Math.abs(amount), symbol, htmlLang) })
 }

@@ -1,0 +1,166 @@
+// Who an expense row means, and how the page names them (port of the app's
+// lib/utils/person_labels.dart `personLabelsById` and
+// lib/utils/travel_utils.dart `_PersonKeyResolver` / `PersonLabels`, T48 B3,
+// T59 F2, T66). The settlement and the view both use this one module, so the
+// balances, the debt lines and the expense rows cannot disagree (invariant 7).
+//
+// Label order: the app numbers people by creation time (ms), then id. The
+// guest document carries no creation time; guest_get_trip sends the
+// participants in that order (since migration 20261220125000: created_at to
+// the millisecond, then id; before it: created_at, then id), so the list
+// order is the label order here.
+import type { GuestParticipant } from './types.ts'
+
+/**
+ * Dart's `String.trim()`: JavaScript's trim() plus U+0085 (NEL), which
+ * JavaScript does not count as white space.
+ */
+export function dartTrim(text: string): string {
+  return text.replace(/^[\s\u0085]+|[\s\u0085]+$/g, '')
+}
+
+/**
+ * The key two names are compared by (the app's `personNameKey`, T54):
+ * trimmed, composed (NFC) and lower case. U+0130 "İ" becomes "I" first, as
+ * Dart lowers it to a plain "i" (the server's `person_name_key` does the
+ * same). NFC composes more scripts than the app's Latin/Cyrillic table:
+ * names in other scripts typed in decomposed form may group differently
+ * (accepted, T66 site contract).
+ */
+export function personNameKey(name: string): string {
+  return dartTrim(name).replace(/\u0130/g, 'I').normalize('NFC').toLowerCase()
+}
+
+/** A participant's balance key: the id, else the name. */
+function keyOfParticipant(person: GuestParticipant): string {
+  return person.id === '' ? person.name : person.id
+}
+
+/** Current participants with a name, in label order (list order). */
+function named(participants: readonly GuestParticipant[]): GuestParticipant[] {
+  return participants.filter((person) => dartTrim(person.name) !== '')
+}
+
+/**
+ * Display labels by participant key (the app's `personLabelsById`): in each
+ * group of equal name keys, the first keeps the trimmed name and the others
+ * get "{name} ({n})", n = 2, 3, …; n goes up while the label is another
+ * participant's name or an earlier label. Display only: rows and payloads
+ * keep the real names and ids.
+ */
+export function personLabels(participants: readonly GuestParticipant[]): Map<string, string> {
+  const people = named(participants)
+  const taken = new Set(people.map((person) => personNameKey(person.name)))
+  const groupSize = new Map<string, number>()
+  const labels = new Map<string, string>()
+  for (const person of people) {
+    const group = personNameKey(person.name)
+    const position = (groupSize.get(group) ?? 0) + 1
+    groupSize.set(group, position)
+    const base = dartTrim(person.name)
+    if (position === 1) {
+      labels.set(keyOfParticipant(person), base)
+      continue
+    }
+    let n = position
+    while (taken.has(personNameKey(`${base} (${n})`))) n++
+    const label = `${base} (${n})`
+    taken.add(personNameKey(label))
+    labels.set(keyOfParticipant(person), label)
+  }
+  return labels
+}
+
+/**
+ * Maps the people named on an expense row to balance keys (the app's
+ * `_PersonKeyResolver`). The expense list shows the row's names, so the
+ * names decide: a stored id of a current participant is ignored only when
+ * the row's name belongs to a different current participant (a stale id).
+ * Names match a participant's name or display name (G2, which guest rows
+ * store). A name several people have resolves to the first in label order.
+ */
+export interface KeyResolver {
+  /** Keys of the current participants, in label order. */
+  participantKeys: string[]
+  /** The key of a person stored as [name] next to the optional [id]. */
+  keyOf(name: string, id: string | null | undefined): string
+  /**
+   * Keys of a row's [names], using [ids] entry by entry when both lists have
+   * the same length; [ids] alone when the row has no names. A key that comes
+   * out more than once is spread over the people sharing its name (see
+   * `spreadRepeatedKeys`).
+   */
+  keysOf(names: readonly string[], ids: readonly (string | null)[]): string[]
+}
+
+export function keyResolver(participants: readonly GuestParticipant[]): KeyResolver {
+  // The app's resolver skips only empty names (labels skip blank ones).
+  const people = participants.filter((person) => person.name !== '')
+  const keyByName = new Map<string, string>()
+  const keyByAlias = new Map<string, string>()
+  const namesById = new Map<string, Set<string>>()
+  for (const person of people) {
+    const key = keyOfParticipant(person)
+    if (!keyByName.has(person.name)) keyByName.set(person.name, key)
+    const display = person.display_name ?? ''
+    const names = new Set([person.name, ...(display === '' ? [] : [display])])
+    if (person.id !== '') namesById.set(person.id, names)
+    for (const alias of names) if (!keyByAlias.has(alias)) keyByAlias.set(alias, key)
+  }
+  const participantKeys = people.map(keyOfParticipant)
+  const nameKeyOf = new Map(people.map((person) => [keyOfParticipant(person), personNameKey(person.name)]))
+
+  const resolveName = (name: string) => keyByName.get(name) ?? keyByAlias.get(name) ?? name
+  const isKnown = (name: string) => keyByAlias.has(name) || namesById.has(name)
+
+  const keyOf = (name: string, id: string | null | undefined): string => {
+    if (id === null || id === undefined || id === '') return dartTrim(name) === '' ? '' : resolveName(name)
+    const idNames = namesById.get(id)
+    if (idNames === undefined) {
+      // Not a current participant's id (a removed person): the site keeps
+      // the id, the app keys them by the stored name. A current
+      // participant's name (or id) moves the row to them, as in the app.
+      return isKnown(name) ? resolveName(name) : id
+    }
+    // The id, unless the name belongs to a different current participant.
+    return idNames.has(name) || !isKnown(name) ? id : resolveName(name)
+  }
+
+  /**
+   * [keys] with every key that occurs more than once given, occurrence by
+   * occurrence, to the current participants with that name key in label
+   * order (skipping people named once elsewhere in the row), when there are
+   * enough of them (the app's `_spreadRepeatedKeys`, T66). An old row
+   * without ids that names "Ana" twice with two Anas in the trip charges
+   * both; guest_get_trip resolves such names to the first Ana's id twice,
+   * which is why the spread applies to paired ids here too.
+   */
+  const spreadRepeatedKeys = (keys: string[]): string[] => {
+    const counts = new Map<string, number>()
+    for (const key of keys) counts.set(key, (counts.get(key) ?? 0) + 1)
+    if ([...counts.values()].every((count) => count === 1)) return keys
+    const single = new Set([...counts].filter(([, count]) => count === 1).map(([key]) => key))
+    const result = [...keys]
+    for (const [key, count] of counts) {
+      const nameKey = nameKeyOf.get(key)
+      if (count < 2 || nameKey === undefined) continue
+      const candidates = participantKeys.filter((k) => nameKeyOf.get(k) === nameKey && !single.has(k))
+      if (candidates.length < count) continue
+      let next = 0
+      keys.forEach((k, i) => {
+        if (k === key) result[i] = candidates[next++]
+      })
+    }
+    return result
+  }
+
+  return {
+    participantKeys,
+    keyOf,
+    keysOf(names, ids) {
+      if (names.length === 0) return ids.map((id) => id ?? '')
+      const paired = names.length === ids.length
+      return spreadRepeatedKeys(names.map((name, i) => keyOf(name, paired ? ids[i] : undefined)))
+    },
+  }
+}

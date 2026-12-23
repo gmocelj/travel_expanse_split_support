@@ -120,7 +120,9 @@ function parseParticipant(value: unknown): GuestParticipant | null {
   if (!isRecord(value)) return null
   const id = str(value.id)
   const name = str(value.name)
-  return id === null || name === null ? null : { id, name }
+  if (id === null || name === null) return null
+  // T66 G2: absent (older server) stays absent.
+  return 'display_name' in value ? { id, name, display_name: strOrNull(value.display_name) } : { id, name }
 }
 
 function jsonArray(value: unknown): unknown[] | null {
@@ -171,6 +173,8 @@ function parseExpense(value: unknown): GuestExpense | null {
     amount,
     currency_code: currency,
     exchange_rate: num(value.exchange_rate),
+    // T62 L-A: absent (older server) stays absent, read as untagged.
+    ...('exchange_rate_currency' in value ? { exchange_rate_currency: strOrNull(value.exchange_rate_currency) } : {}),
     payer_id: str(value.payer_id),
     participant_ids: participantIds,
     payer_name: str(value.payer_name),
@@ -218,6 +222,11 @@ function parseSettlement(value: unknown): GuestSettlement | null {
   if (status !== null) settlement.status = status
   const original = num(value.original_debt_amount)
   if (original !== null) settlement.original_debt_amount = original
+  // T64: a payment's stored rate and its currency tag (absent: older server).
+  const rate = num(value.exchange_rate)
+  if (rate !== null) settlement.exchange_rate = rate
+  const rateCurrency = str(value.exchange_rate_currency)
+  if (rateCurrency !== null) settlement.exchange_rate_currency = rateCurrency
   const createdAt = str(value.created_at)
   if (createdAt !== null) settlement.created_at = createdAt
   return settlement

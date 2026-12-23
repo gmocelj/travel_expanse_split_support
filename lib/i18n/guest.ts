@@ -13,8 +13,29 @@ export interface GuestTexts {
   invalid: { title: string; body: string; hint: string }
   unavailable: { title: string; body: string; retry: string }
   framed: { title: string; body: string; open: string }
-  balances: { title: string; owed: string; owes: string; settled: string; empty: string; uncounted: string }
-  payments: { title: string; none: string; line: string; markPaid: string; markPaidLabel: string }
+  balances: {
+    title: string
+    owed: string
+    owes: string
+    settled: string
+    empty: string
+    uncounted: string
+    /** Expenses left out until their exchange rate is updated (L-B, owner decision 2026-12-23). */
+    ratePending: string
+    /** Instead of "settled" for a person in such an expense. */
+    ratePendingPerson: string
+  }
+  payments: {
+    title: string
+    none: string
+    /** Some expenses wait for an exchange rate update (with or without suggested payments). */
+    ratePending: string
+    /** Instead of "Mark paid" while they wait (F4). */
+    markPaidAfterRate: string
+    line: string
+    markPaid: string
+    markPaidLabel: string
+  }
   expenses: {
     title: string
     empty: string
@@ -23,6 +44,7 @@ export interface GuestTexts {
     participants: string
     showMore: string
     notCounted: string
+    ratePending: string
   }
   refresh: { button: string; stale: string; refreshing: string }
   addExpense: {
@@ -93,10 +115,14 @@ export const guestTexts: Record<Locale, GuestTexts> = {
       settled: 'is settled up',
       empty: 'Add the first expense to see balances.',
       uncounted: 'Some expenses can’t be counted in balances.',
+      ratePending: 'Some expenses in another currency are not counted yet: their exchange rate is being updated. The balances will update by themselves.',
+      ratePendingPerson: 'waiting for an exchange rate update',
     },
     payments: {
       title: 'Suggested payments',
       none: 'Nobody owes anything right now.',
+      ratePending: 'Some expenses are waiting for an exchange rate update; debts may still change.',
+      markPaidAfterRate: 'You can mark a payment once the rate is updated.',
       line: '{from} pays {to}',
       markPaid: 'Mark paid',
       markPaidLabel: 'Mark as paid: {from} pays {to} {amount}',
@@ -109,6 +135,7 @@ export const guestTexts: Record<Locale, GuestTexts> = {
       participants: 'Shared by {count}',
       showMore: 'Show more',
       notCounted: 'Not counted in balances',
+      ratePending: 'Exchange rate is being updated – not counted yet',
     },
     refresh: {
       button: 'Refresh',
@@ -231,10 +258,14 @@ export const guestTexts: Record<Locale, GuestTexts> = {
       settled: 'je izmiren',
       empty: 'Dodaj prvi trošak da vidiš stanja.',
       uncounted: 'Neki troškovi ne mogu da se uračunaju u stanja.',
+      ratePending: 'Neki troškovi u drugoj valuti još nisu uračunati: njihov kurs se ažurira. Stanja će se sama ažurirati.',
+      ratePendingPerson: 'čeka ažuriranje kursa',
     },
     payments: {
       title: 'Predložene uplate',
       none: 'Trenutno niko ništa ne duguje.',
+      ratePending: 'Neki troškovi čekaju ažuriranje kursa; dugovi se još mogu promeniti.',
+      markPaidAfterRate: 'Plaćanje možeš da označiš kad se kurs ažurira.',
       line: '{from} plaća {to}',
       markPaid: 'Označi kao plaćeno',
       markPaidLabel: 'Označi kao plaćeno: {from} plaća {to} {amount}',
@@ -247,6 +278,7 @@ export const guestTexts: Record<Locale, GuestTexts> = {
       participants: 'Učesnika: {count}',
       showMore: 'Prikaži još',
       notCounted: 'Nije uračunato u stanja',
+      ratePending: 'Kurs se ažurira – još nije uračunato',
     },
     refresh: {
       button: 'Osveži',
@@ -369,10 +401,14 @@ export const guestTexts: Record<Locale, GuestTexts> = {
       settled: 'je podmiren',
       empty: 'Dodaj prvi trošak da vidiš stanja.',
       uncounted: 'Neki troškovi ne mogu se uračunati u stanja.',
+      ratePending: 'Neki troškovi u drugoj valuti još nisu uračunati: njihov se tečaj ažurira. Stanja će se sama ažurirati.',
+      ratePendingPerson: 'čeka ažuriranje tečaja',
     },
     payments: {
       title: 'Predložene uplate',
       none: 'Trenutno nitko ništa ne duguje.',
+      ratePending: 'Neki troškovi čekaju ažuriranje tečaja; dugovi se još mogu promijeniti.',
+      markPaidAfterRate: 'Plaćanje možeš označiti kad se tečaj ažurira.',
       line: '{from} plaća {to}',
       markPaid: 'Označi kao plaćeno',
       markPaidLabel: 'Označi kao plaćeno: {from} plaća {to} {amount}',
@@ -385,6 +421,7 @@ export const guestTexts: Record<Locale, GuestTexts> = {
       participants: 'Sudionika: {count}',
       showMore: 'Prikaži još',
       notCounted: 'Nije uračunato u stanja',
+      ratePending: 'Tečaj se ažurira – još nije uračunato',
     },
     refresh: {
       button: 'Osvježi',
@@ -507,10 +544,14 @@ export const guestTexts: Record<Locale, GuestTexts> = {
       settled: 'je izmiren',
       empty: 'Dodaj prvi trošak da vidiš stanja.',
       uncounted: 'Neki troškovi se ne mogu uračunati u stanja.',
+      ratePending: 'Neki troškovi u drugoj valuti još nisu uračunati: njihov kurs se ažurira. Stanja će se sama ažurirati.',
+      ratePendingPerson: 'čeka ažuriranje kursa',
     },
     payments: {
       title: 'Predložene uplate',
       none: 'Trenutno niko ništa ne duguje.',
+      ratePending: 'Neki troškovi čekaju ažuriranje kursa; dugovi se još mogu promijeniti.',
+      markPaidAfterRate: 'Plaćanje možeš označiti kad se kurs ažurira.',
       line: '{from} plaća {to}',
       markPaid: 'Označi kao plaćeno',
       markPaidLabel: 'Označi kao plaćeno: {from} plaća {to} {amount}',
@@ -523,6 +564,7 @@ export const guestTexts: Record<Locale, GuestTexts> = {
       participants: 'Učesnika: {count}',
       showMore: 'Prikaži još',
       notCounted: 'Nije uračunato u stanja',
+      ratePending: 'Kurs se ažurira – još nije uračunato',
     },
     refresh: {
       button: 'Osvježi',
@@ -645,10 +687,14 @@ export const guestTexts: Record<Locale, GuestTexts> = {
       settled: 'в расчёте',
       empty: 'Добавьте первый расход, чтобы увидеть балансы.',
       uncounted: 'Некоторые расходы не удаётся учесть в балансах.',
+      ratePending: 'Некоторые расходы в другой валюте пока не учтены: их курс обновляется. Балансы обновятся сами.',
+      ratePendingPerson: 'ждёт обновления курса',
     },
     payments: {
       title: 'Предлагаемые платежи',
       none: 'Сейчас никто никому не должен.',
+      ratePending: 'Некоторые расходы ждут обновления курса; долги ещё могут измениться.',
+      markPaidAfterRate: 'Отметить платёж можно после обновления курса.',
       line: '{from} платит {to}',
       markPaid: 'Отметить оплаченным',
       markPaidLabel: 'Отметить оплаченным: {from} платит {to} {amount}',
@@ -661,6 +707,7 @@ export const guestTexts: Record<Locale, GuestTexts> = {
       participants: 'Участников: {count}',
       showMore: 'Показать ещё',
       notCounted: 'Не учтено в балансах',
+      ratePending: 'Курс обновляется – пока не учтено',
     },
     refresh: {
       button: 'Обновить',
@@ -783,10 +830,14 @@ export const guestTexts: Record<Locale, GuestTexts> = {
       settled: 'ist ausgeglichen',
       empty: 'Füge die erste Ausgabe hinzu, um Salden zu sehen.',
       uncounted: 'Einige Ausgaben können in den Salden nicht berücksichtigt werden.',
+      ratePending: 'Einige Ausgaben in einer anderen Währung sind noch nicht berücksichtigt: Ihr Wechselkurs wird aktualisiert. Die Salden aktualisieren sich von selbst.',
+      ratePendingPerson: 'wartet auf einen aktualisierten Wechselkurs',
     },
     payments: {
       title: 'Vorgeschlagene Zahlungen',
       none: 'Im Moment schuldet niemand etwas.',
+      ratePending: 'Einige Ausgaben warten auf einen aktualisierten Wechselkurs; die Schulden können sich noch ändern.',
+      markPaidAfterRate: 'Du kannst eine Zahlung markieren, sobald der Kurs aktualisiert ist.',
       line: '{from} zahlt an {to}',
       markPaid: 'Als bezahlt markieren',
       markPaidLabel: 'Als bezahlt markieren: {from} zahlt {amount} an {to}',
@@ -799,6 +850,7 @@ export const guestTexts: Record<Locale, GuestTexts> = {
       participants: 'Geteilt durch {count}',
       showMore: 'Mehr anzeigen',
       notCounted: 'Nicht in den Salden berücksichtigt',
+      ratePending: 'Wechselkurs wird aktualisiert – noch nicht berücksichtigt',
     },
     refresh: {
       button: 'Aktualisieren',
@@ -921,10 +973,14 @@ export const guestTexts: Record<Locale, GuestTexts> = {
       settled: 'está al día',
       empty: 'Añade el primer gasto para ver los saldos.',
       uncounted: 'Algunos gastos no se pueden incluir en los saldos.',
+      ratePending: 'Algunos gastos en otra moneda aún no se incluyen: su tipo de cambio se está actualizando. Los saldos se actualizarán solos.',
+      ratePendingPerson: 'esperando el tipo de cambio actualizado',
     },
     payments: {
       title: 'Pagos sugeridos',
       none: 'Ahora mismo nadie debe nada.',
+      ratePending: 'Algunos gastos esperan un tipo de cambio actualizado; las deudas aún pueden cambiar.',
+      markPaidAfterRate: 'Podrás marcar un pago cuando se actualice el tipo de cambio.',
       line: '{from} paga a {to}',
       markPaid: 'Marcar como pagado',
       markPaidLabel: 'Marcar como pagado: {from} paga {amount} a {to}',
@@ -937,6 +993,7 @@ export const guestTexts: Record<Locale, GuestTexts> = {
       participants: 'Compartido entre {count}',
       showMore: 'Mostrar más',
       notCounted: 'No incluido en los saldos',
+      ratePending: 'Tipo de cambio en actualización – aún no incluido',
     },
     refresh: {
       button: 'Actualizar',

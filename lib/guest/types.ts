@@ -12,7 +12,13 @@ export interface GuestTrip {
 
 export interface GuestParticipant {
   id: string
+  /**
+   * The in-trip name (T66 G2, Q-D2). An older server (before migration
+   * 20261220125000) sends the account's display name here when set.
+   */
   name: string
+  /** The account's display name, trimmed; absent from an older server. */
+  display_name?: string | null
 }
 
 export interface GuestExpense {
@@ -21,9 +27,18 @@ export interface GuestExpense {
   amount: number
   currency_code: string
   exchange_rate: number | null
+  /**
+   * The trip currency the stored rate converts to (T62 L-A, migration
+   * 20261220130000); absent from an older server (read as untagged).
+   */
+  exchange_rate_currency?: string | null
   /** Null when the server could not resolve the stored payer name to a participant. */
   payer_id: string | null
-  /** In order; null for a stored name that matches no participant. */
+  /**
+   * In order; null for a stored name that matches no participant. `''` (T66
+   * G1: an id pinned next to a non-participant's name) means "no id": that
+   * entry is matched by name.
+   */
   participant_ids: (string | null)[]
   /** Names stored with the expense (the app keeps names); shown when an id is missing. */
   payer_name?: string | null
@@ -62,6 +77,13 @@ export interface GuestSettlement {
   /** Not sent by the server today; the app counts only "completed" ones. */
   status?: string
   original_debt_amount?: number | null
+  /**
+   * T64 (migration 20261220130000): trip-currency units per one unit of the
+   * payment's currency, and the trip currency it converts to. Absent from an
+   * older server: a payment in another currency then counts nowhere.
+   */
+  exchange_rate?: number | null
+  exchange_rate_currency?: string | null
   /** When the payment was recorded (ISO); absent from an older server. */
   created_at?: string
 }
