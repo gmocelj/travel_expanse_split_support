@@ -182,14 +182,14 @@ test('an id-less row naming two Anas charges each her share; 90 sums to the cent
   assert.equal(Math.round(total * 100), 0)
 })
 
-test('more occurrences than people keep the keys (the app keeps them too)', () => {
+test('more occurrences than people: that person is in the expense once (app T66b)', () => {
   const people = [
     { id: 'b', name: 'Bob' },
     { id: 'a1', name: 'Ana' },
   ]
   const oldRow = expense('e-old', 90, 'Bob', 'b', ['Ana', 'Ana', 'Bob'], ['a1', 'a1', 'b'])
-  // As in the app: one Ana, charged one share (the equal split keys collapse).
-  assert.deepEqual(byId(document(people, [oldRow])), ['a1->b 30.00'])
+  // As in the app: split by distinct keys, Ana carries half and the sum is zero.
+  assert.deepEqual(byId(document(people, [oldRow])), ['a1->b 45.00'])
 })
 
 // H2: a name without id goes to the older Ana (the server resolves it to the

@@ -41,7 +41,10 @@
 //   has paired ids, as the app does since T66b: the same id twice
 //   (guest_get_trip turns an id-less row's names into the first such
 //   person's id), a removed id next to a current participant's name, or a
-//   stale id next to another participant's name;
+//   stale id next to another participant's name. A key that still repeats
+//   (fewer people with the name than occurrences) is one person in the
+//   expense: every split mode uses the distinct keys, so the balances sum
+//   to zero (app T66b);
 // - an older server (before app migration 20261219120000) sends no
 //   expenses[].updated_at, settlements[].created_at or deleted_expenses. Then
 //   an edit or a deletion after a payment cannot be told apart from exchange
@@ -352,7 +355,10 @@ function calculateBalances(input: SettlementInput): Balances {
     const amount = convertedAmount(expense, tripCurrency)
     const paidBy = resolver.keyOf(expense.payer_name ?? '', expense.payer_id)
     if (dartTrim(paidBy) === '' || amount === 0) continue
-    const keys = resolver.keysOf(expense.participant_names ?? [], expense.participant_ids)
+    // Each person once (app T66b): a key that still repeats after the spread
+    // (one Ana named twice) is one person in the expense, and every split
+    // builds its map from these keys, so the shares add up to the amount.
+    const keys = [...new Set(resolver.keysOf(expense.participant_names ?? [], expense.participant_ids))]
     if (keys.length === 0) continue
 
     const individual = splitExpense(expense, amount, keys, resolver)
@@ -373,13 +379,15 @@ function calculateBalances(input: SettlementInput): Balances {
     if (!individual.has(paidBy)) add(paidBy, amount)
   }
 
-  // A deletion is a change for the people of the deleted expense.
+  // A deletion is a change for the people of the deleted expense, keyed by
+  // the same resolver as every other row (the app's _addDeletions). The
+  // server sends ids only, so each id is its own key.
   const currentIds = new Set(input.expenses.map((expense) => expense.id))
   for (const row of input.deleted_expenses ?? []) {
     if (currentIds.has(row.id)) continue
     const time = timeOf(row.updated_at)
-    const people = new Set([row.payer_id, ...row.participant_ids])
-    for (const person of people) if (person !== null && person !== '') noteChange(lastChange, person, time)
+    const people = new Set([resolver.keyOf('', row.payer_id), ...resolver.keysOf([], row.participant_ids)])
+    for (const person of people) if (person !== '') noteChange(lastChange, person, time)
   }
   return { balances: balance, exposure, lastChange, ratePendingExpenses, ratePendingPeople }
 }
