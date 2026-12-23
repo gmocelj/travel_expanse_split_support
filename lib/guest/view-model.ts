@@ -1,13 +1,15 @@
 // Turns the parsed document and the settlement computation into what the page
 // renders. Names stay plain strings; React renders them as text nodes.
 import { dartTrim, keyResolver, personLabels } from './person-keys.ts'
-import { computeSettlement, expenseInTripCurrency, isCounted } from './settlement.ts'
+import { computeSettlement, expenseInTripCurrency, isCounted, isRatePending } from './settlement.ts'
 import type { GuestTripData } from './types.ts'
 
 export interface BalanceView {
   id: string
   name: string
   amount: number
+  /** In an expense left out until its rate is updated: never shown as settled up. */
+  ratePending: boolean
 }
 
 export interface PaymentView {
@@ -39,8 +41,10 @@ export interface ExpenseView {
   category: string | null
   createdAt: string
   viaGuest: boolean
-  /** False when the payer or a participant could not be resolved; left out of balances. */
+  /** False when left out of balances: an unresolved payer or participant, or a pending rate. */
   counted: boolean
+  /** Left out until a phone updates its exchange rate (`isRatePending`). */
+  ratePending: boolean
 }
 
 export interface GuestView {
@@ -56,8 +60,10 @@ export interface GuestView {
   balances: BalanceView[]
   suggestedPayments: PaymentView[]
   expenses: ExpenseView[]
-  /** How many expenses are listed but not counted in balances and payments. */
+  /** How many expenses are listed but not counted because a person could not be resolved. */
   uncountedExpenses: number
+  /** How many expenses are listed but not counted until their exchange rate is updated. */
+  ratePendingExpenses: number
 }
 
 /**
@@ -93,6 +99,7 @@ export function buildGuestView(data: GuestTripData): GuestView {
     return dartTrim(name) === '' ? labelOfKey(key) : name
   }
   const settlement = computeSettlement(data)
+  const ratePendingPeople = new Set(settlement.ratePendingPeople)
   const tripCurrency = data.trip.currency_code
   const { start_date: start, end_date: end } = data.trip
 
@@ -106,7 +113,12 @@ export function buildGuestView(data: GuestTripData): GuestView {
     participants: data.participants.map((person) => ({ id: person.id, name: labelOfKey(person.id) })),
     balances: settlement.balancesAfterPayments
       .filter((balance) => listed.has(balance.id))
-      .map((balance) => ({ id: balance.id, name: labelOfKey(balance.id), amount: balance.amount }))
+      .map((balance) => ({
+        id: balance.id,
+        name: labelOfKey(balance.id),
+        amount: balance.amount,
+        ratePending: ratePendingPeople.has(balance.id),
+      }))
       .sort((a, b) => b.amount - a.amount),
     suggestedPayments: settlement.debts.map((debt) => ({
       key: `${debt.from}|${debt.to}`,
@@ -130,8 +142,10 @@ export function buildGuestView(data: GuestTripData): GuestView {
         category: expense.category,
         createdAt: expense.created_at,
         viaGuest: expense.via_guest,
-        counted: isCounted(expense),
+        counted: isCounted(expense) && !isRatePending(expense, tripCurrency),
+        ratePending: isCounted(expense) && isRatePending(expense, tripCurrency),
       })),
     uncountedExpenses: data.expenses.filter((expense) => !isCounted(expense)).length,
+    ratePendingExpenses: settlement.ratePendingExpenses,
   }
 }

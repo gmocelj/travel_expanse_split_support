@@ -9,6 +9,8 @@ import { cardClass, secondaryButtonClass } from './styles'
 
 interface PaymentsSectionProps {
   payments: PaymentView[]
+  /** Some expenses are left out until their exchange rate is updated: the payments may change. */
+  ratePending: boolean
   participants: { id: string; name: string }[]
   token: string
   symbol: string
@@ -22,6 +24,7 @@ interface PaymentsSectionProps {
 
 export function PaymentsSection({
   payments,
+  ratePending,
   participants,
   token,
   symbol,
@@ -40,7 +43,7 @@ export function PaymentsSection({
         {texts.payments.title}
       </h2>
       {payments.length === 0 ? (
-        <p className="text-muted-foreground">{texts.payments.none}</p>
+        <p className="text-muted-foreground">{ratePending ? texts.payments.ratePending : texts.payments.none}</p>
       ) : (
         <ul className="flex flex-col gap-3">
           {payments.map((payment) => {
@@ -72,6 +75,9 @@ export function PaymentsSection({
             )
           })}
         </ul>
+      )}
+      {ratePending && payments.length > 0 && (
+        <p className="mt-3 text-sm text-muted-foreground">{texts.payments.ratePending}</p>
       )}
       {canWrite && selected && (
         <div className={`mt-4 ${cardClass} bg-background`}>
