@@ -1,9 +1,11 @@
+import type { ReactNode } from "react"
 import Link from "next/link"
 import Image from "next/image"
 import { Apple } from "lucide-react"
 import { homePath, localeInfo, locales, type Locale } from "@/lib/i18n/config"
 import type { Dictionary } from "@/lib/i18n/types"
 import { appStoreUrl, googlePlayUrl } from "@/lib/store-links"
+import { SOCIAL_LINKS, type SocialNetwork } from "@/lib/social-links"
 import { pagePath, type SitePageSlug } from "@/lib/site-pages"
 import { friendsTexts } from "@/lib/i18n/pages/friends"
 import { qrTexts } from "@/lib/i18n/pages/pay-with-qr"
@@ -20,6 +22,25 @@ function sitePageLinks(locale: Locale): { slug: SitePageSlug; label: string }[] 
     { slug: "scan-receipts", label: receiptsTexts[locale].nav },
     { slug: "press", label: pressTexts[locale].nav },
   ]
+}
+
+/** Filled brand marks, drawn like the Google Play icon (no remote images or brand scripts). */
+const socialIcons: Record<SocialNetwork, ReactNode> = {
+  instagram: (
+    <>
+      <path
+        fillRule="evenodd"
+        d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm.25 2A3.75 3.75 0 0 0 4 7.75v8.5A3.75 3.75 0 0 0 7.75 20h8.5A3.75 3.75 0 0 0 20 16.25v-8.5A3.75 3.75 0 0 0 16.25 4h-8.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4z"
+      />
+      <circle cx="17.5" cy="6.5" r="1.25" />
+    </>
+  ),
+  facebook: (
+    <path
+      fillRule="evenodd"
+      d="M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20zm1.6 19.8v-7.3h2.5l.4-3h-2.9V9.7c0-.85.25-1.45 1.5-1.45h1.6V5.6c-.3-.04-1.2-.12-2.25-.12-2.2 0-3.75 1.35-3.75 3.8v2.22H8.2v3h2.5v7.3z"
+    />
+  ),
 }
 
 interface FooterProps {
@@ -151,13 +172,27 @@ export function Footer({ locale, t, nav, languageLinks }: FooterProps) {
           <p className="text-sm text-muted-foreground">
             © 2026 Trevvy. {t.rights}
           </p>
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
             <a 
               href="mailto:support@trevvy.app" 
               className="text-sm text-muted-foreground hover:text-foreground transition-colors"
             >
               support@trevvy.app
             </a>
+            {SOCIAL_LINKS.map((social) => (
+              <a
+                key={social.id}
+                href={social.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${linkClass} inline-flex items-center gap-1.5`}
+              >
+                <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  {socialIcons[social.id]}
+                </svg>
+                {social.label}
+              </a>
+            ))}
           </div>
         </div>
       </div>

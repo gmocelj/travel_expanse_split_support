@@ -6,7 +6,9 @@ import assert from 'node:assert/strict'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
-import { localeInfo } from '../lib/i18n/config.ts'
+import { homePath, localeInfo, locales } from '../lib/i18n/config.ts'
+import { pagePath, SITE_PAGES } from '../lib/site-pages.ts'
+import { COMPARISONS } from '../lib/compare.ts'
 
 const SITE = 'https://trevvy.app'
 const outDir = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'out')
@@ -28,6 +30,29 @@ function readPage(dir) {
   const file = path.join(outDir, dir, 'index.html')
   assert.ok(existsSync(file), `${file} is missing — run pnpm build first`)
   return readFileSync(file, 'utf8')
+}
+
+// Social profiles; the source of truth is lib/social-links.ts.
+const SOCIAL = {
+  Instagram: 'https://www.instagram.com/trevvy.app/',
+  Facebook: 'https://www.facebook.com/people/Trevvy/61597287161160/',
+}
+
+function footerOf(html) {
+  return html.match(/<footer[\s\S]*?<\/footer>/)?.[0] ?? ''
+}
+
+/** The footer links to both social profiles in a new tab, with visible text and a hidden icon. */
+function assertSocialLinks(html, where) {
+  const footer = footerOf(html)
+  for (const [name, url] of Object.entries(SOCIAL)) {
+    const anchor = footer.match(new RegExp(`<a[^>]*href="${url.replaceAll('.', '\\.')}"[^>]*>([\\s\\S]*?)</a>`))
+    assert.ok(anchor, `${where}: footer link to ${name} missing`)
+    assert.match(anchor[0], /rel="noopener noreferrer"/, `${where}: ${name} link needs rel="noopener noreferrer"`)
+    assert.match(anchor[0], /target="_blank"/, `${where}: ${name} link should open a new tab`)
+    assert.ok(anchor[1].includes(name), `${where}: ${name} link needs visible text`)
+    assert.match(anchor[1], /<svg[^>]*aria-hidden="true"/, `${where}: ${name} icon must be hidden from screen readers`)
+  }
 }
 
 function jsonLd(html) {
@@ -87,6 +112,12 @@ for (const [code, l] of Object.entries(LOCALES)) {
     }
   })
 
+  test(`${code}: Organization.sameAs lists the store listings and the social profiles`, () => {
+    const org = jsonLd(readPage(l.dir)).find((b) => b['@type'] === 'Organization')
+    assert.ok(org, 'Organization JSON-LD missing')
+    for (const url of Object.values(SOCIAL)) assert.ok(org.sameAs.includes(url), `sameAs misses ${url}`)
+  })
+
   test(`${code}: links to every language`, () => {
     const html = readPage(l.dir)
     for (const o of Object.values(LOCALES)) {
@@ -94,6 +125,46 @@ for (const [code, l] of Object.entries(LOCALES)) {
     }
   })
 }
+
+// Every page with the shared footer, in every language (owner requirement 2026-12-23).
+// Legal and comparison pages exist in English only.
+const FOOTER_PAGES = [
+  ...locales.flatMap((locale) => [homePath(locale), ...SITE_PAGES.map((slug) => pagePath(locale, slug))]),
+  '/privacy/',
+  '/terms/',
+  '/delete-account/',
+  ...COMPARISONS.map((c) => `/compare/${c.slug}/`),
+]
+
+// noindex app-flow pages that have no footer at all (join fallback, OAuth
+// callback, guest web view, store fallbacks).
+const PAGES_WITHOUT_FOOTER = ['/404.html', '/auth/callback/', '/g/', '/open/new-trip/', '/open/scan/']
+
+const dirOf = (route) => route.replace(/^\/|\/$/g, '')
+
+for (const route of FOOTER_PAGES) {
+  test(`${route}: footer links to Instagram and Facebook`, () => {
+    assertSocialLinks(readPage(dirOf(route)), route)
+  })
+}
+
+test('every exported page with a footer has the social links, and no other page lacks a footer', () => {
+  const walk = (dir) =>
+    readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+      e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)],
+    )
+  const routes = walk(outDir)
+    .filter((file) => file.endsWith('.html'))
+    .map((file) => `/${path.relative(outDir, file)}`.replace(/index\.html$/, ''))
+  const withoutFooter = []
+  for (const route of routes) {
+    const html = readFileSync(path.join(outDir, route.endsWith('/') ? `${route}index.html` : route), 'utf8')
+    if (footerOf(html) === '') withoutFooter.push(route)
+    else assertSocialLinks(html, route)
+  }
+  assert.deepEqual(withoutFooter.sort(), [...PAGES_WITHOUT_FOOTER].sort(), 'a page lost the shared footer')
+  for (const route of FOOTER_PAGES) assert.ok(routes.includes(route), `${route} is not in the export`)
+})
 
 test('legal pages stay English', () => {
   assert.match(readPage('privacy'), /<html lang="en"/)
