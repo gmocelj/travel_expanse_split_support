@@ -1,6 +1,7 @@
 // Turns the parsed document and the settlement computation into what the page
 // renders. Names stay plain strings; React renders them as text nodes.
-import { computeSettlement, isCounted } from './settlement.ts'
+import { dartTrim, keyResolver, personLabels } from './person-keys.ts'
+import { computeSettlement, expenseInTripCurrency, isCounted } from './settlement.ts'
 import type { GuestTripData } from './types.ts'
 
 export interface BalanceView {
@@ -14,9 +15,16 @@ export interface PaymentView {
   key: string
   fromId: string
   toId: string
+  /** Display labels ("Ana (2)" for the second Ana, T66); the form sends the ids. */
   fromName: string
   toName: string
   amount: number
+  /**
+   * False when a side is not a current participant (a removed person, or a
+   * name an expense names without an id): the server records payments
+   * between participants only, so there is no mark-paid button.
+   */
+  canMarkPaid: boolean
 }
 
 export interface ExpenseView {
@@ -43,6 +51,7 @@ export interface GuestView {
   expiresAt: string
   /** False for a view-only link (T45): no add or mark-paid controls. */
   canWrite: boolean
+  /** Current participants with their display labels as `name` (T66); forms send the ids. */
   participants: { id: string; name: string }[]
   balances: BalanceView[]
   suggestedPayments: PaymentView[]
@@ -52,26 +61,37 @@ export interface GuestView {
 }
 
 /**
- * Names by participant id: listed participants first, then the names stored
- * with the expenses, so a removed participant still has a name.
+ * Labels by balance key: the current participants' labels ("Ana", "Ana (2)",
+ * T66) over the names stored with the expenses, so a removed participant
+ * still has a name. `''` ids (T66 G1: "no id") are skipped.
  */
-function namesById(data: GuestTripData): Map<string, string> {
+function labelsByKey(data: GuestTripData): Map<string, string> {
   const names = new Map<string, string>()
   for (const expense of data.expenses) {
     const stored = expense.participant_names ?? []
     expense.participant_ids.forEach((id, i) => {
-      if (id !== null && stored[i]) names.set(id, stored[i])
+      if (id !== null && id !== '' && stored[i]) names.set(id, stored[i])
     })
-    if (expense.payer_id !== null && expense.payer_name) names.set(expense.payer_id, expense.payer_name)
+    if (expense.payer_id !== null && expense.payer_id !== '' && expense.payer_name) {
+      names.set(expense.payer_id, expense.payer_name)
+    }
   }
-  for (const person of data.participants) names.set(person.id, person.name)
+  for (const [key, label] of personLabels(data.participants)) names.set(key, label)
   return names
 }
 
 export function buildGuestView(data: GuestTripData): GuestView {
   const listed = new Set(data.participants.map((person) => person.id))
-  const names = namesById(data)
-  const nameOf = (id: string | null) => (id === null ? '' : (names.get(id) ?? ''))
+  const labels = labelsByKey(data)
+  // A key that is no id is a name (a person an expense names without an id).
+  const labelOfKey = (key: string) => labels.get(key) ?? key
+  const resolver = keyResolver(data.participants)
+  // The app's PersonLabels.payerOf: resolved like the settlement, then labelled.
+  const payerLabel = (name: string, id: string | null) => {
+    const key = resolver.keyOf(name, id)
+    if (listed.has(key)) return labelOfKey(key)
+    return dartTrim(name) === '' ? labelOfKey(key) : name
+  }
   const settlement = computeSettlement(data)
   const tripCurrency = data.trip.currency_code
   const { start_date: start, end_date: end } = data.trip
@@ -83,18 +103,19 @@ export function buildGuestView(data: GuestTripData): GuestView {
     dateRange: start === null && end === null ? null : { start, end },
     expiresAt: data.link.expires_at,
     canWrite: data.link.can_write,
-    participants: data.participants,
+    participants: data.participants.map((person) => ({ id: person.id, name: labelOfKey(person.id) })),
     balances: settlement.balancesAfterPayments
       .filter((balance) => listed.has(balance.id))
-      .map((balance) => ({ id: balance.id, name: nameOf(balance.id), amount: balance.amount }))
+      .map((balance) => ({ id: balance.id, name: labelOfKey(balance.id), amount: balance.amount }))
       .sort((a, b) => b.amount - a.amount),
     suggestedPayments: settlement.debts.map((debt) => ({
       key: `${debt.from}|${debt.to}`,
       fromId: debt.from,
       toId: debt.to,
-      fromName: nameOf(debt.from),
-      toName: nameOf(debt.to),
+      fromName: labelOfKey(debt.from),
+      toName: labelOfKey(debt.to),
       amount: debt.amount,
+      canMarkPaid: listed.has(debt.from) && listed.has(debt.to),
     })),
     expenses: [...data.expenses]
       .sort((a, b) => b.created_at.localeCompare(a.created_at))
@@ -103,11 +124,8 @@ export function buildGuestView(data: GuestTripData): GuestView {
         name: expense.name,
         amount: expense.amount,
         currencyCode: expense.currency_code,
-        convertedAmount:
-          expense.currency_code !== tripCurrency && expense.exchange_rate !== null
-            ? expense.amount * expense.exchange_rate
-            : null,
-        payerName: nameOf(expense.payer_id) || (expense.payer_name ?? ''),
+        convertedAmount: expenseInTripCurrency(expense, tripCurrency),
+        payerName: payerLabel(expense.payer_name ?? '', expense.payer_id),
         participantCount: expense.participant_ids.length,
         category: expense.category,
         createdAt: expense.created_at,
