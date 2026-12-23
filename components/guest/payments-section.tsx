@@ -79,6 +79,9 @@ export function PaymentsSection({
       {ratePending && payments.length > 0 && (
         <p className="mt-3 text-sm text-muted-foreground">{texts.payments.ratePending}</p>
       )}
+      {canWrite && ratePending && payments.length > 0 && (
+        <p className="mt-1 text-sm text-muted-foreground">{texts.payments.markPaidAfterRate}</p>
+      )}
       {canWrite && selected && (
         <div className={`mt-4 ${cardClass} bg-background`}>
           <MarkPaidForm

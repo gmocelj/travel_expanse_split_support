@@ -271,3 +271,18 @@ test('new guest_get_trip: the in-trip name is shown, the display name is kept fo
   assert.deepEqual(parsed.participants, [{ id: 'm', name: 'Marko', display_name: 'Marko M' }])
   assert.deepEqual(buildGuestView(parsed).participants, [{ id: 'm', name: 'Marko' }])
 })
+
+// T66b (app): a key that comes out twice is spread also when the second id
+// is a removed person's or a stale one next to a current participant's name.
+for (const [label, ids] of [
+  ['a removed id', ['x', 'a1']],
+  ['a stale id of another participant', ['b', 'a1']],
+]) {
+  test(`"Ana, Ana" with ${label} next to the first Ana: each Ana owes 50, Bob is owed 100`, () => {
+    const row = expense('e', 100, 'Bob', 'b', ['Ana', 'Ana'], ids)
+    const parsed = parseGuestTrip(document(trio, [row]))
+    assert.ok(parsed)
+    const balances = Object.fromEntries(computeSettlement(parsed).balances.map((b) => [b.id, b.amount]))
+    assert.deepEqual(balances, { b: 100, a1: -50, a2: -50 })
+  })
+}

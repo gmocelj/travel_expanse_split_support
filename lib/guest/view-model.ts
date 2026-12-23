@@ -24,7 +24,9 @@ export interface PaymentView {
   /**
    * False when a side is not a current participant (a removed person, or a
    * name an expense names without an id): the server records payments
-   * between participants only, so there is no mark-paid button.
+   * between participants only. Also false while an expense waits for its
+   * exchange rate: the suggested amount leaves it out, so a recorded debt
+   * would be wrong (F4). No mark-paid button then.
    */
   canMarkPaid: boolean
 }
@@ -127,7 +129,7 @@ export function buildGuestView(data: GuestTripData): GuestView {
       fromName: labelOfKey(debt.from),
       toName: labelOfKey(debt.to),
       amount: debt.amount,
-      canMarkPaid: listed.has(debt.from) && listed.has(debt.to),
+      canMarkPaid: listed.has(debt.from) && listed.has(debt.to) && settlement.ratePendingExpenses === 0,
     })),
     expenses: [...data.expenses]
       .sort((a, b) => b.created_at.localeCompare(a.created_at))

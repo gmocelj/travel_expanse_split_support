@@ -38,10 +38,10 @@
 // - people are resolved and labelled in lib/guest/person-keys.ts (the app's
 //   _PersonKeyResolver and personLabelsById, T66). A key that comes out twice
 //   for one row is spread over the people sharing the name also when the row
-//   has paired ids: guest_get_trip turns an id-less row's names into the
-//   first such person's id, where the app spreads the names. A row stored
-//   with the same id twice (the app never writes one) is spread here and
-//   collapsed in the app;
+//   has paired ids, as the app does since T66b: the same id twice
+//   (guest_get_trip turns an id-less row's names into the first such
+//   person's id), a removed id next to a current participant's name, or a
+//   stale id next to another participant's name;
 // - an older server (before app migration 20261219120000) sends no
 //   expenses[].updated_at, settlements[].created_at or deleted_expenses. Then
 //   an edit or a deletion after a payment cannot be told apart from exchange

@@ -240,3 +240,27 @@ test('L-B: the page shows the rate notes instead of "settled up" or "nobody owes
   assert.match(view, /ratePendingExpenses=\{view\.ratePendingExpenses\}/)
   assert.match(view, /ratePending=\{view\.ratePendingExpenses > 0\}/)
 })
+
+test("F2: an expense rate of 0 or below is no rate (the app's validExchangeRate): 1:1, never pending", () => {
+  for (const rate of [0, -1]) {
+    const expense = dinner({ amount: 100, currency: 'GBP', rate, rateCurrency: 'USD' })
+    const parsed = parse(document([], expense))
+    const result = computeSettlement(parsed)
+    assert.equal(result.debts[0].amount, 50, `rate ${rate}`)
+    assert.equal(result.ratePendingExpenses, 0)
+    const view = buildGuestView(parsed)
+    assert.equal(view.expenses[0].convertedAmount, null)
+    assert.equal(view.expenses[0].ratePending, false)
+    assert.equal(view.expenses[0].counted, true)
+  }
+})
+
+test('F4: while an expense waits for its rate, no suggested payment can be marked paid', () => {
+  const view = buildGuestView(parse(withExpenses([dinner(), pending()])))
+  assert.equal(view.suggestedPayments.length, 1)
+  assert.equal(view.suggestedPayments[0].canMarkPaid, false)
+  assert.equal(buildGuestView(parse(withExpenses([dinner()]))).suggestedPayments[0].canMarkPaid, true)
+  const payments = readFileSync(path.join(root, 'components', 'guest', 'payments-section.tsx'), 'utf8')
+  assert.match(payments, /canWrite && ratePending && payments\.length > 0 && \(/)
+  assert.match(payments, /\{texts\.payments\.markPaidAfterRate\}/)
+})

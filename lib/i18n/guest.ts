@@ -25,7 +25,17 @@ export interface GuestTexts {
     /** Instead of "settled" for a person in such an expense. */
     ratePendingPerson: string
   }
-  payments: { title: string; none: string; ratePending: string; line: string; markPaid: string; markPaidLabel: string }
+  payments: {
+    title: string
+    none: string
+    /** Some expenses wait for an exchange rate update (with or without suggested payments). */
+    ratePending: string
+    /** Instead of "Mark paid" while they wait (F4). */
+    markPaidAfterRate: string
+    line: string
+    markPaid: string
+    markPaidLabel: string
+  }
   expenses: {
     title: string
     empty: string
@@ -111,7 +121,8 @@ export const guestTexts: Record<Locale, GuestTexts> = {
     payments: {
       title: 'Suggested payments',
       none: 'Nobody owes anything right now.',
-      ratePending: 'Some expenses are not counted yet while their exchange rate is being updated, so these payments may still change.',
+      ratePending: 'Some expenses are waiting for an exchange rate update; debts may still change.',
+      markPaidAfterRate: 'You can mark a payment once the rate is updated.',
       line: '{from} pays {to}',
       markPaid: 'Mark paid',
       markPaidLabel: 'Mark as paid: {from} pays {to} {amount}',
@@ -253,7 +264,8 @@ export const guestTexts: Record<Locale, GuestTexts> = {
     payments: {
       title: 'Predložene uplate',
       none: 'Trenutno niko ništa ne duguje.',
-      ratePending: 'Neki troškovi još nisu uračunati dok se njihov kurs ažurira, pa se ova plaćanja još mogu promeniti.',
+      ratePending: 'Neki troškovi čekaju ažuriranje kursa; dugovi se još mogu promeniti.',
+      markPaidAfterRate: 'Plaćanje možeš da označiš kad se kurs ažurira.',
       line: '{from} plaća {to}',
       markPaid: 'Označi kao plaćeno',
       markPaidLabel: 'Označi kao plaćeno: {from} plaća {to} {amount}',
@@ -395,7 +407,8 @@ export const guestTexts: Record<Locale, GuestTexts> = {
     payments: {
       title: 'Predložene uplate',
       none: 'Trenutno nitko ništa ne duguje.',
-      ratePending: 'Neki troškovi još nisu uračunati dok se njihov tečaj ažurira, pa se ova plaćanja još mogu promijeniti.',
+      ratePending: 'Neki troškovi čekaju ažuriranje tečaja; dugovi se još mogu promijeniti.',
+      markPaidAfterRate: 'Plaćanje možeš označiti kad se tečaj ažurira.',
       line: '{from} plaća {to}',
       markPaid: 'Označi kao plaćeno',
       markPaidLabel: 'Označi kao plaćeno: {from} plaća {to} {amount}',
@@ -537,7 +550,8 @@ export const guestTexts: Record<Locale, GuestTexts> = {
     payments: {
       title: 'Predložene uplate',
       none: 'Trenutno niko ništa ne duguje.',
-      ratePending: 'Neki troškovi još nisu uračunati dok se njihov kurs ažurira, pa se ova plaćanja još mogu promijeniti.',
+      ratePending: 'Neki troškovi čekaju ažuriranje kursa; dugovi se još mogu promijeniti.',
+      markPaidAfterRate: 'Plaćanje možeš označiti kad se kurs ažurira.',
       line: '{from} plaća {to}',
       markPaid: 'Označi kao plaćeno',
       markPaidLabel: 'Označi kao plaćeno: {from} plaća {to} {amount}',
@@ -679,7 +693,8 @@ export const guestTexts: Record<Locale, GuestTexts> = {
     payments: {
       title: 'Предлагаемые платежи',
       none: 'Сейчас никто никому не должен.',
-      ratePending: 'Некоторые расходы пока не учтены, пока обновляется их курс, поэтому эти платежи ещё могут измениться.',
+      ratePending: 'Некоторые расходы ждут обновления курса; долги ещё могут измениться.',
+      markPaidAfterRate: 'Отметить платёж можно после обновления курса.',
       line: '{from} платит {to}',
       markPaid: 'Отметить оплаченным',
       markPaidLabel: 'Отметить оплаченным: {from} платит {to} {amount}',
@@ -821,7 +836,8 @@ export const guestTexts: Record<Locale, GuestTexts> = {
     payments: {
       title: 'Vorgeschlagene Zahlungen',
       none: 'Im Moment schuldet niemand etwas.',
-      ratePending: 'Einige Ausgaben sind noch nicht berücksichtigt, während ihr Wechselkurs aktualisiert wird. Diese Zahlungen können sich daher noch ändern.',
+      ratePending: 'Einige Ausgaben warten auf einen aktualisierten Wechselkurs; die Schulden können sich noch ändern.',
+      markPaidAfterRate: 'Du kannst eine Zahlung markieren, sobald der Kurs aktualisiert ist.',
       line: '{from} zahlt an {to}',
       markPaid: 'Als bezahlt markieren',
       markPaidLabel: 'Als bezahlt markieren: {from} zahlt {amount} an {to}',
@@ -963,7 +979,8 @@ export const guestTexts: Record<Locale, GuestTexts> = {
     payments: {
       title: 'Pagos sugeridos',
       none: 'Ahora mismo nadie debe nada.',
-      ratePending: 'Algunos gastos aún no se incluyen mientras se actualiza su tipo de cambio, así que estos pagos todavía pueden cambiar.',
+      ratePending: 'Algunos gastos esperan un tipo de cambio actualizado; las deudas aún pueden cambiar.',
+      markPaidAfterRate: 'Podrás marcar un pago cuando se actualice el tipo de cambio.',
       line: '{from} paga a {to}',
       markPaid: 'Marcar como pagado',
       markPaidLabel: 'Marcar como pagado: {from} paga {amount} a {to}',
