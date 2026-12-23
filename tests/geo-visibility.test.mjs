@@ -71,7 +71,7 @@ for (const locale of LOCALES) {
       `https://apps.apple.com/app/trevvy/id${APP_STORE_ID}`,
       `https://play.google.com/store/apps/details?id=${PLAY_PACKAGE}`,
       'https://www.instagram.com/trevvy.app/',
-      'https://www.facebook.com/1611131488739642',
+      'https://www.facebook.com/people/Trevvy/61597287161160/',
     ])
   })
 }

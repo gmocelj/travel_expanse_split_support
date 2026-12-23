@@ -35,7 +35,7 @@ function readPage(dir) {
 // Social profiles; the source of truth is lib/social-links.ts.
 const SOCIAL = {
   Instagram: 'https://www.instagram.com/trevvy.app/',
-  Facebook: 'https://www.facebook.com/1611131488739642',
+  Facebook: 'https://www.facebook.com/people/Trevvy/61597287161160/',
 }
 
 function footerOf(html) {
