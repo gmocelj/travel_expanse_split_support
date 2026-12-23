@@ -105,7 +105,7 @@ export const COMPARISONS: readonly Comparison[] = [
       {
         topic: 'Receipts',
         trevvy:
-          'Premium or Trip Pass: reads the fiscal QR code on receipts from Croatia, Montenegro, Serbia, Republika Srpska and Slovenia; OCR for printed receipts elsewhere. No item-by-item split.',
+          'Premium or Trip Pass: reads the fiscal QR code on receipts from Croatia, Serbia, Republika Srpska and Slovenia; OCR for printed receipts elsewhere. No item-by-item split.',
         competitor: 'Splitwise Pro lists “Receipt scanning” and “Itemization”.',
         better: 'competitor',
         sources: [SPLITWISE_PRO],
