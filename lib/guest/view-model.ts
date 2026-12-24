@@ -1,6 +1,6 @@
 // Turns the parsed document and the settlement computation into what the page
 // renders. Names stay plain strings; React renders them as text nodes.
-import { dartTrim, keyResolver, personLabels } from './person-keys.ts'
+import { dartTrim, inPersonListOrder, keyResolver, personLabels } from './person-keys.ts'
 import { computeSettlement, expenseInTripCurrency, isCounted, isRatePending } from './settlement.ts'
 import type { GuestTripData } from './types.ts'
 
@@ -57,7 +57,7 @@ export interface GuestView {
   expiresAt: string
   /** False for a view-only link (T45): no add or mark-paid controls. */
   canWrite: boolean
-  /** Current participants with their display labels as `name` (T66); forms send the ids. */
+  /** Current participants with their display labels as `name` (T66), in list order (by name, twins in label order, T79); forms send the ids. */
   participants: { id: string; name: string }[]
   balances: BalanceView[]
   suggestedPayments: PaymentView[]
@@ -112,7 +112,7 @@ export function buildGuestView(data: GuestTripData): GuestView {
     dateRange: start === null && end === null ? null : { start, end },
     expiresAt: data.link.expires_at,
     canWrite: data.link.can_write,
-    participants: data.participants.map((person) => ({ id: person.id, name: labelOfKey(person.id) })),
+    participants: inPersonListOrder(data.participants).map((person) => ({ id: person.id, name: labelOfKey(person.id) })),
     balances: settlement.balancesAfterPayments
       .filter((balance) => listed.has(balance.id))
       .map((balance) => ({

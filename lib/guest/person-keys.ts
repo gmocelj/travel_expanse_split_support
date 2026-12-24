@@ -31,6 +31,24 @@ export function personNameKey(name: string): string {
   return dartTrim(name).replace(/\u0130/g, 'I').normalize('NFC').toLowerCase()
 }
 
+/** Text that starts with a letter or digit, in any script. */
+const startsWithLetterOrDigit = /^[\p{L}\p{N}]/u
+
+/**
+ * Whether [name] extends [base] (the app's `isExtendedPersonName`, T79): by
+ * name key, it starts with [base] and the next character is not a letter or
+ * digit ("Ana B", "Ana (2)", "Ana-Marija" and "Ana P." extend "Ana";
+ * "Anastasia" and "Ana" do not). That is how the duplicate-name advice
+ * renames one of two twins (T66), so a row that stores [base] next to the id
+ * of a participant now called [name] most likely stores their former name.
+ */
+export function isExtendedPersonName(name: string, base: string): boolean {
+  const baseKey = personNameKey(base)
+  const nameKey = personNameKey(name)
+  if (baseKey === '' || nameKey.length <= baseKey.length) return false
+  return nameKey.startsWith(baseKey) && !startsWithLetterOrDigit.test(nameKey.slice(baseKey.length))
+}
+
 /** A participant's balance key: the id, else the name. */
 function keyOfParticipant(person: GuestParticipant): string {
   return person.id === '' ? person.name : person.id
@@ -72,10 +90,25 @@ export function personLabels(participants: readonly GuestParticipant[]): Map<str
 }
 
 /**
+ * [participants] in the order lists of people show them (the app's
+ * `inPersonListOrder`, T79): by name key, compared by UTF-16 code unit as
+ * Dart's `compareTo` does, and people with the same name in label order
+ * ("Ana" before "Ana (2)"). The list order is the label order here, and the
+ * sort is stable.
+ */
+export function inPersonListOrder<T extends Pick<GuestParticipant, 'name'>>(participants: readonly T[]): T[] {
+  const keyed = participants.map((person) => ({ person, key: personNameKey(person.name) }))
+  keyed.sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0))
+  return keyed.map(({ person }) => person)
+}
+
+/**
  * Maps the people named on an expense row to balance keys (the app's
  * `_PersonKeyResolver`). The expense list shows the row's names, so the
  * names decide: a stored id of a current participant is ignored only when
- * the row's name belongs to a different current participant (a stale id).
+ * the row's name belongs to a different current participant (a stale id),
+ * unless the id's person is now called something that extends the row's
+ * name (a renamed twin, T79).
  * Names match a participant's name or display name (G2, which guest rows
  * store). A name several people have resolves to the first in label order.
  */
@@ -122,8 +155,12 @@ export function keyResolver(participants: readonly GuestParticipant[]): KeyResol
       // participant's name (or id) moves the row to them, as in the app.
       return isKnown(name) ? resolveName(name) : id
     }
-    // The id, unless the name belongs to a different current participant.
-    return idNames.has(name) || !isKnown(name) ? id : resolveName(name)
+    // The id, unless the name belongs to a different current participant
+    // (a stale id, T48 B3) and is not a former name of the id's person: one
+    // their name extends ("Ana" for "Ana B": a twin renamed on another phone
+    // after the row was recorded, T79).
+    const keepsId = idNames.has(name) || !isKnown(name) || [...idNames].some((own) => isExtendedPersonName(own, name))
+    return keepsId ? id : resolveName(name)
   }
 
   /**
