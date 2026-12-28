@@ -1,7 +1,21 @@
 // Turns the parsed document and the settlement computation into what the page
 // renders. Names stay plain strings; React renders them as text nodes.
-import { dartTrim, inPersonListOrder, keyResolver, personLabels } from './person-keys.ts'
-import { computeSettlement, expenseInTripCurrency, isCounted, isRatePending } from './settlement.ts'
+import {
+  dartTrim,
+  freePersonLabel,
+  inPersonListOrder,
+  keyResolver,
+  personLabels,
+  personNameKey,
+  takenPersonNameKeys,
+} from './person-keys.ts'
+import {
+  computeSettlement,
+  expenseInTripCurrency,
+  isCounted,
+  isRatePending,
+  storedNamesById,
+} from './settlement.ts'
 import type { GuestTripData } from './types.ts'
 
 export interface BalanceView {
@@ -68,39 +82,62 @@ export interface GuestView {
   ratePendingExpenses: number
 }
 
+/** Plain code-unit order (the app's String.compareTo), not localeCompare. */
+function compareCodeUnits(a: string, b: string): number {
+  if (a < b) return -1
+  return a > b ? 1 : 0
+}
+
 /**
- * Labels by balance key: the current participants' labels ("Ana", "Ana (2)",
- * T66) over the names stored with the expenses, so a removed participant
- * still has a name. `''` ids (T66 G1: "no id") are skipped.
+ * Labels by balance key (the app's `PersonLabels` with the settlement's
+ * balance keys, T123): the current participants' labels ("Ana", "Ana (2)",
+ * T66), then every other balance key (a removed person) labelled with its
+ * stored name, numbered when a current participant or an earlier removed
+ * person has that name or label ("Ana (2) (2)"). Removed people are taken in
+ * the app's key order: the app keys them by the stored name, the page by id,
+ * so by stored name, then id.
  */
-function labelsByKey(data: GuestTripData): Map<string, string> {
-  const names = new Map<string, string>()
-  for (const expense of data.expenses) {
-    const stored = expense.participant_names ?? []
-    expense.participant_ids.forEach((id, i) => {
-      if (id !== null && id !== '' && stored[i]) names.set(id, stored[i])
-    })
-    if (expense.payer_id !== null && expense.payer_id !== '' && expense.payer_name) {
-      names.set(expense.payer_id, expense.payer_name)
-    }
+function labelsByKey(
+  participants: GuestTripData['participants'],
+  balanceKeys: readonly string[],
+  storedName: (key: string) => string,
+): { labels: Map<string, string>; taken: Set<string> } {
+  const labels = personLabels(participants)
+  const taken = takenPersonNameKeys(participants, labels)
+  const others = balanceKeys
+    .filter((key) => !labels.has(key) && dartTrim(key) !== '')
+    .sort((a, b) => compareCodeUnits(storedName(a), storedName(b)) || compareCodeUnits(a, b))
+  for (const key of others) {
+    const label = freePersonLabel(storedName(key), taken)
+    labels.set(key, label)
+    taken.add(personNameKey(label))
   }
-  for (const [key, label] of personLabels(data.participants)) names.set(key, label)
-  return names
+  return { labels, taken }
 }
 
 export function buildGuestView(data: GuestTripData): GuestView {
   const listed = new Set(data.participants.map((person) => person.id))
-  const labels = labelsByKey(data)
+  const stored = storedNamesById(data.expenses)
   // A key that is no id is a name (a person an expense names without an id).
-  const labelOfKey = (key: string) => labels.get(key) ?? key
+  const storedName = (key: string) => stored.get(key) ?? key
+  const settlement = computeSettlement(data)
+  const currentLabels = personLabels(data.participants)
+  const takenByCurrent = takenPersonNameKeys(data.participants, currentLabels)
+  const { labels, taken } = labelsByKey(
+    data.participants,
+    settlement.balances.map((balance) => balance.id),
+    storedName,
+  )
+  const labelOfKey = (key: string) => labels.get(key) ?? freePersonLabel(storedName(key), taken)
   const resolver = keyResolver(data.participants)
-  // The app's PersonLabels.payerOf: resolved like the settlement, then labelled.
+  // The app's PersonLabels.payerOf in the expense list (PersonLabels over the
+  // current participants only): resolved like the settlement, then labelled;
+  // a removed payer keeps the stored name unless a current person has it.
   const payerLabel = (name: string, id: string | null) => {
     const key = resolver.keyOf(name, id)
     if (listed.has(key)) return labelOfKey(key)
-    return dartTrim(name) === '' ? labelOfKey(key) : name
+    return dartTrim(name) === '' ? labelOfKey(key) : freePersonLabel(name, takenByCurrent)
   }
-  const settlement = computeSettlement(data)
   const ratePendingPeople = new Set(settlement.ratePendingPeople)
   const tripCurrency = data.trip.currency_code
   const { start_date: start, end_date: end } = data.trip

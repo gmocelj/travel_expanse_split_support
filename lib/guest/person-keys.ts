@@ -90,6 +90,36 @@ export function personLabels(participants: readonly GuestParticipant[]): Map<str
 }
 
 /**
+ * The name keys a label for someone who is not a current participant must
+ * not take (the app's `takenPersonNameKeys`, T123): every current
+ * participant's name and label ([labels], from [personLabels]).
+ */
+export function takenPersonNameKeys(
+  participants: readonly GuestParticipant[],
+  labels: ReadonlyMap<string, string>,
+): Set<string> {
+  return new Set([
+    ...named(participants).map((person) => personNameKey(person.name)),
+    ...[...labels.values()].map(personNameKey),
+  ])
+}
+
+/**
+ * The label of a person who is not a current participant (a removed person,
+ * the app's `freePersonLabel`, T123), stored as [name]: [name] itself when its
+ * name key is not in [taken], else "{name} ({n})" with the first free n from
+ * 2 ("Ana (2) (2)"), so a label never equals another person's name or label.
+ * [taken] is not changed.
+ */
+export function freePersonLabel(name: string, taken: ReadonlySet<string>): string {
+  if (!taken.has(personNameKey(name))) return name
+  const base = dartTrim(name)
+  let n = 2
+  while (taken.has(personNameKey(`${base} (${n})`))) n++
+  return `${base} (${n})`
+}
+
+/**
  * [participants] in the order lists of people show them (the app's
  * `inPersonListOrder`, T79): by name key, compared by UTF-16 code unit as
  * Dart's `compareTo` does, and people with the same name in label order
@@ -164,28 +194,43 @@ export function keyResolver(participants: readonly GuestParticipant[]): KeyResol
   }
 
   /**
-   * [keys] with every key that occurs more than once given, occurrence by
-   * occurrence, to the current participants with that name key in label
-   * order (skipping people named once elsewhere in the row), when there are
-   * enough of them (the app's `_spreadRepeatedKeys`, T66). An old row
-   * without ids that names "Ana" twice with two Anas in the trip charges
-   * both; guest_get_trip resolves such names to the first Ana's id twice,
-   * which is why the spread applies to paired ids here too.
+   * [keys] with the keys that occur more than once spread over the current
+   * participants sharing their name key, one name-key group at a time (the
+   * app's `_spreadRepeatedKeys`, T66, T120 item 3). In a group, the positions
+   * holding one of its repeated keys need as many candidates (the group's
+   * people not named once elsewhere in the row, in label order). With enough
+   * of them, the people the positions get are the repeated keys themselves
+   * plus the first other candidates, given to the positions in label order:
+   * nobody an entry is read as drops out, and two repeated keys of one group
+   * never share a candidate. With too few candidates the keys stay (the
+   * settlement counts such a person once). An old row without ids that names
+   * "Ana" twice with two Anas in the trip charges both; guest_get_trip
+   * resolves such names to the first Ana's id twice, which is why the spread
+   * applies to paired ids here too.
    */
   const spreadRepeatedKeys = (keys: string[]): string[] => {
     const counts = new Map<string, number>()
     for (const key of keys) counts.set(key, (counts.get(key) ?? 0) + 1)
     if ([...counts.values()].every((count) => count === 1)) return keys
     const single = new Set([...counts].filter(([, count]) => count === 1).map(([key]) => key))
-    const result = [...keys]
+    const repeatedByGroup = new Map<string, Set<string>>()
     for (const [key, count] of counts) {
       const nameKey = nameKeyOf.get(key)
       if (count < 2 || nameKey === undefined) continue
-      const candidates = participantKeys.filter((k) => nameKeyOf.get(k) === nameKey && !single.has(k))
-      if (candidates.length < count) continue
-      let next = 0
-      keys.forEach((k, i) => {
-        if (k === key) result[i] = candidates[next++]
+      const group = repeatedByGroup.get(nameKey) ?? new Set<string>()
+      group.add(key)
+      repeatedByGroup.set(nameKey, group)
+    }
+    const result = [...keys]
+    for (const [nameKey, repeated] of repeatedByGroup) {
+      const positions = keys.flatMap((key, i) => (repeated.has(key) ? [i] : []))
+      const candidates = participantKeys.filter((key) => nameKeyOf.get(key) === nameKey && !single.has(key))
+      if (candidates.length < positions.length) continue
+      const others = candidates.filter((key) => !repeated.has(key)).slice(0, positions.length - repeated.size)
+      const chosen = new Set([...repeated, ...others])
+      const people = candidates.filter((key) => chosen.has(key))
+      positions.forEach((position, j) => {
+        result[position] = people[j]
       })
     }
     return result
