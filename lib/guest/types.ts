@@ -68,8 +68,19 @@ export interface GuestDeletedExpense {
 
 export interface GuestSettlement {
   id: string
-  from_person_id: string
-  to_person_id: string
+  /**
+   * Null when the side has no id: the app records a payment of a removed
+   * person's name-keyed debt with the name only (app T123); [from_person]
+   * then names the side.
+   */
+  from_person_id: string | null
+  to_person_id: string | null
+  /**
+   * The stored side names (app T130, migration 20261228130000); absent from
+   * an older server, which sends payments with both ids only.
+   */
+  from_person?: string
+  to_person?: string
   amount: number
   currency_code: string
   payment_date: number | string

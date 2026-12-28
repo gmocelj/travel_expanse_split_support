@@ -1,6 +1,7 @@
 // Client of the guest Edge Function (design 05a § 7, § 9). The token travels
 // in the POST body only, is never logged, and is not stored by this module.
 import { isGuestErrorCode, type GuestErrorCode } from './errors.ts'
+import { dartTrim } from './person-keys.ts'
 import type {
   GuestDeletedExpense,
   GuestExpense,
@@ -201,13 +202,21 @@ function parseDeletedExpense(value: unknown): GuestDeletedExpense | null {
   }
 }
 
+/** A side needs an id or (app T130) a non-blank stored name. */
+function isNamedSide(id: string | null, name: string | null): boolean {
+  return id !== null || (name !== null && dartTrim(name) !== '')
+}
+
 function parseSettlement(value: unknown): GuestSettlement | null {
   if (!isRecord(value)) return null
   const id = str(value.id)
   const from = str(value.from_person_id)
   const to = str(value.to_person_id)
+  // T130: absent (older server) stays absent.
+  const fromName = str(value.from_person)
+  const toName = str(value.to_person)
   const amount = num(value.amount)
-  if (id === null || from === null || to === null || amount === null) return null
+  if (id === null || amount === null || !isNamedSide(from, fromName) || !isNamedSide(to, toName)) return null
   const paymentDate = num(value.payment_date) ?? str(value.payment_date) ?? 0
   const settlement: GuestSettlement = {
     id,
@@ -218,6 +227,8 @@ function parseSettlement(value: unknown): GuestSettlement | null {
     payment_date: paymentDate,
     via_guest: value.via_guest === true,
   }
+  if (fromName !== null) settlement.from_person = fromName
+  if (toName !== null) settlement.to_person = toName
   const status = str(value.status)
   if (status !== null) settlement.status = status
   const original = num(value.original_debt_amount)
