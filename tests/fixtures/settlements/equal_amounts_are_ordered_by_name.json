@@ -69,10 +69,10 @@
   },
   "expected": {
     "balances": {
-      "p-dave": -10.0,
-      "p-carol": -10.0,
+      "p-alice": 10.0,
       "p-bob": 10.0,
-      "p-alice": 10.0
+      "p-carol": -10.0,
+      "p-dave": -10.0
     },
     "debts_before_settlements": [
       {

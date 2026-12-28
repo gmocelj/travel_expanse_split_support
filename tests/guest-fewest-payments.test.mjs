@@ -62,6 +62,8 @@ const SPOT_CHECKS = {
   stored_rate_difference_is_owed: ['bob>alice 0.15'],
   drift_with_two_receivers_is_settled: [],
   payment_with_a_removed_person_is_ignored: ['bob>alice 50'],
+  // App T123: a removed person still in an expense has a balance; their payment counts.
+  payment_by_a_removed_person_with_a_debt_counts: ['bob>alice 30'],
   unpaid_debt_stays_when_someone_else_pays: ['bob>ana 4'],
   new_expense_after_payments_stays: ['bob>alice 5'],
   expense_deleted_after_payments_is_owed: ['bob>alice 2', 'bob>carol 2'],

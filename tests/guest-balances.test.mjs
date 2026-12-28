@@ -37,8 +37,12 @@ test('there are fixtures for every split type, settlement status and foreign cur
 for (const file of files) {
   test(`balances and suggested payments match the app: ${file}`, () => {
     const fixture = JSON.parse(readFileSync(path.join(dir, file), 'utf8'))
-    // Through the response parser, as the page does.
-    const parsed = parseGuestTrip({ ...fixture.input, link: { expires_at: '2030-01-01T00:00:00Z' } })
+    // Through the response parser, as the page does, with the participants in
+    // the order guest_get_trip sends them (created_at, then id; the page reads
+    // that order as the app's label order). The fixtures carry no created_at,
+    // so the app orders them by key (id), and so would the server.
+    const participants = [...fixture.input.participants].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0))
+    const parsed = parseGuestTrip({ ...fixture.input, participants, link: { expires_at: '2030-01-01T00:00:00Z' } })
     assert.ok(parsed, 'fixture input is a valid guest_get_trip document')
 
     const result = computeSettlement(parsed)

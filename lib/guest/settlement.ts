@@ -12,7 +12,13 @@
 // - keys are participant ids (the guest document always has them), the app
 //   keys by display name at the end; a removed person (an id that is no
 //   current participant next to a name nobody has) keeps the id, where the
-//   app keys them by the stored name;
+//   app keys them by the stored name (debts are still ordered by that name);
+// - a payment counts when both sides have a balance (app T123): the current
+//   participants and a removed person still in an expense. The document
+//   carries a payment's ids only, so a payment the app recorded for a removed
+//   person's name-keyed debt (no id on that side) cannot be matched to them
+//   here: the parser drops a side without an id, and the debt stays listed
+//   until guest_get_trip sends the payment's names;
 // - an expense whose payer or a participant the server could not resolve to a
 //   participant id (an app-made expense naming nobody in the trip) is left
 //   out; the app would key it by the bare name. The page lists it and says
@@ -505,11 +511,30 @@ function changeTimesKnown(input: SettlementInput, counted: readonly GuestSettlem
 }
 
 /**
+ * The balance keys (payer, receiver) of [settlement]'s sides, resolved like an
+ * expense's sides (the app's `_sidesWithBalance`, T123), or null when one of
+ * them is no one with a balance ([known]: the current participants and every
+ * key an expense side resolves to, so a removed person still in an expense).
+ * Such a payment would create a balance from nothing, so it moves no money
+ * (T50). The guest document carries the sides' ids only (no names).
+ */
+function sidesWithBalance(
+  settlement: GuestSettlement,
+  resolver: KeyResolver,
+  known: ReadonlySet<string>,
+): { from: string; to: string } | null {
+  const from = resolver.keyOf('', settlement.from_person_id)
+  const to = resolver.keyOf('', settlement.to_person_id)
+  return known.has(from) && known.has(to) ? { from, to } : null
+}
+
+/**
  * The expense balances after the completed payments (Website port § 5; the
  * app's balancesAfterPayments). A counted payment ([countsPayment]: completed,
- * in the trip currency or with a stored rate for it, T64; between two current
- * participants) adds what it counts as ([paymentInTripCurrency]) to the payer's
- * balance and takes it from the receiver's, in id order. Exchange-rate drift
+ * in the trip currency or with a stored rate for it, T64; between two people
+ * with a balance, [sidesWithBalance], T123) adds what it counts as
+ * ([paymentInTripCurrency]) to the payer's balance and takes it from the
+ * receiver's, in id order. Exchange-rate drift
  * after the payments is absorbed all or nothing: only when every person is
  * within 0.01, or took part in a payment, changed no expense at or after
  * their latest payment and is within 0.5% of their net rate-dependent
@@ -523,14 +548,16 @@ export function balancesAfterPayments(
   now: number = Date.now(),
 ): Amounts {
   const after = new Map(balances)
-  const current = new Set(keyResolver(input.participants).participantKeys)
+  const resolver = keyResolver(input.participants)
+  const known = new Set([...resolver.participantKeys, ...balances.keys()])
   const tripCurrency = input.trip.currency_code
-  const counted = byId(input.settlements).filter(
-    (s) => countsPayment(s, tripCurrency) && current.has(s.from_person_id) && current.has(s.to_person_id),
-  )
+  const counted = byId(input.settlements).flatMap((settlement) => {
+    if (!countsPayment(settlement, tripCurrency)) return []
+    const sides = sidesWithBalance(settlement, resolver, known)
+    return sides === null ? [] : [{ settlement, ...sides }]
+  })
   const lastPayment = new Map<string, number>()
-  for (const settlement of counted) {
-    const { from_person_id: from, to_person_id: to } = settlement
+  for (const { settlement, from, to } of counted) {
     const amount = paymentInTripCurrency(settlement, tripCurrency) ?? 0
     after.set(from, (after.get(from) ?? 0) + amount)
     after.set(to, (after.get(to) ?? 0) - amount)
@@ -541,7 +568,10 @@ export function balancesAfterPayments(
     for (const person of [from, to]) lastPayment.set(person, Math.max(lastPayment.get(person) ?? 0, paidAt))
   }
 
-  const driftAllowed = changeTimesKnown(input, counted)
+  const driftAllowed = changeTimesKnown(
+    input,
+    counted.map(({ settlement }) => settlement),
+  )
   const isRateDrift = (id: string, remainder: number): boolean => {
     if (Math.abs(remainder) <= DEBT_THRESHOLD) return true
     if (!driftAllowed) return false
@@ -560,10 +590,31 @@ export function balancesAfterPayments(
   return after
 }
 
+/**
+ * The names stored with the expenses by participant id, so a removed
+ * participant still has a name. `''` ids (T66 G1: "no id") are skipped.
+ */
+export function storedNamesById(expenses: readonly GuestExpense[]): Map<string, string> {
+  const names = new Map<string, string>()
+  for (const expense of expenses) {
+    const stored = expense.participant_names ?? []
+    expense.participant_ids.forEach((id, i) => {
+      if (id !== null && id !== '' && stored[i]) names.set(id, stored[i])
+    })
+    if (expense.payer_id !== null && expense.payer_id !== '' && expense.payer_name) {
+      names.set(expense.payer_id, expense.payer_name)
+    }
+  }
+  return names
+}
+
 export function computeSettlement(input: SettlementInput): SettlementResult {
   const { balances, exposure, lastChange, ratePendingExpenses, ratePendingPeople } = calculateBalances(input)
   const after = balancesAfterPayments(balances, exposure, lastChange, input)
-  const names = new Map<string, string>(input.participants.map((person) => [person.id, person.name]))
+  // Debts are ordered by name, then key. The app keys a removed person by the
+  // stored name, so a removed person's id is ordered by that name here.
+  const names = storedNamesById(input.expenses)
+  for (const person of input.participants) names.set(person.id, person.name)
   const nameOf = (id: string) => names.get(id) ?? id
   return {
     balances: [...balances].map(([id, amount]) => ({ id, amount })),
