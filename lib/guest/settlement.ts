@@ -10,19 +10,16 @@
 //
 // Differences, on purpose:
 // - keys are participant ids (the guest document always has them), the app
-//   keys by display name at the end; a removed person (an id that is no
-//   current participant next to a name nobody has) keeps the id, where the
-//   app keys them by the stored name (debts are still ordered by that name);
+//   keys by display name at the end. A removed person (an id that is no
+//   current participant's) is keyed by the stored name, as in the app (T158),
+//   so two removed ids stored as "Carl" are one person with one debt;
 // - a payment counts when both sides have a balance (app T123): the current
 //   participants and a removed person still in an expense. A side resolves
 //   like the app's (`keyOf(name, id)`, with the stored names guest_get_trip
-//   sends since app migration 20261228130000, T130; an older server sends
-//   ids only, read with no name). A side the app keys by a removed person's
-//   stored name (no id, or an id that no expense carries) is matched to the
-//   removed key(s) whose expense rows store exactly that name, since the
-//   page keys a removed person by id; when several removed people store one
-//   name (one key in the app), the amount is spread over them
-//   (`sidesWithBalance`);
+//   sends since app migration 20261228130000, T130). The server sends a
+//   deleted expense with ids only, and an older server a payment with ids
+//   only: a removed id there is read with the name its expense rows store
+//   (`sideName`), where the app has the row's own name;
 // - an expense whose payer or a participant the server could not resolve to a
 //   participant id (an app-made expense naming nobody in the trip) is left
 //   out; the app would key it by the bare name. The page lists it and says
@@ -336,6 +333,23 @@ function isRateDependent(expense: GuestExpense, tripCurrency: string): boolean {
   return expense.currency_code !== tripCurrency && storedRateFor(expense, tripCurrency) === null
 }
 
+type SideName = (name: string, id: string | null) => string
+
+/**
+ * The name a side stored as `name` next to `id` is read with: `name`, or, for
+ * a removed id sent without one (a deleted expense; a payment from an older
+ * server), the name that id's expense rows store, as the app reads the row's
+ * own name. A removed person is keyed by that name ([KeyResolver.keyOf]).
+ */
+function sideNamer(input: SettlementInput): SideName {
+  const current = new Set(input.participants.map((person) => person.id))
+  const stored = storedNamesById(input.expenses)
+  return (name, id) => {
+    if (dartTrim(name) !== '' || id === null || current.has(id)) return name
+    return stored.get(id) ?? name
+  }
+}
+
 function calculateBalances(input: SettlementInput): Balances {
   const balance: Amounts = new Map()
   const exposure: Amounts = new Map()
@@ -391,12 +405,15 @@ function calculateBalances(input: SettlementInput): Balances {
 
   // A deletion is a change for the people of the deleted expense, keyed by
   // the same resolver as every other row (the app's _addDeletions). The
-  // server sends ids only, so each id is its own key.
+  // server sends ids only: a current participant's id is their key, a
+  // removed id is read with the name its rows store ([sideNamer]).
   const currentIds = new Set(input.expenses.map((expense) => expense.id))
+  const nameOf = sideNamer(input)
+  const keyOfId = (id: string | null) => resolver.keyOf(nameOf('', id), id)
   for (const row of input.deleted_expenses ?? []) {
     if (currentIds.has(row.id)) continue
     const time = timeOf(row.updated_at)
-    const people = new Set([resolver.keyOf('', row.payer_id), ...resolver.keysOf([], row.participant_ids)])
+    const people = new Set([keyOfId(row.payer_id), ...row.participant_ids.map(keyOfId)])
     for (const person of people) if (person !== '') noteChange(lastChange, person, time)
   }
   return { balances: balance, exposure, lastChange, ratePendingExpenses, ratePendingPeople }
@@ -515,86 +532,25 @@ function changeTimesKnown(input: SettlementInput, counted: readonly GuestSettlem
 }
 
 /**
- * The removed people's balance keys by the name their expense rows store
- * (exactly, as the app's `resolveName` matches): every counted expense side
- * whose key ([KeyResolver.keyOf]) is not a current participant's. The app
- * keys such a person by that name; the page by the id the rows carry.
- */
-function removedKeysByName(expenses: readonly GuestExpense[], resolver: KeyResolver): Map<string, Set<string>> {
-  const current = new Set(resolver.participantKeys)
-  const byName = new Map<string, Set<string>>()
-  const note = (name: string, id: string | null) => {
-    const key = resolver.keyOf(name, id)
-    if (dartTrim(name) === '' || current.has(key)) return
-    byName.set(name, (byName.get(name) ?? new Set<string>()).add(key))
-  }
-  for (const expense of expenses.filter(isCounted)) {
-    note(expense.payer_name ?? '', expense.payer_id)
-    const names = expense.participant_names ?? []
-    if (names.length !== expense.participant_ids.length) continue
-    names.forEach((name, i) => note(name, expense.participant_ids[i]))
-  }
-  return byName
-}
-
-/**
- * The balance keys of one payment side stored as [name] next to [id],
- * resolved like an expense side (the app's `keyOf`), or null when nobody
- * with a balance ([known]) is meant. A key without a balance named by a
- * removed person's stored name ([removedByName]: the app's key for them) is
- * that person's key here; several removed people with that name (one key in
- * the app) are all returned, in id order.
- */
-function sideKeys(
-  name: string,
-  id: string | null,
-  resolver: KeyResolver,
-  known: ReadonlySet<string>,
-  removedByName: ReadonlyMap<string, ReadonlySet<string>>,
-): string[] | null {
-  const key = resolver.keyOf(name, id)
-  if (known.has(key)) return [key]
-  const removed = [...(removedByName.get(name) ?? [])].filter((k) => known.has(k)).sort(compareCodeUnits)
-  return removed.length === 0 ? null : removed
-}
-
-/**
- * The balance keys (payers, receivers) of [settlement]'s sides (the app's
- * `_sidesWithBalance`, T123; [sideKeys]), or null when one side is no one
+ * The balance keys (payer, receiver) of [settlement]'s sides, resolved like
+ * expense sides (the app's `_sidesWithBalance`, T123: `keyOf(name, id)`, a
+ * removed person by the stored name, T158), or null when one side is no one
  * with a balance ([known]: the current participants and every key an
  * expense side resolves to, so a removed person still in an expense). Such a
  * payment would create a balance from nothing, so it moves no money (T50).
- * A side's name is `''` when the server sends none (before app T130).
+ * An older server sends no side names (before app T130): [nameOf] then
+ * reads a removed id with the name its rows store.
  */
 function sidesWithBalance(
   settlement: GuestSettlement,
   resolver: KeyResolver,
   known: ReadonlySet<string>,
-  removedByName: ReadonlyMap<string, ReadonlySet<string>>,
-): { from: string[]; to: string[] } | null {
-  const from = sideKeys(settlement.from_person ?? '', settlement.from_person_id, resolver, known, removedByName)
-  const to = sideKeys(settlement.to_person ?? '', settlement.to_person_id, resolver, known, removedByName)
-  return from === null || to === null ? null : { from, to }
-}
-
-/**
- * [amount] over [keys]: all of it for one key; for several (removed people
- * the app keys as one), each in order up to [open] (what is still open for
- * them in the payment's direction), the rest to the last, so together they
- * move exactly as the app's one key does.
- */
-function spreadPayment(keys: readonly string[], amount: number, open: (key: string) => number): [string, number][] {
-  if (keys.length === 1) return [[keys[0], amount]]
-  const shares: [string, number][] = []
-  let left = amount
-  for (const key of keys.slice(0, -1)) {
-    const share = Math.min(Math.max(left, 0), Math.max(open(key), 0))
-    if (share <= 0) continue
-    shares.push([key, share])
-    left -= share
-  }
-  shares.push([keys[keys.length - 1], left])
-  return shares
+  nameOf: SideName,
+): { from: string; to: string } | null {
+  const sideKey = (name: string | undefined, id: string | null) => resolver.keyOf(nameOf(name ?? '', id), id)
+  const from = sideKey(settlement.from_person, settlement.from_person_id)
+  const to = sideKey(settlement.to_person, settlement.to_person_id)
+  return known.has(from) && known.has(to) ? { from, to } : null
 }
 
 /**
@@ -619,28 +575,23 @@ export function balancesAfterPayments(
   const after = new Map(balances)
   const resolver = keyResolver(input.participants)
   const known = new Set([...resolver.participantKeys, ...balances.keys()])
-  const removedByName = removedKeysByName(input.expenses, resolver)
+  const nameOf = sideNamer(input)
   const tripCurrency = input.trip.currency_code
   const counted = byId(input.settlements).flatMap((settlement) => {
     if (!countsPayment(settlement, tripCurrency)) return []
-    const sides = sidesWithBalance(settlement, resolver, known, removedByName)
+    const sides = sidesWithBalance(settlement, resolver, known, nameOf)
     return sides === null ? [] : [{ settlement, ...sides }]
   })
   const lastPayment = new Map<string, number>()
   for (const { settlement, from, to } of counted) {
     const amount = paymentInTripCurrency(settlement, tripCurrency) ?? 0
-    // A payer's open amount is what they owe; a receiver's what they are owed.
-    const paid = spreadPayment(from, amount, (key) => -(after.get(key) ?? 0))
-    const received = spreadPayment(to, amount, (key) => after.get(key) ?? 0)
-    for (const [person, share] of paid) after.set(person, (after.get(person) ?? 0) + share)
-    for (const [person, share] of received) after.set(person, (after.get(person) ?? 0) - share)
+    after.set(from, (after.get(from) ?? 0) + amount)
+    after.set(to, (after.get(to) ?? 0) - amount)
     // The payment's date, but never later than when it was recorded or than
     // now (a wrong clock must not hide a later expense).
     const times = [timeOf(settlement.payment_date), timeOf(settlement.created_at), now]
     const paidAt = Math.min(...times.filter((t): t is number => t !== null))
-    for (const [person] of [...paid, ...received]) {
-      lastPayment.set(person, Math.max(lastPayment.get(person) ?? 0, paidAt))
-    }
+    for (const person of [from, to]) lastPayment.set(person, Math.max(lastPayment.get(person) ?? 0, paidAt))
   }
 
   const driftAllowed = changeTimesKnown(
@@ -669,7 +620,7 @@ export function balancesAfterPayments(
  * The names stored with the expenses by participant id, so a removed
  * participant still has a name. `''` ids (T66 G1: "no id") are skipped.
  */
-export function storedNamesById(expenses: readonly GuestExpense[]): Map<string, string> {
+function storedNamesById(expenses: readonly GuestExpense[]): Map<string, string> {
   const names = new Map<string, string>()
   for (const expense of expenses) {
     const stored = expense.participant_names ?? []
@@ -686,11 +637,11 @@ export function storedNamesById(expenses: readonly GuestExpense[]): Map<string, 
 export function computeSettlement(input: SettlementInput): SettlementResult {
   const { balances, exposure, lastChange, ratePendingExpenses, ratePendingPeople } = calculateBalances(input)
   const after = balancesAfterPayments(balances, exposure, lastChange, input)
-  // Debts are ordered by name, then key. The app keys a removed person by the
-  // stored name, so a removed person's id is ordered by that name here.
-  const names = storedNamesById(input.expenses)
-  for (const person of input.participants) names.set(person.id, person.name)
-  const nameOf = (id: string) => names.get(id) ?? id
+  // Debts are ordered by name, then key (the app's _nameByKey): a current
+  // participant by their name, any other key (a removed person's stored
+  // name) by itself.
+  const names = new Map(input.participants.filter((p) => p.id !== '' && p.name !== '').map((p) => [p.id, p.name]))
+  const nameOf = (key: string) => names.get(key) ?? key
   return {
     balances: [...balances].map(([id, amount]) => ({ id, amount })),
     balancesAfterPayments: [...after].map(([id, amount]) => ({ id, amount: roundToCents(amount) })),

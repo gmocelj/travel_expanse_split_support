@@ -173,6 +173,7 @@ export function keyResolver(participants: readonly GuestParticipant[]): KeyResol
   const participantKeys = people.map(keyOfParticipant)
   const nameKeyOf = new Map(people.map((person) => [keyOfParticipant(person), personNameKey(person.name)]))
 
+  // A name nobody has now (a removed person) is its own key.
   const resolveName = (name: string) => keyByName.get(name) ?? keyByAlias.get(name) ?? name
   const isKnown = (name: string) => keyByAlias.has(name) || namesById.has(name)
 
@@ -180,10 +181,11 @@ export function keyResolver(participants: readonly GuestParticipant[]): KeyResol
     if (id === null || id === undefined || id === '') return dartTrim(name) === '' ? '' : resolveName(name)
     const idNames = namesById.get(id)
     if (idNames === undefined) {
-      // Not a current participant's id (a removed person): the site keeps
-      // the id, the app keys them by the stored name. A current
-      // participant's name (or id) moves the row to them, as in the app.
-      return isKnown(name) ? resolveName(name) : id
+      // Not a current participant's id (a removed person): keyed by the
+      // stored name, as in the app (T158), so a person removed, restored
+      // with a new id (app T117) and removed again is one person. A current
+      // participant's name moves the row to them; no name keeps the id.
+      return dartTrim(name) === '' ? id : resolveName(name)
     }
     // The id, unless the name belongs to a different current participant
     // (a stale id, T48 B3) and is not a former name of the id's person: one

@@ -1,0 +1,111 @@
+{
+  "name": "two_removed_people_with_one_name_pay_by_id",
+  "input": {
+    "trip": {
+      "name": "Test trip",
+      "currency_code": "EUR",
+      "currency_symbol": "€",
+      "start_date": "2026-07-01",
+      "end_date": "2026-07-10"
+    },
+    "participants": [
+      {
+        "id": "p-bob",
+        "name": "Bob"
+      },
+      {
+        "id": "p-marko",
+        "name": "Marko"
+      }
+    ],
+    "expenses": [
+      {
+        "id": "e1",
+        "name": "Expense e1",
+        "amount": 60,
+        "currency_code": "EUR",
+        "exchange_rate": null,
+        "payer_id": "p-marko",
+        "participant_ids": [
+          "p-carl-1",
+          "p-marko"
+        ],
+        "split_type": "equal",
+        "split_details": null,
+        "category": "food",
+        "created_at": "2026-07-02T10:00:00Z",
+        "updated_at": "2026-07-02T10:00:00Z",
+        "via_guest": false,
+        "payer_name": "Marko",
+        "participant_names": [
+          "Carl",
+          "Marko"
+        ]
+      },
+      {
+        "id": "e2",
+        "name": "Expense e2",
+        "amount": 60,
+        "currency_code": "EUR",
+        "exchange_rate": null,
+        "payer_id": "p-carl-2",
+        "participant_ids": [
+          "p-carl-2",
+          "p-bob"
+        ],
+        "split_type": "equal",
+        "split_details": null,
+        "category": "food",
+        "created_at": "2026-07-02T10:00:00Z",
+        "updated_at": "2026-07-02T10:00:00Z",
+        "via_guest": false,
+        "payer_name": "Carl",
+        "participant_names": [
+          "Carl",
+          "Bob"
+        ]
+      }
+    ],
+    "settlements": [
+      {
+        "id": "s1",
+        "from_person_id": "p-bob",
+        "to_person_id": "p-carl-2",
+        "from_person": "Bob",
+        "to_person": "Carl",
+        "amount": 10,
+        "currency_code": "EUR",
+        "payment_date": 1783000000000,
+        "created_at": "2026-07-02T13:46:40Z",
+        "via_guest": false
+      }
+    ],
+    "deleted_expenses": []
+  },
+  "expected": {
+    "balances": {
+      "p-bob": -30.0,
+      "p-marko": 30.0,
+      "Carl": 0.0
+    },
+    "debts_before_settlements": [
+      {
+        "from": "p-bob",
+        "to": "p-marko",
+        "amount": 30.0
+      }
+    ],
+    "debts": [
+      {
+        "from": "p-bob",
+        "to": "p-marko",
+        "amount": 20.0
+      },
+      {
+        "from": "Carl",
+        "to": "p-marko",
+        "amount": 10.0
+      }
+    ]
+  }
+}
