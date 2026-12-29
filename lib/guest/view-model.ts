@@ -14,7 +14,6 @@ import {
   expenseInTripCurrency,
   isCounted,
   isRatePending,
-  storedNamesById,
 } from './settlement.ts'
 import type { GuestTripData } from './types.ts'
 
@@ -91,24 +90,20 @@ function compareCodeUnits(a: string, b: string): number {
 /**
  * Labels by balance key (the app's `PersonLabels` with the settlement's
  * balance keys, T123): the current participants' labels ("Ana", "Ana (2)",
- * T66), then every other balance key (a removed person) labelled with its
- * stored name, numbered when a current participant or an earlier removed
- * person has that name or label ("Ana (2) (2)"). Removed people are taken in
- * the app's key order: the app keys them by the stored name, the page by id,
- * so by stored name, then id.
+ * T66), then every other balance key in key order, labelled with the key
+ * itself (a removed person's key is their stored name, T158), numbered when
+ * a current participant or an earlier removed person has that name or label
+ * ("Ana (2) (2)").
  */
 function labelsByKey(
   participants: GuestTripData['participants'],
   balanceKeys: readonly string[],
-  storedName: (key: string) => string,
 ): { labels: Map<string, string>; taken: Set<string> } {
   const labels = personLabels(participants)
   const taken = takenPersonNameKeys(participants, labels)
-  const others = balanceKeys
-    .filter((key) => !labels.has(key) && dartTrim(key) !== '')
-    .sort((a, b) => compareCodeUnits(storedName(a), storedName(b)) || compareCodeUnits(a, b))
+  const others = balanceKeys.filter((key) => !labels.has(key) && dartTrim(key) !== '').sort(compareCodeUnits)
   for (const key of others) {
-    const label = freePersonLabel(storedName(key), taken)
+    const label = freePersonLabel(key, taken)
     labels.set(key, label)
     taken.add(personNameKey(label))
   }
@@ -117,18 +112,24 @@ function labelsByKey(
 
 export function buildGuestView(data: GuestTripData): GuestView {
   const listed = new Set(data.participants.map((person) => person.id))
-  const stored = storedNamesById(data.expenses)
-  // A key that is no id is a name (a person an expense names without an id).
-  const storedName = (key: string) => stored.get(key) ?? key
   const settlement = computeSettlement(data)
   const currentLabels = personLabels(data.participants)
   const takenByCurrent = takenPersonNameKeys(data.participants, currentLabels)
   const { labels, taken } = labelsByKey(
     data.participants,
     settlement.balances.map((balance) => balance.id),
-    storedName,
   )
-  const labelOfKey = (key: string) => labels.get(key) ?? freePersonLabel(storedName(key), taken)
+  // A key without a label (a person with no balance) gets a free label that
+  // is remembered, so a second such key gets the next number (the app's
+  // `_labelOfKey`, T127).
+  const labelOfKey = (key: string) => {
+    const known = labels.get(key)
+    if (known !== undefined) return known
+    const label = freePersonLabel(key, taken)
+    labels.set(key, label)
+    taken.add(personNameKey(label))
+    return label
+  }
   const resolver = keyResolver(data.participants)
   // The app's PersonLabels.payerOf in the expense list (PersonLabels over the
   // current participants only): resolved like the settlement, then labelled;

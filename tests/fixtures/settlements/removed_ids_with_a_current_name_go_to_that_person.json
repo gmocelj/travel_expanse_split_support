@@ -1,0 +1,107 @@
+{
+  "name": "removed_ids_with_a_current_name_go_to_that_person",
+  "input": {
+    "trip": {
+      "name": "Test trip",
+      "currency_code": "EUR",
+      "currency_symbol": "€",
+      "start_date": "2026-07-01",
+      "end_date": "2026-07-10"
+    },
+    "participants": [
+      {
+        "id": "p-bob",
+        "name": "Bob"
+      },
+      {
+        "id": "p-carl",
+        "name": "Carl"
+      },
+      {
+        "id": "p-marko",
+        "name": "Marko"
+      }
+    ],
+    "expenses": [
+      {
+        "id": "e1",
+        "name": "Expense e1",
+        "amount": 60,
+        "currency_code": "EUR",
+        "exchange_rate": null,
+        "payer_id": "p-marko",
+        "participant_ids": [
+          "p-carl-1",
+          "p-marko"
+        ],
+        "split_type": "equal",
+        "split_details": null,
+        "category": "food",
+        "created_at": "2026-07-02T10:00:00Z",
+        "updated_at": "2026-07-02T10:00:00Z",
+        "via_guest": false,
+        "payer_name": "Marko",
+        "participant_names": [
+          "Carl",
+          "Marko"
+        ]
+      },
+      {
+        "id": "e2",
+        "name": "Expense e2",
+        "amount": 60,
+        "currency_code": "EUR",
+        "exchange_rate": null,
+        "payer_id": "p-marko",
+        "participant_ids": [
+          "p-carl-2",
+          "p-bob"
+        ],
+        "split_type": "equal",
+        "split_details": null,
+        "category": "food",
+        "created_at": "2026-07-02T10:00:00Z",
+        "updated_at": "2026-07-02T10:00:00Z",
+        "via_guest": false,
+        "payer_name": "Marko",
+        "participant_names": [
+          "Carl",
+          "Bob"
+        ]
+      }
+    ],
+    "settlements": [],
+    "deleted_expenses": []
+  },
+  "expected": {
+    "balances": {
+      "p-bob": -30.0,
+      "p-carl": -60.0,
+      "p-marko": 90.0
+    },
+    "debts_before_settlements": [
+      {
+        "from": "p-carl",
+        "to": "p-marko",
+        "amount": 60.0
+      },
+      {
+        "from": "p-bob",
+        "to": "p-marko",
+        "amount": 30.0
+      }
+    ],
+    "debts": [
+      {
+        "from": "p-carl",
+        "to": "p-marko",
+        "amount": 60.0
+      },
+      {
+        "from": "p-bob",
+        "to": "p-marko",
+        "amount": 30.0
+      }
+    ]
+  }
+}

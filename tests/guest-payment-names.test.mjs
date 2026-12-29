@@ -1,13 +1,11 @@
 // App T130 (T126-F1): guest_get_trip sends a payment's stored side names
 // (from_person / to_person, app migration 20261228130000). The app records a
 // payment of a removed person's name-keyed debt with the name only (no id,
-// app T123) and keys that person by the stored name; the page keys them by
-// the id their expense rows carry. A side resolves like the app's keyOf(name,
-// id); a name the app reads as a removed person is matched to the removed
-// key(s) whose rows store exactly that name. An older server sends ids only:
-// then nothing changes (a side without an id is dropped, as before).
-// Expected debts follow the app's computation for the same rows (Carl -60 as
-// one key in the app is c1 -30 and c2 -30 here; the sums agree).
+// app T123) and keys that person by the stored name; since T158 the page
+// does too, so a side resolves exactly like the app's keyOf(name, id). An
+// older server sends ids only: a side without an id is dropped, as before,
+// and a removed id is read with the name its expense rows store.
+// Expected debts follow the app's computation for the same rows.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { parseGuestTrip } from '../lib/guest/api.ts'
@@ -97,7 +95,7 @@ test('a payment to the removed person by name counts against their balance', () 
 test('an older server (ids only) behaves as before: the id-less side is dropped', () => {
   const data = documentOf(bobAndMarko, [dinner], [payment('s1', [undefined, null], [undefined, 'm'], 30)])
   assert.equal(data.settlements.length, 0)
-  assert.deepEqual(debtsOf(data), ['carl -> m 30'])
+  assert.deepEqual(debtsOf(data), ['Carl -> m 30'])
 })
 
 test('an older server: payments with both ids still count', () => {
@@ -112,12 +110,12 @@ test('a side with neither an id nor a name is dropped', () => {
 
 test('a name nobody with a balance has stays ignored (T50)', () => {
   const data = documentOf(bobAndMarko, [dinner], [payment('s1', ['Zed', null], ['Marko', 'm'], 30)])
-  assert.deepEqual(debtsOf(data), ['carl -> m 30'])
+  assert.deepEqual(debtsOf(data), ['Carl -> m 30'])
 })
 
 test('the name is matched exactly, like the app (no trimming or case folding)', () => {
   const data = documentOf(bobAndMarko, [dinner], [payment('s1', ['CARL', null], ['Marko', 'm'], 30)])
-  assert.deepEqual(debtsOf(data), ['carl -> m 30'])
+  assert.deepEqual(debtsOf(data), ['Carl -> m 30'])
 })
 
 test('a removed id no expense carries, next to the removed name, is read by the name (app keyOf)', () => {
@@ -146,8 +144,7 @@ test("a current participant's stale id next to another participant's name is rea
 })
 
 // Two removed people both stored as "Carl" (c1, c2), each in their own
-// dinner: the app keys them as one "Carl" owing 60; here c1 and c2 owe 30
-// each. A payment by "Carl" is spread over them in id order.
+// dinner: one "Carl" owing 60, as in the app (T158).
 const twoCarls = [
   expense('e1', ['Marko', 'm'], [
     ['Carl', 'c1'],
@@ -165,7 +162,7 @@ test('two removed people with one stored name: a full payment by the name closes
 })
 
 test('two removed people with one stored name: a part payment leaves what the app leaves', () => {
-  // App: "Carl" owes 60, pays 40, owes 20. Here: c1 is paid first (30), c2 owes 20.
+  // App: "Carl" owes 60, pays 40, owes 20.
   const data = documentOf(bobAndMarko, twoCarls, [payment('s1', ['Carl', null], ['Marko', 'm'], 40)])
-  assert.deepEqual(debtsOf(data), ['c2 -> m 20'])
+  assert.deepEqual(debtsOf(data), ['Carl -> m 20'])
 })

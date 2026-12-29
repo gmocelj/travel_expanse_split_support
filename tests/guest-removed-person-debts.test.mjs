@@ -84,7 +84,7 @@ test('a removed person still in an expense owes their share', () => {
 test('a payment by the removed person closes their debt (C3-NAMES-R13-1)', () => {
   const result = computeSettlement(documentOf(bobAndMarko, [dinner], [payment('s1', 'carl', 'm', 30)]))
   assert.deepEqual(debtsOf(result.debts), [])
-  assert.deepEqual(debtsOf(result.debtsBeforePayments), ['carl -> m 30'])
+  assert.deepEqual(debtsOf(result.debtsBeforePayments), ['Carl -> m 30'])
 })
 
 test('a payment to the removed person counts against their balance too', () => {
@@ -99,7 +99,7 @@ test('a payment to the removed person counts against their balance too', () => {
 
 test('a payment naming someone without a balance is still ignored (T50)', () => {
   const result = computeSettlement(documentOf(bobAndMarko, [dinner], [payment('s1', 'zed', 'm', 30)]))
-  assert.deepEqual(debtsOf(result.debts), ['carl -> m 30'])
+  assert.deepEqual(debtsOf(result.debts), ['Carl -> m 30'])
 })
 
 // "Ana (2)" (id old) was removed; Ana (a1) and a second Ana (a2, labelled
@@ -119,7 +119,7 @@ const anaExpenses = [
 test('two different debtors never get the same label (C3-NAMES-R13-2)', () => {
   const view = buildGuestView(documentOf(anas, anaExpenses))
   const labels = view.suggestedPayments.map((p) => `${p.fromId}=${p.fromName}`).sort()
-  assert.deepEqual(labels, ['a2=Ana (2)', 'old=Ana (2) (2)'])
+  assert.deepEqual(labels, ['Ana (2)=Ana (2) (2)', 'a2=Ana (2)'])
 })
 
 test('a removed payer is labelled like the app expense list: numbered when taken', () => {
@@ -131,7 +131,7 @@ test('a removed payer is labelled like the app expense list: numbered when taken
   assert.equal(view.expenses[0].payerName, 'Ana (2) (2)')
 })
 
-test('two removed people with one name key are kept apart, in name order', () => {
+test('two removed people with one name key but different names are kept apart, in name order', () => {
   const rows = [
     expense('e1', ['Marko', 'm'], [
       ['bob', 'x1'],
@@ -144,7 +144,8 @@ test('two removed people with one name key are kept apart, in name order', () =>
   ]
   const view = buildGuestView(documentOf([person('a1', 'Ana'), person('m', 'Marko')], rows))
   const labels = view.suggestedPayments.map((p) => `${p.fromId}=${p.fromName}`).sort()
-  assert.deepEqual(labels, ['x1=bob (2)', 'x2=Bob'])
+  // Keyed by the stored names (T158), labelled in key order: "Bob" < "bob".
+  assert.deepEqual(labels, ['Bob=Bob', 'bob=bob (2)'])
 })
 
 test('a removed name that is free keeps its stored name', () => {
@@ -154,7 +155,7 @@ test('a removed name that is free keeps its stored name', () => {
 
 test('a removed debtor is ordered by the stored name, as the app keys them', () => {
   // Equal debts: the debtor whose name comes first pays first (T50). The app
-  // keys the removed Aaron by his stored name, so "Aaron" sorts before "Zed".
+  // and the page (T158) key the removed Aaron by his stored name.
   const rows = [
     expense('e1', ['Marko', 'm'], [
       ['Aaron', 'x9'],
@@ -166,5 +167,5 @@ test('a removed debtor is ordered by the stored name, as the app keys them', () 
     ]),
   ]
   const result = computeSettlement(documentOf([person('m', 'Marko'), person('z', 'Zed')], rows))
-  assert.deepEqual(debtsOf(result.debts), ['x9 -> m 30', 'z -> m 30'])
+  assert.deepEqual(debtsOf(result.debts), ['Aaron -> m 30', 'z -> m 30'])
 })
