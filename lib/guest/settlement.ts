@@ -19,7 +19,7 @@
 //   sends since app migration 20261228130000, T130). The server sends a
 //   deleted expense with ids only, and an older server a payment with ids
 //   only: a removed id there is read with the name its expense rows store
-//   (`sideName`), where the app has the row's own name;
+//   (`sideNamer`), where the app has the row's own name;
 // - an expense whose payer or a participant the server could not resolve to a
 //   participant id (an app-made expense naming nobody in the trip) is left
 //   out; the app would key it by the bare name. The page lists it and says
@@ -618,15 +618,18 @@ export function balancesAfterPayments(
 
 /**
  * The names stored with the expenses by participant id, so a removed
- * participant still has a name. `''` ids (T66 G1: "no id") are skipped.
+ * participant still has a name. `''` ids (T66 G1: "no id") are skipped, and
+ * so is a row whose names and ids differ in length (they cannot be paired).
  */
 function storedNamesById(expenses: readonly GuestExpense[]): Map<string, string> {
   const names = new Map<string, string>()
   for (const expense of expenses) {
     const stored = expense.participant_names ?? []
-    expense.participant_ids.forEach((id, i) => {
-      if (id !== null && id !== '' && stored[i]) names.set(id, stored[i])
-    })
+    if (stored.length === expense.participant_ids.length) {
+      expense.participant_ids.forEach((id, i) => {
+        if (id !== null && id !== '' && stored[i]) names.set(id, stored[i])
+      })
+    }
     if (expense.payer_id !== null && expense.payer_id !== '' && expense.payer_name) {
       names.set(expense.payer_id, expense.payer_name)
     }

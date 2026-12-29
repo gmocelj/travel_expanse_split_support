@@ -119,7 +119,17 @@ export function buildGuestView(data: GuestTripData): GuestView {
     data.participants,
     settlement.balances.map((balance) => balance.id),
   )
-  const labelOfKey = (key: string) => labels.get(key) ?? freePersonLabel(key, taken)
+  // A key without a label (a person with no balance) gets a free label that
+  // is remembered, so a second such key gets the next number (the app's
+  // `_labelOfKey`, T127).
+  const labelOfKey = (key: string) => {
+    const known = labels.get(key)
+    if (known !== undefined) return known
+    const label = freePersonLabel(key, taken)
+    labels.set(key, label)
+    taken.add(personNameKey(label))
+    return label
+  }
   const resolver = keyResolver(data.participants)
   // The app's PersonLabels.payerOf in the expense list (PersonLabels over the
   // current participants only): resolved like the settlement, then labelled;

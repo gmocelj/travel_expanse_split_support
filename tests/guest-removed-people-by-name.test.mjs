@@ -198,3 +198,35 @@ test('removed names that differ only in case stay two people, labelled as in the
   const labels = view.suggestedPayments.map((p) => `${p.fromId}=${p.fromName}`).sort()
   assert.deepEqual(labels, ['Bob=Bob', 'bob=bob (2)'])
 })
+
+test('a row whose names and ids differ in length lends no stored name to an id', () => {
+  // e2 stores one name for two ids, so "Carl" cannot be paired with zz: an
+  // ids-only payment (older server) from zz is no one with a balance.
+  const rows = [
+    carlTwice[0],
+    { ...expense('e2', ['Marko', 'm'], [['Carl', 'zz']]), participant_ids: ['zz', 'm'] },
+  ]
+  const settlement = { ...payment('s1', ['Carl', 'zz'], ['Marko', 'm'], 30) }
+  delete settlement.from_person
+  delete settlement.to_person
+  const withPayment = computeSettlement(documentOf(bobAndMarko, rows, [settlement])).debts
+  const without = computeSettlement(documentOf(bobAndMarko, rows)).debts
+  assert.deepEqual(debtsOf(withPayment), debtsOf(without))
+})
+
+test('a fallback label is remembered, so two people without a balance never share one (app T127)', () => {
+  // Two payers with no name and no balance (zero-amount expenses): their keys
+  // are the ids "Ana" and "Ana (2)". The first takes "Ana (2)" (Ana is a
+  // current name), so the second must get "Ana (2) (2)", as in the app.
+  const zero = (id, payerId, createdAt) => ({
+    ...expense(id, ['', payerId], [['Marko', 'm']], 0),
+    created_at: createdAt,
+    updated_at: createdAt,
+  })
+  const rows = [zero('e1', 'Ana', '2026-12-02T10:00:00Z'), zero('e2', 'Ana (2)', '2026-12-01T10:00:00Z')]
+  const view = buildGuestView(documentOf([person('a1', 'Ana'), person('m', 'Marko')], rows))
+  assert.deepEqual(
+    view.expenses.map((e) => e.payerName),
+    ['Ana (2)', 'Ana (2) (2)'],
+  )
+})
