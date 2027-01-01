@@ -6,14 +6,15 @@ import { homeUrl, type Locale } from "@/lib/i18n/config"
 import { pageChrome } from "@/lib/i18n/pages/chrome"
 import { pressTexts } from "@/lib/i18n/pages/press"
 import { pagePlacement, pageUrl } from "@/lib/site-pages"
+import { screenshotPath } from "@/lib/screenshots"
 import { breadcrumbJsonLd } from "@/lib/structured-data"
 
 const PRESS_EMAIL = "support@trevvy.app"
 const SCREENSHOTS = [
-  "/screenshots/travels-list.png",
-  "/screenshots/expenses-list.png",
-  "/screenshots/analytics-chart.png",
-  "/screenshots/settlement-payments.png",
+  "travels-list",
+  "expenses-list",
+  "analytics-chart",
+  "settlement-payments",
 ] as const
 
 const linkClass = "text-primary underline-offset-4 hover:underline"
@@ -65,9 +66,9 @@ export function PressPage({ locale }: { locale: Locale }) {
           </li>
           <li>
             {t.assets.screenshots}{" "}
-            {SCREENSHOTS.map((src, index) => (
-              <span key={src}>
-                <a href={src} download className={linkClass}>{t.assets.screenshotNames[index]}</a>
+            {SCREENSHOTS.map((name, index) => (
+              <span key={name}>
+                <a href={screenshotPath(name, locale, "png")} download className={linkClass}>{t.assets.screenshotNames[index]}</a>
                 {index < SCREENSHOTS.length - 1 ? ", " : ""}
               </span>
             ))}

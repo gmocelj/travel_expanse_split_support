@@ -1,14 +1,16 @@
 import Image from "next/image"
+import type { Locale } from "@/lib/i18n/config"
 import type { Dictionary, ScreenKey } from "@/lib/i18n/types"
+import { screenshotPath, type ScreenshotName } from "@/lib/screenshots"
 
-const screens: { key: ScreenKey; src: string }[] = [
-  { key: "travels", src: "/screenshots/travels-list.webp" },
-  { key: "expenses", src: "/screenshots/expenses-list.webp" },
-  { key: "analytics", src: "/screenshots/analytics-chart.png" },
-  { key: "settlement", src: "/screenshots/settlement-payments.webp" },
+const screens: { key: ScreenKey; name: ScreenshotName }[] = [
+  { key: "travels", name: "travels-list" },
+  { key: "expenses", name: "expenses-list" },
+  { key: "analytics", name: "analytics-chart" },
+  { key: "settlement", name: "settlement-payments" },
 ]
 
-export function AppPreview({ t }: { t: Dictionary["preview"] }) {
+export function AppPreview({ locale, t }: { locale: Locale; t: Dictionary["preview"] }) {
   return (
     <section className="py-24 lg:py-32 bg-card">
       <div className="mx-auto max-w-7xl px-6 lg:px-8">
@@ -27,7 +29,7 @@ export function AppPreview({ t }: { t: Dictionary["preview"] }) {
             <div key={screen.key} className="group flex flex-col items-center">
               <div className="relative w-full drop-shadow-xl transition-transform duration-300 group-hover:-translate-y-2">
                 <Image
-                  src={screen.src}
+                  src={screenshotPath(screen.name, locale, "webp")}
                   alt={t.screens[screen.key].alt}
                   width={390}
                   height={844}

@@ -181,7 +181,7 @@ export const de: Dictionary = {
         description: 'Diagramme nach Kategorie und Budget im Vergleich zu den tatsächlichen Kosten auf einen Blick.',
       },
       settlement: {
-        alt: 'Abrechnung – erfasste Zahlungen',
+        alt: 'Abrechnung – wer wem wie viel schuldet',
         title: 'Einfach abrechnen',
         description: 'Offene Schulden sehen, Zahlungen erfassen und als erledigt markieren.',
       },

@@ -181,7 +181,7 @@ export const es: Dictionary = {
         description: 'Gráficos por categoría y presupuesto frente a gasto real de un vistazo.',
       },
       settlement: {
-        alt: 'Liquidación – pagos registrados',
+        alt: 'Liquidación – quién le debe a quién',
         title: 'Liquidación sencilla',
         description: 'Mira las deudas pendientes, registra pagos y márcalos como liquidados.',
       },

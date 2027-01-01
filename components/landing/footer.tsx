@@ -61,7 +61,7 @@ export function Footer({ locale, t, nav, languageLinks }: FooterProps) {
           {/* Brand */}
           <div className="max-w-sm">
             <Link href={home} className="flex items-center gap-2">
-              <Image src="/trevvy-app-icon.png" alt="" width={32} height={32} className="rounded-lg ring-1 ring-primary/40" />
+              <Image src="/trevvy-app-icon-96.png" alt="" width={32} height={32} className="rounded-lg ring-1 ring-primary/40" />
               <span className="text-xl font-semibold text-foreground">Trevvy</span>
             </Link>
             <p className="mt-4 text-sm text-muted-foreground leading-relaxed">

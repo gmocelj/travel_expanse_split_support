@@ -11,7 +11,7 @@ const screenshotsDir = path.join(__dirname, '..', 'public', 'screenshots')
 const MAX_WIDTH = 800
 
 async function run() {
-  const files = readdirSync(screenshotsDir).filter((f) => f.endsWith('.png'))
+  const files = readdirSync(screenshotsDir, { recursive: true }).filter((f) => f.endsWith('.png'))
 
   console.log(`🖼  Optimizing ${files.length} screenshots → WebP @${MAX_WIDTH}px…`)
 
@@ -25,7 +25,7 @@ async function run() {
         .webp({ quality: 82 })
         .toFile(dest)
 
-      console.log(`  ✅ ${file} → ${path.basename(dest)}`)
+      console.log(`  ✅ ${file} → ${path.relative(screenshotsDir, dest)}`)
     }),
   )
 

@@ -50,7 +50,7 @@ export const qrTexts: Record<Locale, QrPageTexts> = {
         swiss: 'Switzerland, Liechtenstein',
       },
     },
-    mediaAlt: 'Trevvy app – settle-up screen with recorded payments',
+    mediaAlt: 'Trevvy app – settle-up screen: who owes whom',
     limits: [
       "“Pay with QR” appears when the trip's settlement currency is RSD, EUR, CZK, PLN or CHF.",
       'Your account number stays on your phone.',
@@ -125,7 +125,7 @@ export const qrTexts: Record<Locale, QrPageTexts> = {
         swiss: 'Švajcarska, Lihtenštajn',
       },
     },
-    mediaAlt: 'Trevvy aplikacija – izmirenje sa zabeleženim uplatama',
+    mediaAlt: 'Trevvy aplikacija – izmirenje: ko kome duguje',
     limits: [
       'Dugme „Plati QR kodom“ se pojavljuje kad je valuta izmirenja putovanja RSD, EUR, CZK, PLN ili CHF.',
       'Broj tvog računa ostaje na tvom telefonu.',
@@ -200,7 +200,7 @@ export const qrTexts: Record<Locale, QrPageTexts> = {
         swiss: 'Švicarska, Lihtenštajn',
       },
     },
-    mediaAlt: 'Aplikacija Trevvy – podmirenje sa zabilježenim uplatama',
+    mediaAlt: 'Aplikacija Trevvy – podmirenje: tko kome duguje',
     limits: [
       'Gumb „Plati QR kodom” pojavljuje se kad je valuta podmirenja putovanja RSD, EUR, CZK, PLN ili CHF.',
       'Broj tvog računa ostaje na tvom mobitelu.',
@@ -275,7 +275,7 @@ export const qrTexts: Record<Locale, QrPageTexts> = {
         swiss: 'Švicarska, Lihtenštajn',
       },
     },
-    mediaAlt: 'Trevvy aplikacija – izmirenje sa zabilježenim uplatama',
+    mediaAlt: 'Trevvy aplikacija – izmirenje: ko kome duguje',
     limits: [
       'Dugme „Plati QR kodom“ se pojavljuje kad je valuta izmirenja putovanja RSD, EUR, CZK, PLN ili CHF.',
       'Broj tvog računa ostaje na tvom telefonu.',
@@ -350,7 +350,7 @@ export const qrTexts: Record<Locale, QrPageTexts> = {
         swiss: 'Швейцария, Лихтенштейн',
       },
     },
-    mediaAlt: 'Приложение Trevvy — расчёты с записанными платежами',
+    mediaAlt: 'Приложение Trevvy — расчёты: кто кому должен',
     limits: [
       '«Оплатить по QR» появляется, если валюта расчётов поездки — RSD, EUR, CZK, PLN или CHF.',
       'Номер вашего счёта остаётся на вашем телефоне.',
@@ -425,7 +425,7 @@ export const qrTexts: Record<Locale, QrPageTexts> = {
         swiss: 'Schweiz, Liechtenstein',
       },
     },
-    mediaAlt: 'Trevvy App – Abrechnung mit erfassten Zahlungen',
+    mediaAlt: 'Trevvy App – Abrechnung: wer wem wie viel schuldet',
     limits: [
       '„Mit QR bezahlen“ erscheint, wenn die Abrechnungswährung der Reise RSD, EUR, CZK, PLN oder CHF ist.',
       'Deine Kontonummer bleibt auf deinem Handy.',
@@ -500,7 +500,7 @@ export const qrTexts: Record<Locale, QrPageTexts> = {
         swiss: 'Suiza, Liechtenstein',
       },
     },
-    mediaAlt: 'App Trevvy: ajuste de cuentas con pagos registrados',
+    mediaAlt: 'App Trevvy: ajuste de cuentas: quién le debe a quién',
     limits: [
       '«Pagar con QR» aparece cuando la moneda de liquidación del viaje es RSD, EUR, CZK, PLN o CHF.',
       'El número de tu cuenta se queda en tu móvil.',

@@ -68,3 +68,26 @@ test('placeholders are filled, and the locale is picked like the join page', () 
   assert.equal(pickGuestLocale(['sr-Latn-RS', 'en']), 'sr')
   assert.equal(pickGuestLocale(['fr']), 'en')
 })
+
+// The app's own words (participantsBalanceGets, settlementMarkAsPaid), so a
+// guest and the person who invited them read the same thing (T170).
+const APP_WORDS = {
+  en: ['gets {amount}', 'Mark as paid'],
+  sr: ['dobija {amount}', 'Označi kao plaćeno'],
+  hr: ['dobiva {amount}', 'Označi kao plaćeno'],
+  bs: ['dobija {amount}', 'Označi kao plaćeno'],
+  ru: ['получит {amount}', 'Отметить оплату'],
+  de: ['bekommt {amount}', 'Als bezahlt markieren'],
+  es: ['le deben {amount}', 'Marcar como pagado'],
+}
+
+test('balances and "mark as paid" use the words of the app', () => {
+  for (const code of LOCALES) {
+    const [gets, markAsPaid] = APP_WORDS[code]
+    const texts = guestTexts[code]
+    assert.equal(texts.balances.owed, gets, code)
+    assert.equal(texts.payments.markPaid, markAsPaid, code)
+    assert.equal(texts.markPaid.submit, markAsPaid, code)
+    assert.ok(texts.payments.markPaidLabel.startsWith(`${markAsPaid}:`), code)
+  }
+})

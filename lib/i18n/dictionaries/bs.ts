@@ -181,7 +181,7 @@ export const bs: Dictionary = {
         description: 'Grafikoni potrošnje po kategorijama i budžet naspram stvarnih troškova na prvi pogled.',
       },
       settlement: {
-        alt: 'Izmirenje – zabilježene uplate',
+        alt: 'Izmirenje – ko kome duguje',
         title: 'Lako izmirenje',
         description: 'Vidi otvorene dugove, bilježi uplate i označi ih kao izmirene.',
       },

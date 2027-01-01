@@ -2,11 +2,13 @@ import Link from "next/link"
 import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import { Apple } from "lucide-react"
+import type { Locale } from "@/lib/i18n/config"
 import type { Dictionary } from "@/lib/i18n/types"
+import { screenshotPath } from "@/lib/screenshots"
 import { appStoreUrl, googlePlayUrl } from "@/lib/store-links"
 import { HERO_MEDIA, type HeroMedia } from "@/lib/hero-media"
 
-export function Hero({ t }: { t: Dictionary["hero"] }) {
+export function Hero({ locale, t }: { locale: Locale; t: Dictionary["hero"] }) {
   return (
     <section className="relative overflow-hidden pt-32 pb-20 lg:pt-40 lg:pb-32">
       {/* Background decoration */}
@@ -56,7 +58,7 @@ export function Hero({ t }: { t: Dictionary["hero"] }) {
         <div className="mt-16 lg:mt-24 relative">
           <div className="mx-auto max-w-xs">
             <div className="relative drop-shadow-2xl">
-              <HeroMediaView media={HERO_MEDIA} alt={t.screenshotAlt} />
+              <HeroMediaView locale={locale} media={HERO_MEDIA} alt={t.screenshotAlt} />
             </div>
           </div>
         </div>
@@ -68,7 +70,7 @@ export function Hero({ t }: { t: Dictionary["hero"] }) {
 const mediaClass = "rounded-[3rem] w-full ring-2 ring-primary/40"
 
 /** The media slot of the hero: the app screenshot, or a demo clip once one exists. */
-function HeroMediaView({ media, alt }: { media: HeroMedia; alt: string }) {
+function HeroMediaView({ locale, media, alt }: { locale: Locale; media: HeroMedia; alt: string }) {
   if (media.kind === "video") {
     // No autoplay: the visitor starts it, which also respects reduced-motion settings.
     return (
@@ -87,5 +89,5 @@ function HeroMediaView({ media, alt }: { media: HeroMedia; alt: string }) {
       />
     )
   }
-  return <Image src={media.src} alt={alt} width={media.width} height={media.height} className={mediaClass} priority />
+  return <Image src={screenshotPath(media.screenshot, locale, "webp")} alt={alt} width={media.width} height={media.height} className={mediaClass} priority />
 }

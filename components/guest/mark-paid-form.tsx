@@ -21,7 +21,7 @@ interface MarkPaidFormProps {
 
 type FieldName = keyof PaymentFormValues
 
-/** "Mark paid", prefilled from the suggested payment. Amount and people stay editable. */
+/** "Mark as paid", prefilled from the suggested payment. Amount and people stay editable. */
 export function MarkPaidForm({ payment, participants, token, currencyCode, texts, onDone, onCancel }: MarkPaidFormProps) {
   const [values, setValues] = useState<PaymentFormValues>({
     fromId: payment.fromId,

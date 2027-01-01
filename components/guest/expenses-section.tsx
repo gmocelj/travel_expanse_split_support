@@ -1,7 +1,7 @@
 'use client'
 
 import { useRef, useState } from 'react'
-import { formatDay, formatMoney } from '@/lib/guest/format'
+import { formatAmount, formatDay, formatMoney } from '@/lib/guest/format'
 import { fillTemplate, type GuestTexts } from '@/lib/i18n/guest'
 import { isCategory } from '@/lib/guest/validation'
 import type { ExpenseView } from '@/lib/guest/view-model'
@@ -84,7 +84,14 @@ export function ExpensesSection({
       ) : (
         <ul className="divide-y divide-border">
           {expenses.slice(0, visible).map((expense) => (
-            <ExpenseRow key={expense.id} expense={expense} symbol={symbol} htmlLang={htmlLang} texts={texts} />
+            <ExpenseRow
+              key={expense.id}
+              expense={expense}
+              symbol={symbol}
+              currencyCode={currencyCode}
+              htmlLang={htmlLang}
+              texts={texts}
+            />
           ))}
         </ul>
       )}
@@ -100,11 +107,12 @@ export function ExpensesSection({
 interface ExpenseRowProps {
   expense: ExpenseView
   symbol: string
+  currencyCode: string
   htmlLang: string
   texts: GuestTexts
 }
 
-function ExpenseRow({ expense, symbol, htmlLang, texts }: ExpenseRowProps) {
+function ExpenseRow({ expense, symbol, currencyCode, htmlLang, texts }: ExpenseRowProps) {
   const foreign = expense.convertedAmount !== null
   const category = expense.category !== null && isCategory(expense.category) ? texts.categories[expense.category] : null
   return (
@@ -112,7 +120,7 @@ function ExpenseRow({ expense, symbol, htmlLang, texts }: ExpenseRowProps) {
       <div className="flex items-baseline justify-between gap-4">
         <span className="min-w-0 break-words font-medium">{expense.name}</span>
         <span className="whitespace-nowrap font-medium">
-          {foreign ? `${expense.amount.toFixed(2)} ${expense.currencyCode}` : formatMoney(expense.amount, symbol, htmlLang)}
+          {foreign ? `${formatAmount(expense.amount, htmlLang)} ${expense.currencyCode}` : formatMoney(expense.amount, symbol, currencyCode, htmlLang)}
         </span>
       </div>
       <p className="break-words text-sm text-muted-foreground">
@@ -121,7 +129,7 @@ function ExpenseRow({ expense, symbol, htmlLang, texts }: ExpenseRowProps) {
           fillTemplate(texts.expenses.participants, { count: String(expense.participantCount) }),
           category,
           expense.createdAt ? formatDay(expense.createdAt, htmlLang) : null,
-          foreign && expense.convertedAmount !== null ? `≈ ${formatMoney(expense.convertedAmount, symbol, htmlLang)}` : null,
+          foreign && expense.convertedAmount !== null ? `≈ ${formatMoney(expense.convertedAmount, symbol, currencyCode, htmlLang)}` : null,
         ]
           .filter(Boolean)
           .join(' · ')}

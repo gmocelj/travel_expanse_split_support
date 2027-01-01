@@ -15,6 +15,7 @@ import { qrTexts } from '../lib/i18n/pages/pay-with-qr.ts'
 import { receiptsTexts } from '../lib/i18n/pages/scan-receipts.ts'
 import { pressTexts } from '../lib/i18n/pages/press.ts'
 import { OG_IMAGE_SIZE, ogImagePath } from '../lib/og-images.ts'
+import { screenshotPath } from '../lib/screenshots.ts'
 
 // Writes public/og/<lang>/<page>.png (1200×630) for every page in
 // lib/og-images.ts, from the page's own heading. Run `pnpm og-images` after
@@ -26,10 +27,10 @@ const publicDir = path.join(__dirname, '..', 'public')
 const { width: W, height: H } = OG_IMAGE_SIZE
 
 // Brand colors from globals.css
-const BG = '#1c1a17'
+const BG = '#0a1224'
 const GOLD = '#c9a84c'
 const WHITE = '#f2efe8'
-const MUTED = '#9a8f7c'
+const MUTED = '#a3b3cc'
 const FONT = "'Helvetica Neue', Helvetica, Arial, sans-serif"
 
 const SHOT_H = 560
@@ -110,10 +111,10 @@ async function roundedImage(file, width, height, radius, position = 'top') {
     .toBuffer()
 }
 
-async function render(output, card) {
+async function render(output, card, locale = 'en') {
   const [icon, shot] = await Promise.all([
     roundedImage('trevvy-app-icon.png', 64, 64, 14, 'centre'),
-    roundedImage(`screenshots/${card.screenshot}`, SHOT_W, SHOT_H, 28),
+    roundedImage(screenshotPath(card.screenshot, locale, 'png'), SHOT_W, SHOT_H, 28),
   ])
   const file = path.join(publicDir, output)
   mkdirSync(path.dirname(file), { recursive: true })
@@ -136,27 +137,27 @@ function localizedCards(locale) {
     home: {
       eyebrow: 'App Store · Google Play',
       parts: [white(d.hero.titleStart), { text: d.hero.titleHighlight, color: GOLD }],
-      screenshot: 'expenses-list.png',
+      screenshot: 'expenses-list',
     },
-    'friends-without-app': page(friendsTexts[locale], 'expenses-list.png'),
-    'pay-with-qr': page(qrTexts[locale], 'settlement-payments.png'),
-    'scan-receipts': page(receiptsTexts[locale], 'expenses-list.png'),
-    press: { eyebrow: pressTexts[locale].nav, parts: [white(pressTexts[locale].title)], screenshot: 'travels-list.png' },
+    'friends-without-app': page(friendsTexts[locale], 'guest-page'),
+    'pay-with-qr': page(qrTexts[locale], 'settlement-payments'),
+    'scan-receipts': page(receiptsTexts[locale], 'add-expense-form'),
+    press: { eyebrow: pressTexts[locale].nav, parts: [white(pressTexts[locale].title)], screenshot: 'travels-list' },
   }
 }
 
 // English-only pages: the headings of app/privacy, app/terms, app/delete-account
 // and the generic comparison card (no competitor name, GTM §3.3).
 const englishCards = {
-  privacy: { eyebrow: 'Legal', parts: [white('Privacy Policy')], screenshot: 'travels-list.png' },
-  terms: { eyebrow: 'Legal', parts: [white('Terms of Use')], screenshot: 'travels-list.png' },
-  'delete-account': { eyebrow: 'Account', parts: [white('Delete your Trevvy account')], screenshot: 'travels-list.png' },
-  compare: { eyebrow: 'Compare', parts: [white('Trevvy compared: sourced, dated facts')], screenshot: 'analytics-chart.png' },
+  privacy: { eyebrow: 'Legal', parts: [white('Privacy Policy')], screenshot: 'travels-list' },
+  terms: { eyebrow: 'Legal', parts: [white('Terms of Use')], screenshot: 'travels-list' },
+  'delete-account': { eyebrow: 'Account', parts: [white('Delete your Trevvy account')], screenshot: 'travels-list' },
+  compare: { eyebrow: 'Compare', parts: [white('Trevvy compared: sourced, dated facts')], screenshot: 'analytics-chart' },
 }
 
 try {
   for (const locale of locales) {
-    for (const [page, card] of Object.entries(localizedCards(locale))) await render(ogImagePath(page, locale), card)
+    for (const [page, card] of Object.entries(localizedCards(locale))) await render(ogImagePath(page, locale), card, locale)
   }
   for (const [page, card] of Object.entries(englishCards)) await render(ogImagePath(page), card)
 } catch (err) {

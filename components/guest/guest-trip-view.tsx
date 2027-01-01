@@ -1,11 +1,11 @@
 'use client'
 
 import { useCallback, useState } from 'react'
-import { formatDay, formatTimestamp } from '@/lib/guest/format'
+import { formatDay, formatTimestamp, withDate } from '@/lib/guest/format'
 import type { GuestPageState } from '@/lib/guest/load-page'
 import type { GuestErrorCode } from '@/lib/guest/errors'
 import { localeInfo, type Locale } from '@/lib/i18n/config'
-import { fillTemplate, type GuestTexts } from '@/lib/i18n/guest'
+import type { GuestTexts } from '@/lib/i18n/guest'
 import { BalancesSection } from './balances-section'
 import { ExpensesSection } from './expenses-section'
 import { GuestFollowUpCta } from './follow-up-cta'
@@ -54,7 +54,7 @@ export function GuestTripView({ state, locale, texts, refreshError, paused, refr
         <h1 className="break-words text-3xl font-bold tracking-tight text-foreground">{view.tripName}</h1>
         {dates && <p className="text-muted-foreground">{dates}</p>}
         <p className="text-sm text-muted-foreground">
-          {fillTemplate(texts.page.expires, { date: formatTimestamp(view.expiresAt, htmlLang) })}
+          {withDate(texts.page.expires, formatTimestamp(view.expiresAt, htmlLang))}
         </p>
         {!view.canWrite && (
           <p className="mt-2 rounded-xl border border-border bg-secondary px-4 py-3 text-sm font-medium text-secondary-foreground">
@@ -87,6 +87,7 @@ export function GuestTripView({ state, locale, texts, refreshError, paused, refr
         uncountedExpenses={view.uncountedExpenses}
         ratePendingExpenses={view.ratePendingExpenses}
         symbol={view.currencySymbol}
+        currencyCode={view.currencyCode}
         htmlLang={htmlLang}
         texts={texts.balances}
       />
