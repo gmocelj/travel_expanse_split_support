@@ -87,6 +87,7 @@ export function GuestTripView({ state, locale, texts, refreshError, paused, refr
         uncountedExpenses={view.uncountedExpenses}
         ratePendingExpenses={view.ratePendingExpenses}
         symbol={view.currencySymbol}
+        currencyCode={view.currencyCode}
         htmlLang={htmlLang}
         texts={texts.balances}
       />

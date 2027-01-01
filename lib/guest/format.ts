@@ -19,11 +19,20 @@ function symbolComesFirst(htmlLang: string): boolean {
   return parts.findIndex((part) => part.type === 'currency') < parts.findIndex((part) => part.type === 'integer')
 }
 
-export function formatMoney(amount: number, symbol: string, htmlLang: string): string {
+const NO_BREAK_SPACE = '\u00A0'
+
+/**
+ * An amount with its currency, as the app's formatCurrency writes it:
+ * "€1,234.50", "RSD 1,234.50", "1.234,50 €". Many currencies share "$", so
+ * the code follows it: "$1,823.50 CAD" (T144). Without a symbol the code
+ * takes its place. The spaces do not break, so an amount stays on one line.
+ */
+export function formatMoney(amount: number, symbol: string, code: string, htmlLang: string): string {
   const number = formatAmount(amount, htmlLang)
-  if (!symbolComesFirst(htmlLang)) return `${number} ${symbol}`
-  // "€1,234.50", but "RSD 1,234.50".
-  return /\p{S}$/u.test(symbol) ? `${symbol}${number}` : `${symbol}\u00A0${number}`
+  const shown = symbol.trim() || code
+  const gap = symbolComesFirst(htmlLang) && /\p{S}$/u.test(shown) ? '' : NO_BREAK_SPACE
+  const text = symbolComesFirst(htmlLang) ? `${shown}${gap}${number}` : `${number}${gap}${shown}`
+  return shown === '$' ? `${text}${NO_BREAK_SPACE}${code}` : text
 }
 
 /** A "YYYY-MM-DD" trip date; formatted in UTC so the day never shifts with the viewer's time zone. */

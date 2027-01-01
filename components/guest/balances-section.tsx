@@ -10,6 +10,7 @@ interface BalancesSectionProps {
   /** Listed expenses left out until their exchange rate is updated. */
   ratePendingExpenses: number
   symbol: string
+  currencyCode: string
   htmlLang: string
   texts: GuestTexts['balances']
 }
@@ -21,6 +22,7 @@ export function BalancesSection({
   uncountedExpenses,
   ratePendingExpenses,
   symbol,
+  currencyCode,
   htmlLang,
   texts,
 }: BalancesSectionProps) {
@@ -36,7 +38,7 @@ export function BalancesSection({
           {balances.map((balance) => (
             <li key={balance.id} className="flex flex-wrap items-baseline justify-between gap-x-4 py-2">
               <span className="break-words font-medium">{balance.name}</span>
-              <span className="text-muted-foreground">{describe(balance, symbol, htmlLang, texts)}</span>
+              <span className="text-muted-foreground">{describe(balance, symbol, currencyCode, htmlLang, texts)}</span>
             </li>
           ))}
         </ul>
@@ -47,10 +49,16 @@ export function BalancesSection({
   )
 }
 
-function describe(balance: BalanceView, symbol: string, htmlLang: string, texts: GuestTexts['balances']): string {
+function describe(
+  balance: BalanceView,
+  symbol: string,
+  currencyCode: string,
+  htmlLang: string,
+  texts: GuestTexts['balances'],
+): string {
   const { amount } = balance
   // A person in an expense left out until its rate is updated is not settled up yet.
   if (Math.abs(amount) <= SETTLED_LIMIT) return balance.ratePending ? texts.ratePendingPerson : texts.settled
   const template = amount > 0 ? texts.owed : texts.owes
-  return fillTemplate(template, { amount: formatMoney(Math.abs(amount), symbol, htmlLang) })
+  return fillTemplate(template, { amount: formatMoney(Math.abs(amount), symbol, currencyCode, htmlLang) })
 }

@@ -47,7 +47,7 @@ export function PaymentsSection({
       ) : (
         <ul className="flex flex-col gap-3">
           {payments.map((payment) => {
-            const amount = formatMoney(payment.amount, symbol, htmlLang)
+            const amount = formatMoney(payment.amount, symbol, currencyCode, htmlLang)
             const line = fillTemplate(texts.payments.line, { from: payment.fromName, to: payment.toName })
             return (
               <li key={payment.key} className="flex flex-wrap items-center justify-between gap-3">
