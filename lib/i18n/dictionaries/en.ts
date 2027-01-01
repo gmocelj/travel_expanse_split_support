@@ -181,7 +181,7 @@ export const en: Dictionary = {
         description: 'Visualise spending by category with charts. See budget vs. actual at a glance.',
       },
       settlement: {
-        alt: 'Settlement – recorded payments',
+        alt: 'Settlement – who owes whom',
         title: 'Easy Settlement',
         description: 'See outstanding debts, record payments, and mark them completed when settled.',
       },

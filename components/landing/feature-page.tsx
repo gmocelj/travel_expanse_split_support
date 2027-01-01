@@ -9,13 +9,14 @@ import { pageChrome } from "@/lib/i18n/pages/chrome"
 import type { FeaturePageTexts } from "@/lib/i18n/pages/types"
 import { FEATURE_PAGES, pagePath, pagePlacement, pageUrl, type FeaturePageSlug } from "@/lib/site-pages"
 import { breadcrumbJsonLd, faqPageJsonLd, softwareAppJsonLd } from "@/lib/structured-data"
+import { screenshotPath, type ScreenshotName } from "@/lib/screenshots"
 
 interface FeaturePageProps {
   locale: Locale
   slug: FeaturePageSlug
   texts: FeaturePageTexts
-  /** Screenshot from public/screenshots shown next to the steps. */
-  screenshot: string
+  /** App screenshot shown next to the steps. */
+  screenshot: ScreenshotName
   /** Names of the other feature pages, for the links at the end. */
   otherPages: Record<FeaturePageSlug, string>
   /** The page's own section ("What your friends see", the standards or country table). */
@@ -79,7 +80,7 @@ export function FeaturePage({ locale, slug, texts, screenshot, otherPages, child
           </ol>
         </div>
         <Image
-          src={screenshot}
+          src={screenshotPath(screenshot, locale, "webp")}
           alt={texts.mediaAlt}
           width={390}
           height={844}

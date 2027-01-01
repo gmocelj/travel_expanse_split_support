@@ -41,7 +41,7 @@ export const friendsTexts: Record<Locale, FriendsPageTexts> = {
         'A button to mark a suggested payment as paid',
       ],
     },
-    mediaAlt: 'Trevvy app – participants of a trip',
+    mediaAlt: 'Trevvy app – invite link and QR code of a trip',
     limits: [
       'A free guest link is valid for a limited time. With Premium you choose a longer one (up to 90 days); with a Trip Pass the link lasts as long as the pass.',
       'You can turn the link off or replace it with a new one at any time in the app.',
@@ -109,7 +109,7 @@ export const friendsTexts: Record<Locale, FriendsPageTexts> = {
         'Dugme da predloženu uplatu označe kao plaćenu',
       ],
     },
-    mediaAlt: 'Trevvy aplikacija – učesnici putovanja',
+    mediaAlt: 'Trevvy aplikacija – link i QR kod za poziv na putovanje',
     limits: [
       'Besplatan link za goste važi ograničeno vreme. Sa Premiumom biraš duže trajanje (do 90 dana), a sa Trip Passom link važi dok traje pass.',
       'Link možeš da isključiš ili zameniš novim kad god hoćeš, u aplikaciji.',
@@ -178,7 +178,7 @@ export const friendsTexts: Record<Locale, FriendsPageTexts> = {
         'Gumb kojim predloženu uplatu označe kao plaćenu',
       ],
     },
-    mediaAlt: 'Aplikacija Trevvy – sudionici putovanja',
+    mediaAlt: 'Aplikacija Trevvy – poveznica i QR kod za poziv na putovanje',
     limits: [
       'Besplatna poveznica za goste vrijedi ograničeno vrijeme. S Premiumom biraš dulje trajanje (do 90 dana), a s Trip Passom poveznica vrijedi dok traje pass.',
       'Poveznicu možeš isključiti ili zamijeniti novom kad god želiš, u aplikaciji.',
@@ -247,7 +247,7 @@ export const friendsTexts: Record<Locale, FriendsPageTexts> = {
         'Dugme da predloženu uplatu označe kao plaćenu',
       ],
     },
-    mediaAlt: 'Trevvy aplikacija – učesnici putovanja',
+    mediaAlt: 'Trevvy aplikacija – link i QR kod za poziv na putovanje',
     limits: [
       'Besplatan link za goste važi ograničeno vrijeme. S Premiumom biraš duže trajanje (do 90 dana), a s Trip Passom link važi dok traje pass.',
       'Link možeš isključiti ili zamijeniti novim kad god želiš, u aplikaciji.',
@@ -315,7 +315,7 @@ export const friendsTexts: Record<Locale, FriendsPageTexts> = {
         'Кнопку, чтобы отметить предложенный платёж как оплаченный',
       ],
     },
-    mediaAlt: 'Приложение Trevvy — участники поездки',
+    mediaAlt: 'Приложение Trevvy — ссылка и QR-код для приглашения в поездку',
     limits: [
       'Бесплатная гостевая ссылка действует ограниченное время. С Premium можно выбрать срок дольше (до 90 дней), а с Trip Pass ссылка действует, пока действует пропуск.',
       'Ссылку можно в любой момент отключить или заменить новой в приложении.',
@@ -383,7 +383,7 @@ export const friendsTexts: Record<Locale, FriendsPageTexts> = {
         'Einen Button, um eine vorgeschlagene Zahlung als bezahlt zu markieren',
       ],
     },
-    mediaAlt: 'Trevvy App – Teilnehmer einer Reise',
+    mediaAlt: 'Trevvy App – Einladungslink und QR-Code einer Reise',
     limits: [
       'Ein kostenloser Gast-Link gilt für eine begrenzte Zeit. Mit Premium wählst du eine längere Dauer (bis zu 90 Tage), mit einem Trip Pass gilt der Link, solange der Pass läuft.',
       'Du kannst den Link in der App jederzeit abschalten oder durch einen neuen ersetzen.',
@@ -451,7 +451,7 @@ export const friendsTexts: Record<Locale, FriendsPageTexts> = {
         'Un botón para marcar un pago sugerido como pagado',
       ],
     },
-    mediaAlt: 'App Trevvy: participantes de un viaje',
+    mediaAlt: 'App Trevvy: enlace y código QR para invitar a un viaje',
     limits: [
       'Un enlace gratuito para invitados es válido durante un tiempo limitado. Con Premium eliges una duración mayor (hasta 90 días) y con un Trip Pass dura lo mismo que el pase.',
       'Puedes desactivar el enlace o cambiarlo por uno nuevo cuando quieras, desde la app.',

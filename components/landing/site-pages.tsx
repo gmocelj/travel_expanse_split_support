@@ -43,19 +43,19 @@ export function SitePage({ locale, slug }: { locale: Locale; slug: SitePageSlug 
   switch (slug) {
     case "friends-without-app":
       return (
-        <FeaturePage locale={locale} slug={slug} texts={friendsTexts[locale]} screenshot="/screenshots/participants-screen.webp" otherPages={otherPages}>
+        <FeaturePage locale={locale} slug={slug} texts={friendsTexts[locale]} screenshot="invite-link" otherPages={otherPages}>
           <FriendsSee locale={locale} />
         </FeaturePage>
       )
     case "pay-with-qr":
       return (
-        <FeaturePage locale={locale} slug={slug} texts={qrTexts[locale]} screenshot="/screenshots/settlement-payments.webp" otherPages={otherPages}>
+        <FeaturePage locale={locale} slug={slug} texts={qrTexts[locale]} screenshot="settlement-payments" otherPages={otherPages}>
           <QrStandards locale={locale} />
         </FeaturePage>
       )
     case "scan-receipts":
       return (
-        <FeaturePage locale={locale} slug={slug} texts={receiptsTexts[locale]} screenshot="/screenshots/add-expense-form.webp" otherPages={otherPages}>
+        <FeaturePage locale={locale} slug={slug} texts={receiptsTexts[locale]} screenshot="add-expense-form" otherPages={otherPages}>
           <ReceiptCountries locale={locale} />
         </FeaturePage>
       )

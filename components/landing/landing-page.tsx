@@ -11,6 +11,7 @@ import { Footer } from "@/components/landing/footer"
 import { SITE_URL, getDictionary, homeUrl, localeInfo, type Locale } from "@/lib/i18n"
 import { entityDefinition } from "@/lib/i18n/entity"
 import { faqPageJsonLd, organizationJsonLd, softwareAppJsonLd, websiteJsonLd } from "@/lib/structured-data"
+import { screenshotPath } from "@/lib/screenshots"
 import { JsonLd } from "@/components/landing/json-ld"
 import { Pillars } from "@/components/landing/pillars"
 
@@ -28,12 +29,9 @@ export function LandingPage({ locale }: { locale: Locale }) {
       url: homeUrl(locale),
       featureList: t.schema.featureList,
     }),
-    screenshot: [
-      'https://trevvy.app/screenshots/expenses-list.png',
-      'https://trevvy.app/screenshots/travels-list.png',
-      'https://trevvy.app/screenshots/analytics-chart.png',
-      'https://trevvy.app/screenshots/settlement-payments.png',
-    ],
+    screenshot: (["expenses-list", "travels-list", "analytics-chart", "settlement-payments"] as const).map(
+      (name) => `${SITE_URL}${screenshotPath(name, locale, "png")}`,
+    ),
   }
 
   return (
@@ -43,12 +41,12 @@ export function LandingPage({ locale }: { locale: Locale }) {
       <JsonLd data={appJsonLd} />
       <JsonLd data={faqJsonLd} />
       <Header locale={locale} t={t.nav} />
-      <Hero t={t.hero} />
+      <Hero locale={locale} t={t.hero} />
       <Pillars locale={locale} t={t.pillars} />
       <Features t={t.features} />
       <SupportedCountries t={t.countries} />
       <HowItWorks t={t.howItWorks} />
-      <AppPreview t={t.preview} />
+      <AppPreview locale={locale} t={t.preview} />
       <FAQ t={t.faq} />
       <DownloadCTA t={t.cta} hero={t.hero} />
       <Support t={t.support} />
