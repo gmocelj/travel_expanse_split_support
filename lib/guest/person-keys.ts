@@ -139,8 +139,9 @@ export function inPersonListOrder<T extends Pick<GuestParticipant, 'name'>>(part
  * the row's name belongs to a different current participant (a stale id),
  * unless the id's person is now called something that extends the row's
  * name (a renamed twin, T79).
- * Names match a participant's name or display name (G2, which guest rows
- * store). A name several people have resolves to the first in label order.
+ * Names match a participant's name, then a display name (G2, which guest rows
+ * store), then either without the spaces around it ("Leo" for "Leo ", app
+ * T167). A name several people have resolves to the first in label order.
  */
 export interface KeyResolver {
   /** Keys of the current participants, in label order. */
@@ -170,11 +171,18 @@ export function keyResolver(participants: readonly GuestParticipant[]): KeyResol
     if (person.id !== '') namesById.set(person.id, names)
     for (const alias of names) if (!keyByAlias.has(alias)) keyByAlias.set(alias, key)
   }
+  const keyByTrimmedName = new Map<string, string>()
+  for (const [name, key] of [...keyByName, ...keyByAlias]) {
+    const trimmed = dartTrim(name)
+    if (trimmed !== '' && !keyByTrimmedName.has(trimmed)) keyByTrimmedName.set(trimmed, key)
+  }
   const participantKeys = people.map(keyOfParticipant)
   const nameKeyOf = new Map(people.map((person) => [keyOfParticipant(person), personNameKey(person.name)]))
 
   // A name nobody has now (a removed person) is its own key.
-  const resolveName = (name: string) => keyByName.get(name) ?? keyByAlias.get(name) ?? name
+  const resolveName = (name: string) =>
+    keyByName.get(name) ?? keyByAlias.get(name) ?? keyByTrimmedName.get(dartTrim(name)) ?? name
+  // Exactly: a name that only matches without its spaces never overrules an id.
   const isKnown = (name: string) => keyByAlias.has(name) || namesById.has(name)
 
   const keyOf = (name: string, id: string | null | undefined): string => {
@@ -188,10 +196,13 @@ export function keyResolver(participants: readonly GuestParticipant[]): KeyResol
       return dartTrim(name) === '' ? id : resolveName(name)
     }
     // The id, unless the name belongs to a different current participant
-    // (a stale id, T48 B3) and is not a former name of the id's person: one
+    // (a stale id, T48 B3), is not one of the id's person's names by name key
+    // ("Ana" for "Ana ", T84) and is not a former name of that person: one
     // their name extends ("Ana" for "Ana B": a twin renamed on another phone
     // after the row was recorded, T79).
-    const keepsId = idNames.has(name) || !isKnown(name) || [...idNames].some((own) => isExtendedPersonName(own, name))
+    const nameKey = personNameKey(name)
+    const keepsId =
+      !isKnown(name) || [...idNames].some((own) => personNameKey(own) === nameKey || isExtendedPersonName(own, name))
     return keepsId ? id : resolveName(name)
   }
 

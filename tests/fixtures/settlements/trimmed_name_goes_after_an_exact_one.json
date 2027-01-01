@@ -1,0 +1,87 @@
+{
+  "name": "trimmed_name_goes_after_an_exact_one",
+  "input": {
+    "trip": {
+      "name": "Test trip",
+      "currency_code": "EUR",
+      "currency_symbol": "€",
+      "start_date": "2026-07-01",
+      "end_date": "2026-07-10"
+    },
+    "participants": [
+      {
+        "id": "p-leo-1",
+        "name": "Leo "
+      },
+      {
+        "id": "p-leo-2",
+        "name": "Leo"
+      },
+      {
+        "id": "p-mia",
+        "name": "Mia"
+      }
+    ],
+    "expenses": [
+      {
+        "id": "e1",
+        "name": "Expense e1",
+        "amount": 60,
+        "currency_code": "EUR",
+        "exchange_rate": null,
+        "payer_id": "p-mia",
+        "participant_ids": [
+          "p-mia",
+          "p-leo-2"
+        ],
+        "split_type": "equal",
+        "split_details": null,
+        "category": "food",
+        "created_at": "2026-07-02T10:00:00Z",
+        "updated_at": "2026-07-02T10:00:00Z",
+        "via_guest": false,
+        "payer_name": "Mia",
+        "participant_names": [
+          "Mia",
+          "Leo"
+        ]
+      }
+    ],
+    "settlements": [
+      {
+        "id": "s1",
+        "from_person_id": null,
+        "to_person_id": "p-mia",
+        "from_person": "Leo",
+        "to_person": "Mia",
+        "amount": 10,
+        "currency_code": "EUR",
+        "payment_date": 1783000000000,
+        "created_at": "2026-07-02T13:46:40Z",
+        "via_guest": false
+      }
+    ],
+    "deleted_expenses": []
+  },
+  "expected": {
+    "balances": {
+      "p-leo-1": 0.0,
+      "p-leo-2": -30.0,
+      "p-mia": 30.0
+    },
+    "debts_before_settlements": [
+      {
+        "from": "p-leo-2",
+        "to": "p-mia",
+        "amount": 30.0
+      }
+    ],
+    "debts": [
+      {
+        "from": "p-leo-2",
+        "to": "p-mia",
+        "amount": 20.0
+      }
+    ]
+  }
+}
