@@ -30,7 +30,7 @@ export interface GuestTexts {
     none: string
     /** Some expenses wait for an exchange rate update (with or without suggested payments). */
     ratePending: string
-    /** Instead of "Mark paid" while they wait (F4). */
+    /** Instead of "Mark as paid" while they wait (F4). */
     markPaidAfterRate: string
     line: string
     markPaid: string
@@ -110,7 +110,7 @@ export const guestTexts: Record<Locale, GuestTexts> = {
     },
     balances: {
       title: 'Balances',
-      owed: 'gets back {amount}',
+      owed: 'gets {amount}',
       owes: 'owes {amount}',
       settled: 'is settled up',
       empty: 'Add the first expense to see balances.',
@@ -124,7 +124,7 @@ export const guestTexts: Record<Locale, GuestTexts> = {
       ratePending: 'Some expenses are waiting for an exchange rate update; debts may still change.',
       markPaidAfterRate: 'You can mark a payment once the rate is updated.',
       line: '{from} pays {to}',
-      markPaid: 'Mark paid',
+      markPaid: 'Mark as paid',
       markPaidLabel: 'Mark as paid: {from} pays {to} {amount}',
     },
     expenses: {
@@ -167,7 +167,7 @@ export const guestTexts: Record<Locale, GuestTexts> = {
       choose: 'Choose a person',
       amount: 'Amount ({currency})',
       notes: 'Notes',
-      submit: 'Mark paid',
+      submit: 'Mark as paid',
       submitting: 'Saving…',
       success: 'Payment recorded.',
       cancel: 'Cancel',
