@@ -253,7 +253,7 @@ export const guestTexts: Record<Locale, GuestTexts> = {
     },
     balances: {
       title: 'Stanja',
-      owed: 'dobija nazad {amount}',
+      owed: 'dobija {amount}',
       owes: 'duguje {amount}',
       settled: 'je izmiren',
       empty: 'Dodaj prvi trošak da vidiš stanja.',
@@ -396,7 +396,7 @@ export const guestTexts: Record<Locale, GuestTexts> = {
     },
     balances: {
       title: 'Stanja',
-      owed: 'dobiva natrag {amount}',
+      owed: 'dobiva {amount}',
       owes: 'duguje {amount}',
       settled: 'je podmiren',
       empty: 'Dodaj prvi trošak da vidiš stanja.',
@@ -539,7 +539,7 @@ export const guestTexts: Record<Locale, GuestTexts> = {
     },
     balances: {
       title: 'Stanja',
-      owed: 'dobija nazad {amount}',
+      owed: 'dobija {amount}',
       owes: 'duguje {amount}',
       settled: 'je izmiren',
       empty: 'Dodaj prvi trošak da vidiš stanja.',
@@ -696,8 +696,8 @@ export const guestTexts: Record<Locale, GuestTexts> = {
       ratePending: 'Некоторые расходы ждут обновления курса; долги ещё могут измениться.',
       markPaidAfterRate: 'Отметить платёж можно после обновления курса.',
       line: '{from} платит {to}',
-      markPaid: 'Отметить оплаченным',
-      markPaidLabel: 'Отметить оплаченным: {from} платит {to} {amount}',
+      markPaid: 'Отметить оплату',
+      markPaidLabel: 'Отметить оплату: {from} платит {to} {amount}',
     },
     expenses: {
       title: 'Расходы',
@@ -739,7 +739,7 @@ export const guestTexts: Record<Locale, GuestTexts> = {
       choose: 'Выберите человека',
       amount: 'Сумма ({currency})',
       notes: 'Заметки',
-      submit: 'Отметить оплаченным',
+      submit: 'Отметить оплату',
       submitting: 'Сохраняем…',
       success: 'Платёж записан.',
       cancel: 'Отмена',
@@ -825,7 +825,7 @@ export const guestTexts: Record<Locale, GuestTexts> = {
     },
     balances: {
       title: 'Salden',
-      owed: 'bekommt {amount} zurück',
+      owed: 'bekommt {amount}',
       owes: 'schuldet {amount}',
       settled: 'ist ausgeglichen',
       empty: 'Füge die erste Ausgabe hinzu, um Salden zu sehen.',
@@ -968,7 +968,7 @@ export const guestTexts: Record<Locale, GuestTexts> = {
     },
     balances: {
       title: 'Saldos',
-      owed: 'recibe {amount}',
+      owed: 'le deben {amount}',
       owes: 'debe {amount}',
       settled: 'está al día',
       empty: 'Añade el primer gasto para ver los saldos.',
