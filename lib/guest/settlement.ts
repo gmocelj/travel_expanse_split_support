@@ -428,15 +428,12 @@ function roundHalfAwayFromZero(value: number): number {
   return value < 0 ? -Math.round(-value) : Math.round(value)
 }
 
-type PersonOrder = (a: string, b: string) => number
-
-/** Display name, then id (code units), so equal names stay apart. */
-function personOrder(nameOf: (id: string) => string): PersonOrder {
-  return (a, b) => compareCodeUnits(nameOf(a), nameOf(b)) || compareCodeUnits(a, b)
-}
-
-/** Balances in whole cents, corrected to add up to zero (Website port § 2). */
-function zeroSumCents(balances: Amounts, order: PersonOrder): Map<string, number> {
+/**
+ * Balances in whole cents, corrected to add up to zero (Website port § 2).
+ * Ties go by key (the participant id), never by name, so a rename moves no
+ * cent (app T167).
+ */
+function zeroSumCents(balances: Amounts): Map<string, number> {
   const exact = new Map([...balances].map(([id, amount]) => [id, amount * 100]))
   const cents = new Map([...exact].map(([id, value]) => [id, roundHalfAwayFromZero(value)]))
   let residual = 0
@@ -444,7 +441,7 @@ function zeroSumCents(balances: Amounts, order: PersonOrder): Map<string, number
   // Not the balances of one trip (those add up to zero): leave them.
   if (Math.abs(residual) > cents.size) return cents
 
-  const people = [...cents.keys()].sort(order)
+  const people = [...cents.keys()].sort(compareCodeUnits)
   while (residual !== 0) {
     const step = Math.sign(residual)
     // The balance that rounding moved the most towards the residual.
@@ -457,8 +454,8 @@ function zeroSumCents(balances: Amounts, order: PersonOrder): Map<string, number
   return cents
 }
 
-/** The key with the largest amount; equal amounts go to the first in order. */
-function largest(amounts: Map<string, number>, order: PersonOrder): string {
+/** The key with the largest amount; equal amounts go to the first key. */
+function largest(amounts: Map<string, number>): string {
   let pick: string | undefined
   for (const [id, amount] of amounts) {
     if (pick === undefined) {
@@ -466,7 +463,7 @@ function largest(amounts: Map<string, number>, order: PersonOrder): string {
       continue
     }
     const best = amounts.get(pick) ?? 0
-    if (amount > best || (amount === best && order(id, pick) < 0)) pick = id
+    if (amount > best || (amount === best && compareCodeUnits(id, pick) < 0)) pick = id
   }
   return pick ?? ''
 }
@@ -481,11 +478,10 @@ function reduce(amounts: Map<string, number>, id: string, by: number): void {
  * The fewest payments that settle the balances (Website port § 2–3; the
  * app's calculateFewestPaymentsFromBalances): whole cents with a zero-sum
  * correction, then the largest debtor pays the largest creditor, ties by
- * name then id. At most n − 1 payments, largest first.
+ * key. At most n − 1 payments, largest first.
  */
-export function fewestPayments(balances: Amounts, nameOf: (id: string) => string): Debt[] {
-  const order = personOrder(nameOf)
-  const cents = zeroSumCents(balances, order)
+export function fewestPayments(balances: Amounts): Debt[] {
+  const cents = zeroSumCents(balances)
   const debtors = new Map<string, number>()
   const creditors = new Map<string, number>()
   for (const [id, value] of cents) {
@@ -495,8 +491,8 @@ export function fewestPayments(balances: Amounts, nameOf: (id: string) => string
 
   const debts: Debt[] = []
   while (debtors.size > 0 && creditors.size > 0) {
-    const from = largest(debtors, order)
-    const to = largest(creditors, order)
+    const from = largest(debtors)
+    const to = largest(creditors)
     const amount = Math.min(debtors.get(from) ?? 0, creditors.get(to) ?? 0)
     if (amount <= DEBT_THRESHOLD_CENTS) break
     debts.push({ from, to, amount: amount / 100 })
@@ -640,16 +636,11 @@ function storedNamesById(expenses: readonly GuestExpense[]): Map<string, string>
 export function computeSettlement(input: SettlementInput): SettlementResult {
   const { balances, exposure, lastChange, ratePendingExpenses, ratePendingPeople } = calculateBalances(input)
   const after = balancesAfterPayments(balances, exposure, lastChange, input)
-  // Debts are ordered by name, then key (the app's _nameByKey): a current
-  // participant by their name, any other key (a removed person's stored
-  // name) by itself.
-  const names = new Map(input.participants.filter((p) => p.id !== '' && p.name !== '').map((p) => [p.id, p.name]))
-  const nameOf = (key: string) => names.get(key) ?? key
   return {
     balances: [...balances].map(([id, amount]) => ({ id, amount })),
     balancesAfterPayments: [...after].map(([id, amount]) => ({ id, amount: roundToCents(amount) })),
-    debtsBeforePayments: fewestPayments(balances, nameOf),
-    debts: fewestPayments(after, nameOf),
+    debtsBeforePayments: fewestPayments(balances),
+    debts: fewestPayments(after),
     ratePendingExpenses,
     ratePendingPeople: [...ratePendingPeople],
   }

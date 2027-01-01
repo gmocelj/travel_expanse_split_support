@@ -1,0 +1,74 @@
+{
+  "name": "trimmed_name_does_not_overrule_an_id",
+  "input": {
+    "trip": {
+      "name": "Test trip",
+      "currency_code": "EUR",
+      "currency_symbol": "€",
+      "start_date": "2026-07-01",
+      "end_date": "2026-07-10"
+    },
+    "participants": [
+      {
+        "id": "p-ana-1",
+        "name": "Ana"
+      },
+      {
+        "id": "p-ana-2",
+        "name": "Ana "
+      },
+      {
+        "id": "p-mia",
+        "name": "Mia"
+      }
+    ],
+    "expenses": [
+      {
+        "id": "e1",
+        "name": "Expense e1",
+        "amount": 60,
+        "currency_code": "EUR",
+        "exchange_rate": null,
+        "payer_id": "p-mia",
+        "participant_ids": [
+          "p-mia",
+          "p-ana-2"
+        ],
+        "split_type": "equal",
+        "split_details": null,
+        "category": "food",
+        "created_at": "2026-07-02T10:00:00Z",
+        "updated_at": "2026-07-02T10:00:00Z",
+        "via_guest": false,
+        "payer_name": "Mia",
+        "participant_names": [
+          "Mia",
+          "Ana"
+        ]
+      }
+    ],
+    "settlements": [],
+    "deleted_expenses": []
+  },
+  "expected": {
+    "balances": {
+      "p-ana-1": 0.0,
+      "p-ana-2": -30.0,
+      "p-mia": 30.0
+    },
+    "debts_before_settlements": [
+      {
+        "from": "p-ana-2",
+        "to": "p-mia",
+        "amount": 30.0
+      }
+    ],
+    "debts": [
+      {
+        "from": "p-ana-2",
+        "to": "p-mia",
+        "amount": 30.0
+      }
+    ]
+  }
+}
