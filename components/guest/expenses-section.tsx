@@ -1,7 +1,7 @@
 'use client'
 
 import { useRef, useState } from 'react'
-import { formatDay, formatMoney } from '@/lib/guest/format'
+import { formatAmount, formatDay, formatMoney } from '@/lib/guest/format'
 import { fillTemplate, type GuestTexts } from '@/lib/i18n/guest'
 import { isCategory } from '@/lib/guest/validation'
 import type { ExpenseView } from '@/lib/guest/view-model'
@@ -112,7 +112,7 @@ function ExpenseRow({ expense, symbol, htmlLang, texts }: ExpenseRowProps) {
       <div className="flex items-baseline justify-between gap-4">
         <span className="min-w-0 break-words font-medium">{expense.name}</span>
         <span className="whitespace-nowrap font-medium">
-          {foreign ? `${expense.amount.toFixed(2)} ${expense.currencyCode}` : formatMoney(expense.amount, symbol, htmlLang)}
+          {foreign ? `${formatAmount(expense.amount, htmlLang)} ${expense.currencyCode}` : formatMoney(expense.amount, symbol, htmlLang)}
         </span>
       </div>
       <p className="break-words text-sm text-muted-foreground">

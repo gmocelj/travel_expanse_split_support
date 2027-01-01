@@ -139,7 +139,7 @@ function localizedCards(locale) {
       parts: [white(d.hero.titleStart), { text: d.hero.titleHighlight, color: GOLD }],
       screenshot: 'expenses-list',
     },
-    'friends-without-app': page(friendsTexts[locale], 'invite-link'),
+    'friends-without-app': page(friendsTexts[locale], 'guest-page'),
     'pay-with-qr': page(qrTexts[locale], 'settlement-payments'),
     'scan-receipts': page(receiptsTexts[locale], 'add-expense-form'),
     press: { eyebrow: pressTexts[locale].nav, parts: [white(pressTexts[locale].title)], screenshot: 'travels-list' },

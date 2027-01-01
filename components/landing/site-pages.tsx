@@ -43,7 +43,7 @@ export function SitePage({ locale, slug }: { locale: Locale; slug: SitePageSlug 
   switch (slug) {
     case "friends-without-app":
       return (
-        <FeaturePage locale={locale} slug={slug} texts={friendsTexts[locale]} screenshot="invite-link" otherPages={otherPages}>
+        <FeaturePage locale={locale} slug={slug} texts={friendsTexts[locale]} screenshot="guest-page" otherPages={otherPages}>
           <FriendsSee locale={locale} />
         </FeaturePage>
       )
